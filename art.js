@@ -228,7 +228,7 @@ function moon(x, y, r, t) {
   ctx.restore();
   box(x - r * 0.67, y - r * 0.65, 3, 2, '#fffce0');
 }
-function kitty(x, y, t, mode, look, breed = 0) {
+function kitty(x, y, t, mode, look, breed = 0, tailSide = 1) {
   let win = mode === 'full',
     shock = mode === 'caught',
     d = win ? 1.7 * sin(t * 4) : shock ? -4 : sin(t * 3) * 1.6;
@@ -238,7 +238,7 @@ function kitty(x, y, t, mode, look, breed = 0) {
   ctx.save();
   ctx.translate(round(x), round(y));
   for (let i = 0; i < 43; i++) {
-    let u = 17 + sin(i * 0.074) * 22,
+    let u = tailSide * (17 + sin(i * 0.074) * 22),
       v = -8 - i * 0.71 + 6 * sin(i * 0.15 + t * 4);
     ell(u, v, 4.5, 4.5, fur);
     if (i > 36) ell(u, v, 3.5, 3.5, orange);

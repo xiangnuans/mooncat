@@ -10,6 +10,7 @@ class Night {
     this.splits = [];
     this.waitRelease = false;
     this.retry = false;
+    this.spent = false;
     this.chapter(1);
   }
   chapter(n) {
@@ -38,6 +39,8 @@ class Night {
     this.lure = 0;
     this.spin = 0;
     this.face = 1;
+    this.flick = 0;
+    this.ward = false;
   }
   get lamp() {
     return 156 + 46 * Math.sin(1.65 * this.t + this.phase);
@@ -86,6 +89,12 @@ class Night {
   }
   lose() {
     this.fails++;
+    if (this.n === 3 && !this.spent && this.bells.slice(0, 2).some(Boolean)) {
+      this.unlocked = false;
+      this.change('bargain');
+      tone(220, 0.4);
+      return;
+    }
     this.change('caught');
     this.burst(this.x, this.n === 1 ? this.y : 170, '#ff6657');
     tone(185, 0.18);
@@ -108,6 +117,29 @@ class Night {
     this.age += 1 / 60;
     if (this.active) this.t += 1 / 60;
     this.fx = this.fx.filter((p) => this.t - p.t < 0.65);
+    if (this.mode === 'bargain') {
+      if (!c && !d) this.unlocked = true;
+      if (this.unlocked && d) {
+        if (d < 0) {
+          this.chapter(3);
+          this.waitRelease = true;
+          return;
+        }
+        this.spent = true;
+        this.bells[this.bells[0] ? 0 : 1] = false;
+        this.cover = false;
+        this.charge = this.dash = 0;
+        const lamp = this.beams.find((b) => Math.abs(b.x - this.x) < 21);
+        this.x = lamp.x + 27;
+        this.ward = true;
+        this.face = 1;
+        this.change('play');
+        this.burst(this.x, 161, '#ffe577');
+        tone(787, 0.33);
+        this.waitRelease = true;
+      }
+      return;
+    }
     if (this.mode === 'caught') {
       if (this.age > 1.05) {
         this.chapter(this.n);
@@ -139,7 +171,8 @@ class Night {
     if (this.miss) this.miss--;
     if (this.n === 1) this.roof(c, d, released);
     if (this.n === 2) this.boat(c, d, released);
-    if (this.n === 3) this.grove(c, d, released);
+    if (this.n === 3) this.grove(c, this.flick || d, released);
+    this.flick = 0;
   }
   roof(c, d, released) {
     if (this.toss > 0) {
@@ -278,6 +311,7 @@ class Night {
   }
   guide(secret = true, ending = 'share') {
     if (this.waitRelease) return [false, 0];
+    if (this.mode === 'bargain') return [false, this.unlocked ? -1 : 0];
     if (this.mode === 'choice')
       return this.age < 1.18
         ? [false, 0]
@@ -309,4 +343,4 @@ function readWio(s) {
   return { state: +m[1], cover: m[2] === '1', axis: +m[3], light: +m[4] };
 }
 
-if (typeof module !== 'undefined') module.exports = {Night, readWio};
+if (typeof module !== 'undefined') module.exports = { Night, readWio };

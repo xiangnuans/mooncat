@@ -41,6 +41,19 @@ const assert = require('node:assert/strict'),
     assert.equal(stats.shades, 1);
     assert.equal(stats.right, 1);
     await file.delete();
+    await p.click('#relay');
+    await send('MC1,1,0,0,800\n');
+    await send('MC1,1,1,-1,66\n');
+    assert.equal(await p.evaluate(() => relay.phase), 'hold');
+    await send('MC1,1,0,0,830\n');
+    assert.equal(await p.evaluate(() => relay.phase), 'fly');
+    assert.equal(await p.evaluate(() => diag.relay.at(-1)[1]), 'fly');
+    assert.equal(await p.evaluate(() => diag.mixedInput), false);
+    assert.equal(
+      await p.evaluate(() => document.getElementById('checks').textContent.split('✓').length),
+      5,
+    );
+    await p.click('#relay');
     await p.click('#device');
     await p.waitForFunction(() => port === null, null, { timeout: 1500 });
     assert.deepEqual(errors, []);

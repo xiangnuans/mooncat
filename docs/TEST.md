@@ -2,7 +2,7 @@
 
 有一块闲置的 Wio Terminal 吗？想请你试试，掌心遮光能不能让屋檐上的猫吃到月亮。可以只试第一夜。只收设备表现，不用寄板或购买配件。
 
-[English quick test](#english-quick-test) · [下载候选版](https://github.com/xiangnuans/mooncat/archive/refs/tags/v0.4.0-rc.1.zip) · [反馈入口](https://github.com/xiangnuans/mooncat/issues)
+[English quick test](#english-quick-test) · [下载候选版](https://github.com/xiangnuans/mooncat/archive/refs/tags/v0.5.0-rc.1.zip) · [反馈入口](https://github.com/xiangnuans/mooncat/issues)
 
 ## 备好设备
 
@@ -39,6 +39,10 @@ python3 -m http.server 8800 --bind 127.0.0.1
 | 光差小或反向 | 在游戏实际光照下重做校准。光差小于 30 时按 A 代替遮光，并注明按键模式。X 轴校准不成功时记录持板方向。 |
 | 数据中断 | 超过 260 毫秒后清空输入，重新连接并回正。状态 3 表示加速度计未就绪。 |
 
+## 可选加测 · 双猫接月
+
+请在连接后做一次遮光、左右倾和回正，看看四个标志是否都打勾。点「双猫接月」，回正见光。向左倾斜、遮光约一秒再移开手。月亮飞过石桥后，向右倾，等右爪圆环变金再遮光。请记录是否能低抛和高抛、有没有抬手不出月或一盖就误接。应用只检查收到的信号，不能区分 A 键与真实遮光。
+
 ## 如愿意帮忙录像
 
 1–3 分钟，横屏同框拍手、板和电脑。展示光值变化、左右倾、一次失败和重试。进阶可拍捞月、影跃和换人追影。避免露出人脸、通知、账号和设备序列号。请先说明是否同意在参赛材料中展示、希望如何署名。未经许可不复用影像。
@@ -62,3 +66,5 @@ One Wio Terminal, a USB data cable and desktop Chrome are enough. Use PlatformIO
 Close the serial monitor, open the localhost link and click “连接 Wio Terminal”. Press B while level in ambient light. Cover the rear light sensor and tilt right about 20 degrees, press C, then uncover and level the board. Try code 314. Cover and tilt right, uncover when the crane opens its wings, then cover and tilt right again when the lantern passes left. A substitutes for shade in low contrast. Please specify if you used it. Avoid the autoplay button “看一遍”.
 
 A short note about calibration, reversals or missed gestures is welcome on GitHub. An optional 1–3 minute hands-only clip showing both screen and board would help. Please keep identifiers out of frame and indicate whether the clip may be used in the contest, with your preferred credit. No payment, purchases or shipping required.
+
+Optional relay test (双猫接月). Level the board uncovered. Tilt left, cover for a second, then uncover to throw. Tilt right, wait for the gold ring and cover to catch. Report any missed release, false catch or accidental reversal in [issue #1](https://github.com/xiangnuans/mooncat/issues/1). No video required.

@@ -283,8 +283,8 @@ function sceneOne(g, T) {
     ell(z, 193, 14, 3, '#f39639');
     glow(z, 182, 22, '#ffcb405a');
     for (let i = 0; i < 2; i++)
-      line(z - 5, 169 + i * 5, z, 172 + i * 5, '#fff0a9'),
-        line(z, 172 + i * 5, z + 5, 169 + i * 5, '#fff0a9');
+      (line(z - 5, 169 + i * 5, z, 172 + i * 5, '#fff0a9'),
+        line(z, 172 + i * 5, z + 5, 169 + i * 5, '#fff0a9'));
     crane(z, 186, 0.55, T * 0.3);
   }
   if (!g.bells[0]) bell(37, 164 + 2 * sin(T * 3), T);
@@ -341,6 +341,17 @@ function sceneOne(g, T) {
   }
   const leap = win ? sin(clamp(age / 0.54, 0, 1) * PI) : 0;
   let pawX = 266 - 23 * leap;
+  if (!win && !hit) {
+    const reach = clamp((x - 150) / 65, 0, 1);
+    if (reach > 0) {
+      const u = pawX - 20 - 14 * reach,
+        v = floorY(266) - 15 - 10 * reach;
+      ell(u + 4, v + 3, 11, 6, '#111325');
+      ell(u, v, 6, 6, '#24223b');
+      ell(u, v + 1, 3, 2, '#e48890');
+      for (let i = -1; i <= 1; i++) ell(u + i * 3, v - 3 + abs(i), 1, 1, '#ffbb9b');
+    }
+  }
   cat(
     pawX,
     floorY(266) - 2 - 19 * leap,
@@ -625,14 +636,7 @@ function paint(g, T) {
       box(p.x + v * cos(a), p.y + v * sin(a) + v * v * 0.005, 2, 2, j % 3 ? p.col : '#fff4b3');
     }
   if (g.mode === 'caught' && g.age < 0.15) box(0, 0, 320, 240, '#ff452833');
-  if (
-    g.mode === 'play' &&
-    g.n === 1 &&
-    g.gong &&
-    !g.cover &&
-    g.lamp < g.x - 4 &&
-    cos(g.t * 1.65 + g.phase) < 0
-  ) {
+  if (g.mode === 'play' && g.n === 1 && g.gong && !g.cover && g.y < 90 && canCross(g)) {
     for (let i = 0; i < 6; i++) {
       let xx = g.x + 14 + i * 12;
       if (xx < 242) {

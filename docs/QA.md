@@ -1,4 +1,4 @@
-# 复现实验 · 0.4.0-rc.1
+# 复现实验 · 0.5.0-rc.1
 
 在仓库根目录执行。浏览器实测环境为 macOS、Chrome 和 Node.js 25.6.1，设备输入为合成数据。测试浏览器必须安装在本机。
 
@@ -6,6 +6,8 @@
 sh build.sh
 c++ -std=c++14 controller/test.cpp -o /tmp/mooncat-hand && /tmp/mooncat-hand
 npm install --no-save --package-lock=false --ignore-scripts playwright-core@1.60.0
+node tests/relay.cjs
+node tests/gestures.cjs
 node tests/inputs.cjs
 node tests/duel.cjs
 node tests/serial.cjs
@@ -18,6 +20,8 @@ node tests/serial.cjs
 | controller/test.cpp | 两种明暗极性与两种倾斜方向，80 次合成循环，光差不足时降级 |
 | inputs.cjs | 通过键盘事件走三种结局，能重回第二夜补铃 |
 | duel.cjs | 两人轮流、迹线记录、胜负排序、导出图、清空重赛，双人结果不写单人榜 |
+| relay.cjs | 接月 32 种高低弧线组合，8 个早晚边界，留铃、送铃与重复扣铃保护 |
+| gestures.cjs | 390px 窄屏指针输入通关，单键接月，下载月帖，恢复进度 |
 | serial.cjs | 模拟分片串口，未回正不抢输入，数据中断后清空，导出统计并断开 |
 
 浏览器流程使用自动化输入。双人测试在当前目录生成 test- 开头的图片。引擎测试按每秒 60 步计算，统计的是游戏内的操作窗口，不能用于推断硬件端到端延迟或真人通关率。
@@ -42,3 +46,5 @@ node tests/feedback.cjs /tmp/mooncat-samples
 按每秒 50 次输入和 60 步游戏更新，虚拟玩家根据当前画面状态选择手势。每个挑战码分别测试两种光线极性和两种倾斜方向。脚本将合成读数送入控制器的实际 C++ 滤波代码，逐帧核对 JavaScript 预测的遮光与方向，再统计结局。
 
 在 macOS 上得到 4,000 局分月结局，4,678,184 帧预测与 C++ 输出一致。这里用固定幅度、理想采样和闭环引导，未模拟真实串口抖动、手抖和光线变化。把事先录好的键盘时序直接套到传感器上可能在第二夜错过收线时机，务必按场上反馈操作。
+
+接月的 relay 数组最多 150 项。每项依次记录串口帧号、阶段、猫的方向、成功次数、漏接次数和是否高抛。模拟串口测试覆盖接月的按住与松开发射。指针测试用桌面浏览器鼠标事件，未覆盖手机实机。

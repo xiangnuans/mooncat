@@ -117,6 +117,7 @@ el('handoff').onclick = () => {
   if (duel?.finished) race(1 - duel.turn);
 };
 el('card').onclick = () => {
+  if (relay) return relayCard();
   if (!endings.includes(game.mode) || auto || game.retry || game.age < 1.2) return;
   const postcard = document.createElement('canvas');
   postcard.width = 960;

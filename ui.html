@@ -69,11 +69,45 @@ footer{margin-top:11px;gap:6px}footer button{font-size:12px}
 @media(max-width:820px){#name{font-size:11px}#guide{font-size:13px;line-height:1.6}
 main{gap:14px;padding:14px 0}#secret{margin:2px 0}#status{font-size:12px}h1{font-size:23px}#hardware{font-size:11px}
 #score{font-size:11px}.scores input{width:42px}.scores{margin-top:7px}}
+
+:root{color-scheme:dark}
+body{--haze:#153848;--mist:#17233b;background:radial-gradient(ellipse at 27% 36%,var(--haze),transparent 63%),linear-gradient(133deg,#0b1423,var(--mist) 58%,#0a111e)}
+body[data-scene="4"]{--haze:#562941;--mist:#221731}
+main{width:min(1230px,92vw);gap:4%;grid-template-columns:1fr minmax(310px,30%);padding:3vh 0}
+canvas{touch-action:none;cursor:crosshair;box-shadow:0 16px 64px #060619a6,0 0 0 1px #dda47f80;outline-color:#e0b88425}
+h1{font-size:clamp(47px,4.65vw,72px);letter-spacing:.18em;margin-top:8px}
+h2{font-family:"Songti SC",serif;font-size:21px;font-weight:700;margin-bottom:11px}
+#guide{color:#d7dfdd;line-height:1.7;font-size:14px;min-height:3.45em}
+#status{font-weight:600;font-size:15px;letter-spacing:.05em;line-height:1.45}
+#status:before,#status:after{content:"✦";color:#d89755;font-size:11px;margin:0 10px}
+nav button,footer button{border-radius:3px}
+#bells{gap:10px;margin-top:8px}
+#bells span{color:#bcccd4;border:0;border-bottom:1px solid #ffdf9e26}
+#bells span.lit{color:#ffce79}
+#best{line-height:1.5}
+#hardware{padding-block:4px}
+#device{text-decoration:none;color:#8bd6c7;font-size:12px}
+footer{display:grid;grid-template-columns:repeat(6,1fr);gap:7px;margin:15px 0 6px}
+footer button{grid-column:span 2;font-size:13px;padding:9px 2px}
+footer #duel,footer #relay{grid-column:span 3;color:#ffdfbd;border-color:#ffb67f66;background:#6732236b;font-size:14px}
+footer #relay{color:#a9f3e3;border-color:#85e3ce66;background:#21646242}
+#linkbox{gap:4px}
+.encore #match,.encore .scores,.encore #bells,.encore #handoff,.encore #replay,.encore #duel,.encore #auto{display:none!important}
+.encore footer{display:flex}
+.encore #left{color:#ffb499}.encore #right{color:#90eadc}
+.encore #left.on,.encore #right.on{color:#11162c}
+#status{margin-top:14px}#finish button{font-size:14px}
+#relay:hover,#duel:hover,footer button:hover{border-color:#ffb766}
+#device:before{content:'◉ ';font-size:11px}
+@media(min-width:821px){article{width:min(100%,calc((94svh - 105px)*1.333));justify-self:center}section{max-width:384px}#guide{font-size:clamp(13px,1.18vw,16px)}}
+@media(max-width:820px){main{display:flex;max-width:570px;gap:12px;padding:18px 0}h1{font-size:22px;letter-spacing:.1em}h2{font-size:17px;display:inline-block;margin:5px 0 2px 8px}
+#status{font-size:12px;margin:10px 0 4px}#guide{min-height:0;font-size:13px;margin:4px 0}#bells{margin-top:4px}#bells span{padding:3px 1px}#secret{font-size:12px}footer{margin-top:8px}#hardware{font-size:11px}nav button{min-height:44px}}
+@media(max-height:510px) and (orientation:landscape){main{display:grid;width:96vw;grid-template-columns:54% 42%;align-items:start}h2,#best,#bells,#secret,hr,#hardware{display:none}h1{display:block;font-size:24px;margin:2px 0}section{max-height:95svh;overflow:auto}article{width:min(100%,calc((96svh - 86px)*1.333));justify-self:center}nav button{min-height:34px;padding:6px 0}#status{margin-top:8px;font-size:11px;min-height:19px}}
 </style>
 <main><article><canvas width="320" height="240" aria-label="偷月猫游戏画面"></canvas><p id="status" aria-live="polite"></p>
 <nav><button id="left">← 左倾</button><button id="cover">按住遮光</button><button id="right">右倾 →</button></nav></article>
 <section><small id="name"></small><h1>偷月猫<span>姑苏</span></h1><h2 id="story"></h2><hr><p id="guide"></p>
 <div id="bells" aria-label="本局收集"><span>檐铃</span><span>水铃</span><span>影铃</span></div><p id="secret"></p><div class="scores"><label>挑战码 <input id="code" inputmode="numeric" maxlength="3" value="314"></label><button id="set">开局</button><span id="score"></span></div><p id="best"></p>
-<nav id="replay"><button data-ch="1">重回屋脊</button><button data-ch="2">再渡河</button><button data-ch="3">再入林</button></nav><div id="match" hidden><strong id="racer"></strong><p id="first"></p><p id="second"></p></div><div id="finish"><button hidden id="handoff">换人</button><button hidden id="card">保存月帖</button></div><footer><button id="duel">双人追影</button><button id="auto">看一遍</button><button id="reset">从头来</button><button id="sound">开启音效</button></footer><div id="linkbox"><button id="device">连接 Wio Terminal</button><button hidden id="report" style="margin-left:12px;padding:5px 9px;font-size:12px">导出输入记录</button><span hidden id="meters"><progress id="level" max="1023" value="0"></progress><span id="reading"></span></span></div><p id="hardware">空格遮光，方向键移动。手机可双指同按。</p></section></main>
+<nav id="replay"><button data-ch="1">重回屋脊</button><button data-ch="2">再渡河</button><button data-ch="3">再入林</button></nav><div id="match" hidden><strong id="racer"></strong><p id="first"></p><p id="second"></p></div><div id="finish"><button hidden id="handoff">换人</button><button hidden id="card">保存月帖</button></div><footer><button id="duel">双人追影</button><button id="relay">双猫接月</button><button id="auto">看一遍</button><button id="reset">从头来</button><button id="sound">开启音效</button></footer><div id="linkbox"><button id="device">连接 Wio Terminal</button><button hidden id="report" style="margin-left:12px;padding:5px 9px;font-size:12px">导出输入记录</button><span hidden id="meters"><progress id="level" max="1023" value="0"></progress><span id="reading"></span><span id="checks" style="display:block;color:#94e1cc;font-size:12px"></span></span></div><p id="hardware">空格遮光，方向键移动。也可以直接按住画面。</p></section></main>
 <script>
 const canvas=document.querySelector('canvas'),el=id=>document.getElementById(id);

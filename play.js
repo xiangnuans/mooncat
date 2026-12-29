@@ -42,6 +42,7 @@ const title = {
 };
 function message(g) {
   const { mode: m, n, x, t, cover } = g;
+  if (m === 'bargain') return '← 保留铃铛，重走森林　·　→ 送一铃，越过这盏灯';
   if (g.waitRelease) return '先松开遮光，回正方向，再动手。';
   if (m === 'caught') return '露馅了！铃铛还在，重来这一夜。';
   if (m === 'clear')
@@ -60,9 +61,7 @@ function message(g) {
     if (x < 66 && !g.bells[0]) return '遮住光，带着月亮碰一下铃铛。';
     if (cover && g.gong && g.lamp > x && g.lamp - x < 66) return '鹤醒了！松开遮光，藏回天上。';
     if (!cover && g.gong)
-      return g.lamp < x - 4 && cos(g.t * 1.65 + g.phase) < 0
-        ? '灯笼过去了，遮光向右！'
-        : '藏好月亮，等灯笼往左走。';
+      return g.y < 90 && canCross(g) ? '灯笼过去了，遮光向右！' : '藏好月亮，等灯笼往左走。';
     return g.gong ? '遮光向右，快送到猫嘴边。' : '先遮光，带月亮向右碰纸鹤。';
   }
   if (n === 2) {
@@ -104,6 +103,7 @@ function clearKeys() {
   for (const k in keys) keys[k] = false;
 }
 function start(demo = false) {
+  drag = null;
   if (duel) {
     duel.finished = false;
     duel.runs[duel.turn] = contestant();
@@ -120,6 +120,14 @@ function start(demo = false) {
   el('auto').textContent = demo ? '自己玩' : '看一遍';
 }
 function down(k) {
+  if (relay) {
+    if (relay.phase === 'won') {
+      pauseStory(true);
+      return;
+    }
+    keys[k] = true;
+    return;
+  }
   if (duel?.finished) return;
   if (auto || endings.includes(game.mode)) start();
   keys[k] = true;
@@ -142,6 +150,15 @@ document.addEventListener('click', (e) => {
   if (e.target.matches('button')) e.target.blur();
 });
 window.onkeydown = (e) => {
+  if (relay) {
+    if (e.repeat || e.ctrlKey || e.metaKey || e.altKey) return;
+    if (e.code === 'Escape') return pauseStory(false);
+    if (e.code === 'KeyR') return pauseStory(true);
+    if (e.code === 'KeyA' || e.code === 'KeyL') {
+      paws[e.code === 'KeyA' ? 'a' : 'l'] = true;
+      return;
+    }
+  }
   if (
     e.code === 'Space' &&
     e.target?.matches?.('button:focus-visible') &&
@@ -160,13 +177,19 @@ window.onkeydown = (e) => {
     e.preventDefault();
     if (!e.repeat) down(e.code);
   }
-  if (e.code === 'KeyR' && !e.repeat && !duel?.finished) start();
+  if (!relay && e.code === 'KeyR' && !e.repeat && !duel?.finished) start();
 };
 window.onkeyup = (e) => {
+  if (e.code === 'KeyA' || e.code === 'KeyL') paws[e.code === 'KeyA' ? 'a' : 'l'] = false;
   if (e.code in keys) keys[e.code] = false;
 };
-window.onblur = clearKeys;
-el('reset').onclick = el('set').onclick = () => start();
+window.onblur = () => {
+  clearKeys();
+  paws.a = paws.l = false;
+  drag = null;
+};
+el('relay').onclick = () => pauseStory(!relay);
+el('reset').onclick = el('set').onclick = () => (relay ? pauseStory(true) : start());
 el('auto').onclick = () => start(!auto);
 el('sound').onclick = () => {
   if (!ac) {
@@ -226,7 +249,8 @@ function scoreMusic(g) {
 let diag;
 function initReport() {
   diag = {
-    build: '0.4.0-rc.1',
+    build: '0.5.0-rc.1',
+    relay: [],
     play: [],
     mixedInput: false,
     source: 'MC1 serial · unverified hardware',
@@ -248,12 +272,23 @@ function observe(m) {
     diag.invalid++;
     return;
   }
-  if (auto || Object.values(keys).some(Boolean)) diag.mixedInput = true;
+  if (auto || drag || paws.a || paws.l || Object.values(keys).some(Boolean)) diag.mixedInput = true;
   diag.frames++;
   diag.states[m.state]++;
   diag.range = [Math.min(m.light, diag.range[0]), Math.max(m.light, diag.range[1])];
   if (device && !device.cover && m.cover) diag.shades++;
   if (device && device.axis !== m.axis) diag[['left', 'recentered', 'right'][m.axis + 1]]++;
+  say(
+    'checks',
+    [
+      ['遮光', diag.shades],
+      ['左倾', diag.left],
+      ['右倾', diag.right],
+      ['回正', diag.recentered],
+    ]
+      .map(([k, n]) => (n ? '✓ ' : '○ ') + k)
+      .join('　') + (diag.mixedInput ? '　混合输入' : ''),
+  );
   const evt = [m.state, m.cover ? 1 : 0, m.axis];
   if (!device || device.state !== m.state || device.axis !== m.axis || device.cover !== m.cover) {
     if (diag.transitions.length < 600) diag.transitions.push([diag.frames, ...evt, m.light]);
@@ -340,6 +375,7 @@ async function connect() {
     );
   } finally {
     opening = false;
+    if (device && relay) resetGrip();
     device = null;
     neutral = false;
     el('meters').hidden = true;
@@ -369,6 +405,7 @@ function frame(now) {
   clock += dt;
   carry += dt;
   if (device && now - lastSample > 260) {
+    if (relay) resetGrip();
     device = null;
     neutral = false;
     el('meters').hidden = true;
@@ -376,13 +413,45 @@ function frame(now) {
     say('hardware', '数据中断，已释放输入。');
   }
   const pad = neutral && device && [1, 2].includes(device.state) ? device : null;
+  if (relay) {
+    while (carry >= 1 / 60) {
+      const held = pawInput(pad);
+      if (relayNeutral) {
+        if (!held && !pad?.axis && !pad?.cover) relayNeutral = false;
+      } else {
+        if (device && (drag || paws.a || paws.l || Object.values(keys).some(Boolean)))
+          diag.mixedInput = true;
+        let phase = relay.phase;
+        relay.tick(held);
+        if (device && phase !== relay.phase && diag.relay.length < 150)
+          diag.relay.push([
+            diag.frames,
+            relay.phase,
+            relay.side,
+            relay.passes,
+            relay.misses,
+            !!relay.high,
+          ]);
+      }
+      carry -= 1 / 60;
+    }
+    relayPanel(relay, pad);
+    drawRelay(relay, clock);
+    requestAnimationFrame(frame);
+    return;
+  }
   const g = game;
   while (carry >= 1 / 60) {
     input = auto
       ? g.guide()
-      : [!!(keys.Space || pad?.cover), +keys.ArrowRight - keys.ArrowLeft || pad?.axis || 0];
-    if (device && (auto || Object.values(keys).some(Boolean))) diag.mixedInput = true;
+      : touchMove(g) || [
+          !!(keys.Space || pad?.cover),
+          +keys.ArrowRight - keys.ArrowLeft || pad?.axis || 0,
+        ];
+    if (device && (auto || drag || Object.values(keys).some(Boolean))) diag.mixedInput = true;
+    const modeBefore = g.mode;
     g.tick(...input);
+    if (modeBefore !== g.mode) drag = null;
     recordRun(g);
     if (device && diag.play.length < 150) {
       const event = [
@@ -483,6 +552,37 @@ function frame(now) {
       id === 'cover' ? input[0] : input[1] === (id === 'left' ? -1 : 1),
     );
   renderContest(g);
+  if (g.mode === 'bargain') {
+    say('story', '它也想要一枚铃。');
+    say(
+      'guide',
+      '留铃可以重试这一夜。送掉一枚旧铃就能越过这盏灯，但会错过三铃结局，也会影响排名。',
+    );
+    say('secret', '一局只能借路一次。');
+  }
+  if (!choice && !end && g.mode === 'play' && !pad && !auto) {
+    say(
+      'guide',
+      [
+        '',
+        '按住月亮向右滚，纸鹤展翅就松手。等绿箭头亮起，再按住送到猫嘴边。',
+        '按住金环划船，白线进入金色区时松手。第三轮月影会游动。',
+        '按住猫右边蓄力，等弧线变金、落点变绿再松手。跳两次后，按住铃印试试。',
+      ][g.n],
+    );
+  }
+  say('left', choice ? '← 还月' : m === 'bargain' ? '← 留铃重来' : '← 左倾');
+  say('right', choice ? '藏月 →' : m === 'bargain' ? '送铃借路 →' : '右倾 →');
+  if ((choice && !g.all) || m === 'bargain') say('cover', '松手后选方向');
+  if (
+    !device &&
+    !port &&
+    !opening &&
+    !el('hardware').classList.contains('warn') &&
+    el('hardware').textContent.startsWith('空格')
+  )
+    say('hardware', '空格遮光，方向键移动。也可以直接按住画面。');
+  say('relay', duel?.turn && duel.finished ? '一起接月' : '双猫接月');
   el('cover').classList.toggle(
     'call',
     !!g.grace || (g.n === 2 && abs(g.sweet - g.charge) <= 13) || (g.n === 3 && g.charge >= 34),
@@ -492,6 +592,7 @@ function frame(now) {
   scoreMusic(g);
   paint(g, clock);
   trail(g);
+  cues(g, clock, pad);
   requestAnimationFrame(frame);
 }
 for (let b of el('replay').children)
