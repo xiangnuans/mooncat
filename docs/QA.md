@@ -1,4 +1,4 @@
-# 复现实验 · 0.6.0-rc.1
+# 复现实验 · 0.7.0-rc.1
 
 在仓库根目录执行。浏览器实测环境为 macOS、Chrome 和 Node.js 25.6.1，设备输入为合成数据。测试浏览器必须安装在本机。
 
@@ -6,6 +6,8 @@
 sh build.sh
 c++ -std=c++14 controller/test.cpp -o /tmp/mooncat-hand && /tmp/mooncat-hand
 npm install --no-save --package-lock=false --ignore-scripts playwright-core@1.60.0
+node tests/hand.cjs
+c++ -std=c++14 tests/lantern.cpp -o /tmp/mc-light && node tests/lantern.cjs /tmp/mc-light
 node tests/mirror.cjs
 node tests/river.cjs
 node tests/relay.cjs
@@ -26,7 +28,9 @@ node tests/serial.cjs
 | gestures.cjs | 390px 窄屏指针输入通关，单键接月，下载月帖，恢复进度 |
 | mirror.cjs | 1,000 种不同的排列和时序，逐条检查满分、持续按住、正负 5 帧偏差、回放重算及损坏链接 |
 | river.cjs | 浏览器用空格跑完 15 枚月，检查暂停恢复、保存月帖、好友追影、指针操作和重开 |
-| serial.cjs | 加测镜河遮光潜水、见光上升和诊断记录。 模拟分片串口，未回正不抢输入，数据中断后清空，导出统计并断开 |
+| hand.cjs | 1,000 组三印完整结局，两种明暗极性、四组光差，数字按键、错向和中途重置 |
+| lantern.cpp + lantern.cjs | 真实控制器输入滤波代码处理 144 条合成手势轨迹，含噪声与丢样，共 51,024 次串口解析，全部点亮三盏灯 |
+| serial.cjs | 掌心灯三灯、摘要、断流以及 加测镜河遮光潜水、见光上升和诊断记录。 模拟分片串口，未回正不抢输入，数据中断后清空，导出统计并断开 |
 
 浏览器流程使用自动化输入。双人测试在当前目录生成 test- 开头的图片。引擎测试按每秒 60 步计算，统计的是游戏内的操作窗口，不能用于推断硬件端到端延迟或真人通关率。
 
@@ -52,3 +56,5 @@ node tests/feedback.cjs /tmp/mooncat-samples
 在 macOS 上得到 4,000 局分月结局，4,678,184 帧预测与 C++ 输出一致。这里用固定幅度、理想采样和闭环引导，未模拟真实串口抖动、手抖和光线变化。把事先录好的键盘时序直接套到传感器上可能在第二夜错过收线时机，务必按场上反馈操作。
 
 接月的 relay 数组最多 150 项。每项依次记录串口帧号、阶段、猫的方向、成功次数、漏接次数和是否高抛。模拟串口测试覆盖接月的按住与松开发射。指针测试用桌面浏览器鼠标事件，未覆盖手机实机。
+
+硬件端仅完成编译。掌心灯测试用合成读数模拟手的移动和倾斜，无法覆盖真实传感器的安装角度、环境光闪烁和电脑的串口排队。未将模拟结果当作真人试玩或板载测试。

@@ -117,7 +117,7 @@ el('handoff').onclick = () => {
   if (duel?.finished) race(1 - duel.turn);
 };
 el('card').onclick = () => {
-  if(mirror)return riverCard();
+  if (mirror) return riverCard();
   if (relay) return relayCard();
   if (!endings.includes(game.mode) || auto || game.retry || game.age < 1.2) return;
   const postcard = document.createElement('canvas');
@@ -148,7 +148,14 @@ el('card').onclick = () => {
     a.fillText(el('second').textContent, 52, 951);
   } else {
     a.fillText(lineScore([game.bells.filter(Boolean).length, game.fails, game.total]), 52, 910);
-    a.fillText('约一场同码挑战，看看你能偷走哪一轮月。', 52, 952);
+    a.fillText(
+      '奇遇印   ' +
+        ['月兔出逃', '锦鲤飞天', '守灯击掌']
+          .map((s, i) => (game.tales[i] ? s : '····'))
+          .join('   /   '),
+      52,
+      952,
+    );
   }
   let link = document.createElement('a');
   link.href = postcard.toDataURL();

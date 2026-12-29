@@ -2,7 +2,7 @@
 
 有一块闲置的 Wio Terminal 吗？想请你试试，掌心遮光能不能让屋檐上的猫吃到月亮。可以只试第一夜。只收设备表现，不用寄板或购买配件。
 
-[English quick test](#english-quick-test) · [下载候选版](https://github.com/xiangnuans/mooncat/archive/refs/tags/v0.6.0-rc.1.zip) · [反馈入口](https://github.com/xiangnuans/mooncat/issues)
+[English quick test](#english-quick-test) · [下载候选版](https://github.com/xiangnuans/mooncat/archive/refs/tags/v0.7.0-rc.1.zip) · [反馈入口](https://github.com/xiangnuans/mooncat/issues)
 
 ## 备好设备
 
@@ -39,13 +39,22 @@ python3 -m http.server 8800 --bind 127.0.0.1
 | 光差小或反向 | 在游戏实际光照下重做校准。光差小于 30 时按 A 代替遮光，并注明按键模式。X 轴校准不成功时记录持板方向。 |
 | 数据中断 | 超过 260 毫秒后清空输入，重新连接并回正。状态 3 表示加速度计未就绪。 |
 
+## 掌心灯 · 可以只测这一项
+
+已安装本项目 0.4 至 0.6 的 MC1 固件可以直接沿用。请先按上面的 B、C 步骤校准，电脑上打开[掌心灯](https://xiangnuans.github.io/mooncat/?v=07rc1#palm)并连接开发板。游戏画面在浏览器，板载屏幕无需点亮。
+
+1. 板子放平见光，再按提示用手盖住背面光感。两次均保持约半秒。不要用 A 替代。
+2. 向左倾，缓缓改变掌心距离，让遮光读数停在 30% 到 70%。看到「接住了」后移开手，板子回正，第一盏灯升空。
+3. 再向右倾试一次，最后放平接第三盏。若光差太小，换到亮处重新按 B、C 并点「重新接光」。
+4. 可以点「生成反馈」，手动复制摘要到[原帖](https://github.com/xiangnuans/mooncat/issues/1)。请另写明实机或模拟、手势是否跟手、左右是否反向。摘要不自动发送，不含地址、序列号或传感器原始记录。断流后如还在接灯，请重新标定。按 Esc 可回原局。
+
 ## 可选加测 · 双猫接月
 
 请在连接后做一次遮光、左右倾和回正，看看四个标志是否都打勾。点「双猫接月」，回正见光。向左倾斜、遮光约一秒再移开手。月亮飞过石桥后，向右倾，等右爪圆环变金再遮光。请记录是否能低抛和高抛、有没有抬手不出月或一盖就误接。应用只检查收到的信号，不能区分 A 键与真实遮光。
 
 ## 可选加测 · 镜河追月
 
-连接后点「镜河追月」，或先[直达 314 号河道](https://xiangnuans.github.io/mooncat/?v=06rc1#river-314)再连接。板子回正，保持见光，再用手掌盖住感光处。检查黑猫是否换乘锦鲤，移开手后纸鹤能否及时接住它。第六枚是青月，按画面提示换边。若没接到，请说明手还没动就触发、刚好触发，还是手已移开却一直没触发。仅用手掌操作时请勿同时按键或触屏。可以只回复文字。
+连接后点「镜河追月」，或先[直达 314 号河道](https://xiangnuans.github.io/mooncat/?v=07rc1#river-314)再连接。板子回正，保持见光，再用手掌盖住感光处。检查黑猫是否换乘锦鲤，移开手后纸鹤能否及时接住它。第六枚是青月，按画面提示换边。若没接到，请说明手还没动就触发、刚好触发，还是手已移开却一直没触发。仅用手掌操作时请勿同时按键或触屏。可以只回复文字。
 
 ## 如愿意帮忙录像
 
@@ -73,4 +82,6 @@ A short note about calibration, reversals or missed gestures is welcome on GitHu
 
 Optional relay test (双猫接月). Level the board uncovered. Tilt left, cover for a second, then uncover to throw. Tilt right, wait for the gold ring and cover to catch. Report any missed release, false catch or accidental reversal in [issue #1](https://github.com/xiangnuans/mooncat/issues/1). No video required.
 
-Optional [Mirror River test](https://xiangnuans.github.io/mooncat/?v=06rc1#river-314). Connect, keep the board level and uncover it. Cover the sensor to dive, then uncover to fly. At the sixth moon, switch sides on the cue. Tell us if the transition felt early, late or responsive. Please distinguish a palm gesture from pressing the fallback button.
+Optional [Mirror River test](https://xiangnuans.github.io/mooncat/?v=07rc1#river-314). Connect, keep the board level and uncover it. Cover the sensor to dive, then uncover to fly. At the sixth moon, switch sides on the cue. Tell us if the transition felt early, late or responsive. Please distinguish a palm gesture from pressing the fallback button.
+
+**Optional short Wio test.** After B/C calibration, [open Lantern Hand](https://xiangnuans.github.io/mooncat/?v=07rc1#palm). Connect, keep level, uncover fully, then cover completely for half a second each. Tilt left. Vary your palm distance until the shade meter stays in the middle (30–70%). When the firefly locks, level and uncover to release the lantern. Repeat tilted right, then level. No button substitute. “生成反馈” prepares a text summary for manual copying. No automatic upload. A note on which step worked or failed is enough.

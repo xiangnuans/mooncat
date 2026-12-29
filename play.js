@@ -158,7 +158,7 @@ document.addEventListener('click', (e) => {
   if (e.target.matches('button')) e.target.blur();
 });
 window.onkeydown = (e) => {
-  if (e.target === el('raceLink')) {
+  if (e.target === el('note') || e.target === el('raceLink')) {
     if (e.code === 'Escape') e.target.blur();
     return;
   }
@@ -168,6 +168,11 @@ window.onkeydown = (e) => {
   }
   if (suspended) {
     if (e.code === 'Escape') suspendGame(false);
+    return;
+  }
+  if (palm) {
+    if (e.code === 'Escape') leavePalm();
+    if (e.code === 'KeyR') palm.reset();
     return;
   }
   if (mirror) {
@@ -274,7 +279,8 @@ function scoreMusic(g) {
 let diag;
 function initReport() {
   diag = {
-    build: '0.6.0-rc.1',
+    build: '0.7.0-rc.1',
+    palm: [],
     mirror: [],
     relay: [],
     play: [],
@@ -298,7 +304,8 @@ function observe(m) {
     diag.invalid++;
     return;
   }
-  if (auto || drag || paws.a || paws.l || Object.values(keys).some(Boolean)) diag.mixedInput = true;
+  if (!palm && (auto || drag || paws.a || paws.l || Object.values(keys).some(Boolean)))
+    diag.mixedInput = true;
   diag.frames++;
   diag.states[m.state]++;
   diag.range = [Math.min(m.light, diag.range[0]), Math.max(m.light, diag.range[1])];
@@ -366,9 +373,11 @@ async function connect() {
         let m = readWio(l);
         observe(m);
         if (!m) continue;
+        if (palm && device && performance.now() - lastSample > 260) lostHand();
         if (!device || m.state !== device.state) neutral = false;
         if (!m.cover && !m.axis) neutral = true;
         device = m;
+        onPalm(m);
         lastSample = performance.now();
         el('meters').hidden = false;
         el('level').value = m.light;
@@ -401,6 +410,7 @@ async function connect() {
     );
   } finally {
     opening = false;
+    if (palm) palm.reset();
     if (device && relay) resetGrip();
     device = null;
     neutral = false;
@@ -434,6 +444,7 @@ function frame(now) {
     device = null;
     neutral = false;
     el('meters').hidden = true;
+    lostHand();
     diag.gaps++;
     say('hardware', '数据中断，已释放输入。');
   }
@@ -443,6 +454,12 @@ function frame(now) {
   }
   clock += dt;
   carry += dt;
+  if (palm) {
+    carry = 0;
+    palmScene(clock);
+    requestAnimationFrame(frame);
+    return;
+  }
   const pad = neutral && device && [1, 2].includes(device.state) ? device : null;
   if (mirror) {
     while (carry >= 1 / 60) {
@@ -630,6 +647,40 @@ function frame(now) {
   );
   if (g.grace && g.mode === 'play') say('cover', '松手 · 藏月');
   if (g.n === 3 && g.charge >= 34) say('cover', '保持方向 · 松手');
+  if (!duel) {
+    const item = ['兔', '鲤', '爪'];
+    if (g.mode === 'clear' || choice || end) {
+      say(
+        'secret',
+        '奇遇印　' +
+          item.map((v, i) => (g.tales[i] ? v : '〇')).join('　') +
+          '　·　' +
+          g.tales.filter(Boolean).length +
+          ' / 3',
+      );
+      if (g.mode === 'clear')
+        say(
+          'status',
+          g.n === 1
+            ? g.tales[0]
+              ? '月亮里跑出了一只兔子。'
+              : '下次，趁纸鹤刚展翅就松手。'
+            : g.tales[1]
+              ? '钓起一尾鱼，整条河跟着上了天。'
+              : '试试两次金色提竿，看看水里藏着什么。',
+        );
+      if (end && g.tales.every(Boolean) && g.age > 2.8) say('story', '原来它一直在等月兔回家。');
+      if (!end && g.mode === 'play' && g.n === 1 && !g.tales[0] && !g.bells[0])
+        say('secret', '先往左，找一枚铃。松手够快，还能碰见藏在月亮里的小家伙。');
+      if (g.mode === 'clear')
+        say(
+          'guide',
+          g.n === 1
+            ? '它吃了一口月亮，掉进水里的那一半却自己游走了。'
+            : '猫循着岸边的萤火走进林子，远处也有一双眼睛，正等着它。',
+        );
+    }
+  }
   scoreMusic(g);
   paint(g, clock);
   trail(g);
@@ -646,6 +697,7 @@ for (let b of el('replay').children)
   };
 start();
 const letter = MirrorRun.decode(location.hash.slice(1));
-if (letter) newMirror(letter.code, letter);
+if (location.hash === '#palm') enterPalm();
+else if (letter) newMirror(letter.code, letter);
 else if (/^#river-\d{3}$/.test(location.hash)) newMirror(Number(location.hash.slice(-3)));
 requestAnimationFrame(frame);

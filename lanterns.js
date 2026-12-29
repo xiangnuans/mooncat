@@ -275,6 +275,7 @@ const getX = (e) =>
     320,
   );
 canvas.onpointerdown = (e) => {
+  if(palm)return;
   if (mirror) {
     if (drag || e.button !== 0) return;
     if (mirror.run.done) {

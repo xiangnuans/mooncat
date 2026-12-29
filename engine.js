@@ -11,6 +11,7 @@ class Night {
     this.waitRelease = false;
     this.retry = false;
     this.spent = false;
+    this.tales = [false, false, false];
     this.chapter(1);
   }
   chapter(n) {
@@ -41,6 +42,11 @@ class Night {
     this.face = 1;
     this.flick = 0;
     this.ward = false;
+    this.pounce = 0;
+    this.footfall = 0;
+    this.splash = 0;
+    this.rabbit = 0;
+    this.lastPerfect = false;
   }
   get lamp() {
     return 156 + 46 * Math.sin(1.65 * this.t + this.phase);
@@ -115,6 +121,7 @@ class Night {
     }
     if (!this.active && (c || d)) this.active = true;
     this.age += 1 / 60;
+    for (const k of ['pounce', 'footfall', 'splash', 'rabbit']) if (this[k] > 0) this[k]--;
     if (this.active) this.t += 1 / 60;
     this.fx = this.fx.filter((p) => this.t - p.t < 0.65);
     if (this.mode === 'bargain') {
@@ -196,6 +203,10 @@ class Night {
       return;
     }
     if (this.grace > 0) {
+      if (this.grace >= 9) {
+        this.tales[0] = true;
+        this.rabbit = 110;
+      }
       this.grace = 0;
       this.burst(this.x, this.y, '#80e4de');
     }
@@ -261,12 +272,16 @@ class Night {
       const e = Math.abs(this.charge - this.sweet);
       if (released && e <= 13) {
         this.lastPerfect = e <= 6;
+        this.splash = 52;
         if (this.lastPerfect) this.perfect++;
         this.burst(this.x, 166);
         tone(523 + this.count * 131, 0.32);
         this.count++;
         if (this.count === 3) {
-          if (this.perfect >= 2) this.bell();
+          if (this.perfect >= 2) {
+            this.bell();
+            this.tales[1] = true;
+          }
           this.pass();
         } else this.lure = 56;
       } else {
@@ -286,8 +301,13 @@ class Night {
       this.x = clamp(this.origin + this.side * 80 * p, 22, 291);
       this.y = 182 - 60 * Math.sin(Math.PI * p);
       if (!this.dash) {
+        this.footfall = 18;
         this.burst(this.x, 180);
-        if (Math.abs(this.origin - this.mark) <= 7 && this.side > 0) this.bell();
+        if (Math.abs(this.origin - this.mark) <= 7 && this.side > 0) {
+          this.bell();
+          this.tales[2] = true;
+          this.pounce = 96;
+        }
         if (this.beams.some((b) => b.lit && Math.abs(this.x - b.x) < 21)) return this.lose();
       }
     } else if (c) {

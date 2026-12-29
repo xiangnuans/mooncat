@@ -123,12 +123,21 @@ footer #duel,footer #relay{grid-column:span 2}
 #device{font-size:13px}
 @media(max-width:820px){#status{font-size:13px}#guide{font-size:13px}footer button{min-height:40px}#pause{margin-top:1px}#score{white-space:nowrap}}
 @media(max-height:535px) and (orientation:landscape){#hardware,#best,#secret{display:none}#status{margin:4px auto;font-size:11px;min-height:16px}#guide{font-size:12px}footer{margin-top:4px}footer button{min-height:34px}article{width:min(100%,calc((100svh - 90px)*1.33))}section{min-width:0}}
+#palm,#againHand{padding:6px 9px;font-size:12px;color:#ffdc97;border:1px solid #ab844c82;background:#56342b51}
+#againHand,.mirror #palm,.encore #palm{display:none}
+.palm #againHand{display:inline-block}
+.palm article nav,.palm footer,.palm #match,.palm #replay,.palm #finish,.palm .scores,.palm #bells{display:none!important}
+.palm #linkbox{display:flex;gap:8px;flex-wrap:wrap}
+#linkbox{flex-wrap:wrap}
+#handSummary{padding:4px 9px;font-size:12px;color:#ffdb9b}
+#note[hidden],#handSummary[hidden]{display:none!important}
+#note{display:block;width:100%;box-sizing:border-box;height:5.3em;resize:vertical;font-size:13px;line-height:1.5;background:#0e1a2d;color:#e2e5ca;border:1px solid #756646;padding:.5em}
 </style>
 <main><article><canvas width="320" height="240" aria-label="偷月猫游戏画面"></canvas><p id="status" aria-live="polite"></p>
 <nav><button id="left">← 左倾</button><button id="cover">按住遮光</button><button id="right">右倾 →</button></nav></article>
 <section><button id="pause" aria-label="暂停游戏" title="暂停游戏 (P)">Ⅱ 暂停</button><small id="name"></small><h1>偷月猫<span>姑苏</span></h1><h2 id="story"></h2><hr><p id="guide"></p>
 <div id="bells" aria-label="本局收集"><span>檐铃</span><span>水铃</span><span>影铃</span></div><p id="secret"></p><div class="scores"><label>挑战码 <input id="code" inputmode="numeric" maxlength="3" value="314"></label><button id="set">开局</button><span id="score"></span></div><p id="best"></p>
-<nav id="replay"><button data-ch="1">重回屋脊</button><button data-ch="2">再渡河</button><button data-ch="3">再入林</button></nav><div id="match" hidden><strong id="racer"></strong><p id="first"></p><p id="second"></p></div><div id="finish"><button hidden id="handoff">换人</button><button hidden id="card">保存月帖</button><button hidden id="shareRace">寄出猫影</button></div><input readonly hidden id="raceLink" aria-label="猫影挑战链接"><footer><button id="mirror">镜河追月</button><button id="duel">双人追影</button><button id="relay">双猫接月</button><button id="auto">看一遍</button><button id="reset">从头来</button><button id="sound">开启音效</button></footer><div id="linkbox"><button id="device">连接 Wio Terminal</button><button hidden id="report" style="margin-left:12px;padding:5px 9px;font-size:12px">导出输入记录</button><span hidden id="meters"><progress id="level" max="1023" value="0"></progress><span id="reading"></span><span id="checks" style="display:block;color:#94e1cc;font-size:12px"></span></span></div><p id="hardware">空格遮光，方向键移动。也可以直接按住画面。</p></section></main><aside id="stop" role="dialog" aria-modal="true" aria-label="暂停" hidden><strong>月色稍歇</strong><p>进度已暂停，回来从这里继续。</p><button id="resume">继续游玩　P</button></aside>
+<nav id="replay"><button data-ch="1">重回屋脊</button><button data-ch="2">再渡河</button><button data-ch="3">再入林</button></nav><div id="match" hidden><strong id="racer"></strong><p id="first"></p><p id="second"></p></div><div id="finish"><button hidden id="handoff">换人</button><button hidden id="card">保存月帖</button><button hidden id="shareRace">寄出猫影</button></div><input readonly hidden id="raceLink" aria-label="猫影挑战链接"><footer><button id="mirror">镜河追月</button><button id="duel">双人追影</button><button id="relay">双猫接月</button><button id="auto">看一遍</button><button id="reset">从头来</button><button id="sound">开启音效</button></footer><div id="linkbox"><button id="device">连接 Wio Terminal</button><button id="palm">掌心灯 · Wio</button><button id="againHand">重新接光</button><button hidden id="handSummary">生成反馈</button><textarea hidden readonly id="note" aria-label="掌心灯测试摘要"></textarea><button hidden id="report"  style="margin-left:12px;padding:5px 9px;font-size:12px">导出输入记录</button><span hidden id="meters"><progress id="level" max="1023" value="0"></progress><span id="reading"></span><span id="checks" style="display:block;color:#94e1cc;font-size:12px"></span></span></div><p id="hardware">空格遮光，方向键移动。也可以直接按住画面。</p></section></main><aside id="stop" role="dialog" aria-modal="true" aria-label="暂停" hidden><strong>月色稍歇</strong><p>进度已暂停，回来从这里继续。</p><button id="resume">继续游玩　P</button></aside>
 <script>
 const canvas=document.querySelector('canvas'),el=id=>document.getElementById(id);
 const w = 320,
@@ -361,7 +370,7 @@ function moon(x, y, r, t) {
   ctx.restore();
   box(x - r * 0.67, y - r * 0.65, 3, 2, '#fffce0');
 }
-function kitty(x, y, t, mode, look, breed = 0, tailSide = 1) {
+function kitty(x, y, t, mode, look, breed = 0, tailSide = 1, motion = {}) {
   let win = mode === 'full',
     shock = mode === 'caught',
     d = win ? 1.7 * sin(t * 4) : shock ? -4 : sin(t * 3) * 1.6;
@@ -370,23 +379,58 @@ function kitty(x, y, t, mode, look, breed = 0, tailSide = 1) {
     orange = '#ffbd58';
   ctx.save();
   ctx.translate(round(x), round(y));
+  // The ears, gaze, leading paw and tail respond on different beats.
+  const crouch = motion.crouch || 0,
+    spring = motion.spring || 0,
+    paw = motion.paw || 0;
+  const focus = clamp(look, -3, 3),
+    head = motion.pitch || 0,
+    glance = motion.glance || 0;
+  const blink = (t + breed * 0.31) % 5.2;
+  const nap = motion.nap || false;
+  ctx.scale(1 + crouch * 0.11 - spring * 0.07, 1 - crouch * 0.2 + spring * 0.1);
   for (let i = 0; i < 43; i++) {
     let u = tailSide * (17 + sin(i * 0.074) * 22),
-      v = -8 - i * 0.71 + 6 * sin(i * 0.15 + t * 4);
+      v =
+        -8 -
+        i * (0.71 - crouch * 0.35) +
+        (shock ? 2 : 6) * sin(i * 0.15 + t * (shock ? 10 : win ? 5.4 : 3.1)) -
+        (i / 43) ** 3 * (6 * sin(t * 2.1) + paw * 10);
     ell(u, v, 4.5, 4.5, fur);
     if (i > 36) ell(u, v, 3.5, 3.5, orange);
   }
   ell(0, -14, 23, 24, rim);
   ell(0, -13, 23, 24, fur);
+  ell(0, -9, 13, 13, '#ffd8971c');
+  for (let side of [-1, 1]) {
+    line(15 * side, -18, 11 * side, -14, rim, 1);
+    line(16 * side, -14, 14 * side, -12, rim, 1);
+  }
   if (win) {
     glow(0, -13, 38, '#ffaf48ba');
     moon(0, -12, 13, 0);
   }
-  ctx.translate(0, round(d) - 36 - (win ? 10 : 0));
+  ctx.translate(
+    focus * 0.8 + sin(t * 2) * 0.6,
+    round(d) - 36 - (win ? 10 : 0) + crouch * 4 + glance,
+  );
+  ctx.rotate(head);
   ctx.rotate(shock ? -0.17 : win ? 0.1 : -0.065 + 0.04 * sin(t * 2));
   for (let k of [-1, 1]) {
     ctx.save();
     ctx.scale(k, 1);
+    ctx.translate(17, -10);
+    ctx.rotate(
+      shock
+        ? 0.52
+        : nap
+          ? 0.31
+          : 0.06 * sin(t * 3 + k) +
+            0.32 * Math.pow(Math.max(0, sin(t * 3.5 + k)), 22) +
+            0.07 * k * focus -
+            crouch * 0.12,
+    );
+    ctx.translate(-17, 10);
     poly([6, -14, 23, -27, 25, 3], rim);
     poly([6, -12, 22, -25, 24, 3], fur);
     poly([12, -13, 21, -21, 21, -8], '#db6262');
@@ -404,13 +448,17 @@ function kitty(x, y, t, mode, look, breed = 0, tailSide = 1) {
   for (let k of [-1, 1]) {
     let u = k * 11,
       v = 1;
-    if ((win && (!breed || sin(t * 2) < 0.46)) || (!shock && t % 4 < 0.12)) {
+    if (
+      (win && (!breed || sin(t * 2) < 0.46)) ||
+      (!shock && (nap || blink < 0.11 || (blink > 0.25 && blink < 0.32)))
+    ) {
       line(u - 5, 1, u, -2, orange, 2);
       line(u, -2, u + 4, 1, orange, 2);
     } else {
       ell(u, v, 7, shock ? 9 : 6, shock ? '#fffcdd' : '#ffd16c');
-      ell(u + look, v - 1, shock ? 2 : 3, 5, fur);
-      box(u + look - 1, v - 4, 2, 2, '#fff9ce');
+      ell(u + focus, v - 1 + glance * 0.43, shock ? 1.8 : mode === 'ready' ? 4 : 3, 5, fur);
+      box(u + focus + 2, v + 1 + glance * 0.43, 1, 1, '#ffeed0');
+      box(u + focus - 1, v - 4 + glance * 0.43, 2, 2, '#fff9ce');
     }
     for (let j = 0; j < 2; j++) line(k * 18, 7 + j * 3, k * 30, 5 + j * 6, '#dda29a');
     box(k * 16 - 2, 8, 5, 2, '#b74b55');
@@ -428,8 +476,15 @@ function kitty(x, y, t, mode, look, breed = 0, tailSide = 1) {
   box(0, 22, 1, 2, '#764032');
   ctx.restore();
   for (let i of [-1, 1]) {
-    ell(x + i * 15, y, 7, 5, fur);
-    for (let j = -1; j <= 1; j++) box(x + i * 15 + j * 3, y + 2, 2, 1, '#977681');
+    const f = i === (look > 0 ? 1 : -1) ? paw : 0;
+    const X = x + i * (15 + 12 * f),
+      Y = y - 15 * f - (motion.step || 0) * Math.max(0, i * sin(t * 17)) * 6;
+    if (f > 0) line(x + i * 13 - 4, y - 10, X - 4, Y - 4, fur, 8);
+    ell(X, Y - 1, 7, 5, rim);
+    ell(X, Y, 7, 5, fur);
+    if (f > 0.3) ell(X, Y - 1, 3, 2, '#ff9989');
+    for (let j = -1; j <= 1; j++)
+      box(X + j * 3, Y + (f > 0.3 ? -4 : 2), 2, 1, f > 0.3 ? '#ffb19c' : '#977681');
   }
 }
 const floorY = (x) => 182 + 12 * Math.sin((Math.PI * x) / 305) - 5 * Math.exp(-x / 12);
@@ -445,6 +500,7 @@ class Night {
     this.waitRelease = false;
     this.retry = false;
     this.spent = false;
+    this.tales = [false, false, false];
     this.chapter(1);
   }
   chapter(n) {
@@ -475,6 +531,11 @@ class Night {
     this.face = 1;
     this.flick = 0;
     this.ward = false;
+    this.pounce = 0;
+    this.footfall = 0;
+    this.splash = 0;
+    this.rabbit = 0;
+    this.lastPerfect = false;
   }
   get lamp() {
     return 156 + 46 * Math.sin(1.65 * this.t + this.phase);
@@ -549,6 +610,7 @@ class Night {
     }
     if (!this.active && (c || d)) this.active = true;
     this.age += 1 / 60;
+    for (const k of ['pounce', 'footfall', 'splash', 'rabbit']) if (this[k] > 0) this[k]--;
     if (this.active) this.t += 1 / 60;
     this.fx = this.fx.filter((p) => this.t - p.t < 0.65);
     if (this.mode === 'bargain') {
@@ -630,6 +692,10 @@ class Night {
       return;
     }
     if (this.grace > 0) {
+      if (this.grace >= 9) {
+        this.tales[0] = true;
+        this.rabbit = 110;
+      }
       this.grace = 0;
       this.burst(this.x, this.y, '#80e4de');
     }
@@ -695,12 +761,16 @@ class Night {
       const e = Math.abs(this.charge - this.sweet);
       if (released && e <= 13) {
         this.lastPerfect = e <= 6;
+        this.splash = 52;
         if (this.lastPerfect) this.perfect++;
         this.burst(this.x, 166);
         tone(523 + this.count * 131, 0.32);
         this.count++;
         if (this.count === 3) {
-          if (this.perfect >= 2) this.bell();
+          if (this.perfect >= 2) {
+            this.bell();
+            this.tales[1] = true;
+          }
           this.pass();
         } else this.lure = 56;
       } else {
@@ -720,8 +790,13 @@ class Night {
       this.x = clamp(this.origin + this.side * 80 * p, 22, 291);
       this.y = 182 - 60 * Math.sin(Math.PI * p);
       if (!this.dash) {
+        this.footfall = 18;
         this.burst(this.x, 180);
-        if (Math.abs(this.origin - this.mark) <= 7 && this.side > 0) this.bell();
+        if (Math.abs(this.origin - this.mark) <= 7 && this.side > 0) {
+          this.bell();
+          this.tales[2] = true;
+          this.pounce = 96;
+        }
         if (this.beams.some((b) => b.lit && Math.abs(this.x - b.x) < 21)) return this.lose();
       }
     } else if (c) {
@@ -778,6 +853,176 @@ function readWio(s) {
 }
 
 if (typeof module !== 'undefined') module.exports = { Night, readWio };
+// All three keepsakes are earned by the player's actions. Story clocks drive
+// the choreography so pausing or retrying never advances a reveal.
+function freeHare(g, T) {
+  const a = 1 - g.rabbit / 110;
+  const x = g.gate + (264 - g.gate) * a,
+    y = 61 + 107 * a - 41 * abs(sin(a * PI * 2));
+  for (let i = 1; i < 14; i++) {
+    const f = Math.max(0, a - i * 0.012);
+    box(g.gate + (264 - g.gate) * f, 61 + 107 * f - 41 * abs(sin(f * PI * 2)), 2, 2, '#fff8b3aa');
+  }
+  sprite(x, y, 0.87, 0.2 * cos(a * PI * 4), () => {
+    glow(0, 0, 22, '#ffe68399');
+    ell(-4, 0, 9, 7, '#ffe3bb');
+    ell(-13, -1, 3, 3, '#fffbe9');
+    ell(4, -4, 6, 6, '#fffbe9');
+    for (let j of [-3, 2]) {
+      const k = sin(a * PI * 4) * 4;
+      line(4 + j, -6, j - 2 + k, -20, '#ffefcf', 4);
+      line(4 + j, -7, j - 2 + k, -19, '#ffb999', 1);
+      line(0, 4, 6 + j + k, 6, '#fff4d2', 3);
+    }
+    box(6, -6, 2, 2, '#583366');
+  });
+}
+function sealPaw(x, y, s, angle, col) {
+  sprite(x, y, s, angle, () => {
+    for (let k of [-1, 1]) {
+      ell(k * 5, 4, 7, 6, col);
+      ell(k * 4, -2, 5, 6, col);
+    }
+    for (let i = 0; i < 4; i++)
+      ell((i - 1.5) * 8, -11 - (i === 1 || i === 2 ? 5 : 0), 3.4, 4.4, col);
+  });
+}
+function skyPaw(g, T) {
+  const p = clamp((g.age - 0.12) / 1.2, 0, 1);
+  if (!p) return;
+  ctx.save();
+  ctx.globalAlpha = Math.min(1, p * 4);
+  const x = 137,
+    y = 76,
+    r = 39;
+  glow(x, y, 84, '#ed629a8a');
+  const pts = [
+    [-1, 0.17],
+    [-0.66, -0.25],
+    [-0.69, -0.92],
+    [-0.24, -0.53],
+    [0.18, -0.54],
+    [0.68, -0.96],
+    [0.64, -0.23],
+    [0.95, 0.2],
+    [0.57, 0.56],
+    [0.06, 0.74],
+    [-0.59, 0.57],
+    [-1, 0.17],
+  ];
+  const phase = Math.min(p * 1.3, 1);
+  for (let i = 1; i < pts.length; i++) {
+    const q = clamp(phase * 11 - i + 1, 0, 1);
+    if (!q) continue;
+    const [a, b] = pts[i - 1],
+      [u, v] = pts[i];
+    line(x + r * a, y + r * b, x + r * (a + (u - a) * q), y + r * (b + (v - b) * q), '#ffd88c', 1);
+    spark(x + r * a, y + r * b, 1.3 + 0.6 * sin(T * 7 + i));
+  }
+  if (p > 0.58) {
+    const f = clamp((p - 0.58) * 3, 0, 1);
+    ctx.globalAlpha = f;
+    for (let j of [-1, 1]) {
+      line(x + j * 5, y, x + j * 11, y - 4, '#fff7bc', 2);
+      line(x + j * 11, y - 4, x + j * 16, y, '#fff7bc', 2);
+    }
+    poly([x - 3, y + 5, x + 3, y + 5, x, y + 8], '#ffb887');
+    for (let i = 0; i < 3; i++) sealPaw(202 + i * 18, 84 + 15 * i, 0.45 * f, -0.45, '#fff1ab');
+  }
+  ctx.restore();
+}
+function fishRain(g, T) {
+  const p = 1 - g.splash / 52;
+  for (let s of [-1, 1])
+    for (let i = 0; i < (g.lastPerfect ? 5 : 2); i++) {
+      const a = p - 0.047 * i;
+      if (a <= 0) continue;
+      const x = g.x + s * (6 + 86 * a),
+        y = 172 - (40 + i * 7) * sin(a * PI);
+      ctx.save();
+      ctx.globalAlpha = clamp((1 - a) * 3, 0, 1);
+      sprite(x, y, 0.28 + 0.04 * i, 0, () => {
+        ctx.scale(s, 1);
+        koi(0, 0, 1, -0.86 * cos(a * PI), T + i);
+      });
+      ctx.restore();
+    }
+}
+function riverSky(g, T) {
+  const p = clamp((g.age - 0.1) / 2.2, 0, 1);
+  if (!p) return;
+  ctx.save();
+  // A waterfall runs upwards and carries a shoal out of its own reflection.
+  const k = sin(PI * p);
+  ctx.globalAlpha = k * 0.73;
+  for (let i = 0; i < 42; i++) {
+    const x = 7.65 * i + sin(T * 3 + i) * 3;
+    const y = 164 - ((p * 268 + 37 * i) % 158);
+    line(x, y, x + 3, y + 11 + 11 * sin(i), '#7deadd70');
+  }
+  for (let i = 0; i < 11; i++) {
+    const a = clamp((p - 0.018 * i) * 1.28, 0, 1),
+      s = i % 2 ? 1 : -1;
+    const x = 160 + s * (150 - 254 * a),
+      y = 182 - (73 + (i % 4) * 23) * sin(PI * a);
+    sprite(x, y, 0.34 + 0.11 * (i % 3), 0, () => {
+      ctx.scale(-s, 1);
+      koi(0, 0, 1, -0.85 * cos(a * PI), T + 0.5 * i);
+    });
+  }
+  ctx.restore();
+}
+function guardian(g, T) {
+  const p = g.pounce ? 1 - g.pounce / 96 : 1;
+  if (!p || g.mode === 'caught') return;
+  if (g.mode === 'play' || g.mode === 'choice') {
+    const f = sin(p * PI);
+    if (f > 0) {
+      // A matching paw print reaches back from the guardian's beam.
+      const x = 259 + 3 * f,
+        y = 84 + 53 * f;
+      // A detached spirit paw condenses from the falling sparks.
+      for (let j = 0; j < 15; j++) {
+        const t = (j * 0.067 + p * 2) % 1;
+        spark(x + sin(j * 19 + t * 3) * 17, y - 21 - 36 * t, 0.5 + t * 0.6, '#a5ffee');
+      }
+      glow(x, y, 36, '#5cf4c98c');
+      ell(x, y + 2, 18, 16, '#9bf7dd');
+      ell(x, y + 1, 17, 15, '#183547');
+      for (let j = 0; j < 4; j++) {
+        const u = x + (j - 1.5) * 8,
+          v = y - 10 - (j === 1 || j === 2 ? 5 : 0);
+        ell(u, v, 5, 6, '#85e7d4');
+        ell(u, v, 4, 5, '#183547');
+      }
+      sealPaw(x, y, 0.84, 0.08, '#ffeda6');
+      for (let j = 0; j < 14; j++)
+        spark(x + 23 * cos(T + j * 1.8), y + 21 * sin(T + j * 1.8), 1, '#b7ffe6');
+    }
+  } else if (endings.includes(g.mode)) {
+    const a = clamp((g.age - 0.4) / 1.6, 0, 1);
+    for (let i = 0; i < 7; i++) {
+      const f = clamp(a * 8 - i, 0, 1);
+      if (f) sealPaw(258 - 30 * i, 207 + sin(i * 1.6) * 6, 0.43 * f, -1, '#89e5cb');
+    }
+    if (g.tales.every(Boolean) && g.age > 2.8) {
+      const q = clamp((g.age - 2.8) / 0.7, 0, 1);
+      const right = g.mode === 'keep';
+      const rx = right ? 258 : 160,
+        ry = right ? 165 : 65;
+      const x = 26 + (rx - 26) * q,
+        y = 169 + (ry - 169) * q - 65 * sin(PI * q);
+      if (q < 1 || right) {
+        glow(x, y, 20, '#ffe19391');
+        ell(x, y, 8, 6, '#ffeacb');
+        ell(x + 6, y - 4, 5, 5, '#fff7d1');
+        for (let i of [3, 7]) line(x + i, y - 5, x + i - 3, y - 17, '#ffe8be', 3);
+        box(x + 8, y - 6, 2, 2, '#482734');
+      } else moonHare(x, y, T, 1.32);
+      cue(160, 215 + 40 * (1 - q), '三夜奇遇 · 月兔归家', '#ffdb90');
+    }
+  }
+}
 function cache(draw) {
   ctx.clearRect(0, 0, w, h);
   draw();
@@ -868,11 +1113,11 @@ function night() {
 }
 const back = [null, cache(scenery), cache(river), cache(night)],
   edge = cache(tiles);
-function cat(x, y, s, t, pose, look = 0) {
+function cat(x, y, s, t, pose, look = 0, motion = {}) {
   ctx.save();
   ctx.translate(round(x), round(y));
   ctx.scale(s, s);
-  kitty(0, 0, t, pose, look);
+  kitty(0, 0, t, pose, look, 0, 1, motion);
   ctx.restore();
 }
 function ring(x, y, r, frac, c) {
@@ -1121,25 +1366,23 @@ function sceneOne(g, T) {
   }
   const leap = win ? sin(clamp(age / 0.54, 0, 1) * PI) : 0;
   let pawX = 266 - 23 * leap;
-  if (!win && !hit) {
-    const reach = clamp((x - 150) / 65, 0, 1);
-    if (reach > 0) {
-      const u = pawX - 20 - 14 * reach,
-        v = floorY(266) - 15 - 10 * reach;
-      ell(u + 4, v + 3, 11, 6, '#111325');
-      ell(u, v, 6, 6, '#24223b');
-      ell(u, v + 1, 3, 2, '#e48890');
-      for (let i = -1; i <= 1; i++) ell(u + i * 3, v - 3 + abs(i), 1, 1, '#ffbb9b');
-    }
-  }
   cat(
     pawX,
     floorY(266) - 2 - 19 * leap,
     1,
     T,
     win && age > 0.36 ? 'full' : hit ? 'caught' : x > 188 ? 'ready' : '',
-    -2,
+    win ? 0 : clamp((x - 266) / 32, -3, 0),
+    {
+      glance: win ? 0 : clamp((y - 145) / 25, -3, 2),
+      paw: hit ? 0 : win ? leap : clamp((x - 137) / 78, 0, 1) * (0.75 + 0.25 * sin(T * 7)),
+      pitch: hit ? 0 : win ? 0.16 * sin(age * 6) : 0.11 * sin(T * 2),
+      spring: leap,
+      nap: !g.active && T % 10 > 8.4,
+    },
   );
+  if (g.rabbit && !win) freeHare(g, T);
+  if (win && g.tales[0]) skyPaw(g, T);
 }
 function sceneTwo(g, T) {
   const { x, charge, count, lure, age } = g,
@@ -1189,9 +1432,25 @@ function sceneTwo(g, T) {
       for (let i = 0; i < 10; i++)
         crane((i * 67) % 320, 195 - (age - 1.45) * 143 + i * 6, 0.46, T + i, i % 2 ? 1 : -1);
   }
-  let b = 166 + sin(T * 4) * 1.7;
+  if (g.splash && !win) fishRain(g, T);
+  if (win && g.tales[1]) riverSky(g, T);
+  let b = 166 + sin(T * 4) * 1.7 + (g.splash ? (sin(g.splash * 0.39) * g.splash) / 10 : 0);
   line(x + 15, b - 38, x + 26, b + 22, '#482033', 2);
-  cat(x, b, 0.54, T, g.miss ? 'caught' : charge ? 'ready' : 'full', Math.sign(g.target - x) * 2);
+  cat(
+    x,
+    b,
+    0.54,
+    T,
+    g.miss ? 'caught' : charge ? 'ready' : g.splash || win ? 'full' : '',
+    Math.sign(g.target - x) * 2,
+    {
+      pitch: clamp(g.v * 0.13, -0.22, 0.22),
+      glance: charge ? 2 : g.splash ? -2 : 1,
+      paw: charge ? clamp(charge / g.sweet, 0, 1) : 0,
+      crouch: charge ? 0.6 : 0,
+      spring: g.splash / 52,
+    },
+  );
   poly([x - 28, b - 4, x - 17, b + 8, x + 17, b + 8, x + 28, b - 4, x, b], '#27162e');
   line(x - 24, b, x + 24, b, '#f6934e', 2);
   lantern(x - 20, b - 9, 0.53);
@@ -1365,6 +1624,7 @@ function sceneThree(g, T) {
     spirit(T, 1, true);
     for (let i = 0; i < 3; i++) if (g.bells[i]) bell(100 + 42 * i, 89 + 4 * sin(T * 2 + i), T);
   }
+  if (g.pounce || (g.tales[2] && (choosing || end))) guardian(g, T);
   const foot = dash ? g.y : 181 + (cover && mode === 'play' ? 5 : sin(x * 0.18) * 2);
   if (dash) {
     for (let i = 1; i < 8; i++) {
@@ -1382,8 +1642,15 @@ function sceneThree(g, T) {
     0,
     0.64,
     T,
-    hit ? 'caught' : mode === 'return' || (cover && mode === 'play') ? '' : 'full',
-    2,
+    hit ? 'caught' : dash ? 'ready' : end && mode !== 'return' ? 'full' : '',
+    dash ? 3 : g.face * 2,
+    {
+      crouch: Math.min(1, g.charge / 34 + Math.sin((g.footfall * PI) / 18) * 0.9),
+      spring: dash ? sin((dash * PI) / 38) : 0,
+      step: !cover && mode === 'play' && !dash && g.dir ? 1 : 0,
+      paw: dash ? 0.8 : g.pounce ? 0.7 : 0,
+      glance: dash ? -2 : 0,
+    },
   );
   ctx.restore();
   if (cover && mode === 'play' && !dash) {
@@ -1558,7 +1825,7 @@ el('handoff').onclick = () => {
   if (duel?.finished) race(1 - duel.turn);
 };
 el('card').onclick = () => {
-  if(mirror)return riverCard();
+  if (mirror) return riverCard();
   if (relay) return relayCard();
   if (!endings.includes(game.mode) || auto || game.retry || game.age < 1.2) return;
   const postcard = document.createElement('canvas');
@@ -1589,7 +1856,14 @@ el('card').onclick = () => {
     a.fillText(el('second').textContent, 52, 951);
   } else {
     a.fillText(lineScore([game.bells.filter(Boolean).length, game.fails, game.total]), 52, 910);
-    a.fillText('约一场同码挑战，看看你能偷走哪一轮月。', 52, 952);
+    a.fillText(
+      '奇遇印   ' +
+        ['月兔出逃', '锦鲤飞天', '守灯击掌']
+          .map((s, i) => (game.tales[i] ? s : '····'))
+          .join('   /   '),
+      52,
+      952,
+    );
   }
   let link = document.createElement('a');
   link.href = postcard.toDataURL();
@@ -2112,6 +2386,7 @@ const getX = (e) =>
     320,
   );
 canvas.onpointerdown = (e) => {
+  if(palm)return;
   if (mirror) {
     if (drag || e.button !== 0) return;
     if (mirror.run.done) {
@@ -2916,7 +3191,7 @@ function riverCard() {
 el('mirror').onclick = () => (mirror ? leaveMirror() : newMirror(game.code));
 el('shareRace').onclick = async () => {
   if (!mirror?.run.done) return;
-  const url = 'https://xiangnuans.github.io/mooncat/?v=06rc1',
+  const url = 'https://xiangnuans.github.io/mooncat/?v=07rc1',
     input = el('raceLink');
   const fragment = mirror.run.encode();
   input.value = url + '#' + fragment;
@@ -2931,6 +3206,7 @@ el('shareRace').onclick = async () => {
 };
 function suspendGame(on) {
   suspended = on;
+  if (on && palm && !palm.perfect) palm.reset();
   clearKeys();
   drag = null;
   paws.a = paws.l = false;
@@ -2955,6 +3231,270 @@ document.addEventListener('visibilitychange', () => {
   )
     suspendGame(true);
 });
+// Wio Terminal MC1: use raw light, not just the "covered" bit.
+// Only serial samples advance the gesture. An animation frame is not a sample.
+class LanternHand {
+  constructor() {
+    this.reset();
+  }
+  reset() {
+    this.phase = 'light';
+    this.base = null;
+    this.dark = null;
+    this.samples = [];
+    this.energy = 0;
+    this.shade = 0;
+    this.stamps = 0;
+    this.axis = 0;
+    this.reason = '';
+  }
+  get target() {
+    return [-1, 1, 0, 0][this.stamps];
+  }
+  get perfect() {
+    return this.phase === 'home';
+  }
+  sample(m) {
+    if (m.state !== 1) {
+      this.reset();
+      this.reason = ['先按 B 校亮，遮光右倾按 C', '', '光差小，换个亮处再校准', '检查加速度计'][
+        m.state
+      ];
+      return;
+    }
+    this.reason = '';
+    this.axis = m.axis;
+    if (this.perfect) return;
+    if (this.phase === 'light' || this.phase === 'dark') {
+      const bright = this.phase === 'light';
+      if (m.axis || m.cover === bright) {
+        this.samples = [];
+        return;
+      }
+      this.samples.push(m.light);
+      if (this.samples.length < 14) return;
+      const a = this.samples.slice().sort((a, b) => a - b);
+      this.samples.shift();
+      if (a[11] - a[2] > 24) {
+        this.reason = '保持手势，等光线稳定';
+        return;
+      }
+      if (bright) {
+        this.base = a[7];
+        this.phase = 'dark';
+      } else if (Math.abs(a[7] - this.base) < 30) {
+        this.reason = '需要真的遮住光感，按 A 无效';
+        return;
+      } else {
+        this.dark = a[7];
+        this.phase = 'steady';
+        this.shade = 1;
+      }
+      this.samples = [];
+      return;
+    }
+    this.shade = Math.max(0, Math.min(1, (this.base - m.light) / (this.base - this.dark)));
+    if (this.phase === 'release') {
+      if (!m.axis && this.shade < 0.18 && !m.cover) {
+        this.energy++;
+        if (this.energy >= 8) {
+          this.stamps++;
+          this.phase = this.stamps === 3 ? 'home' : 'steady';
+          this.energy = 0;
+        }
+      } else this.energy = 0;
+      return;
+    }
+    if (this.axis !== this.target || this.shade < 0.3 || this.shade > 0.7) {
+      this.energy = Math.max(0, this.energy - 3);
+      return;
+    }
+    if (++this.energy >= 18) {
+      this.energy = 0;
+      this.phase = 'release';
+    }
+  }
+  get hint() {
+    if (this.reason) return this.reason;
+    if (this.phase === 'light') return '放平，移开手，让猫看见光';
+    if (this.phase === 'dark') return '保持水平，盖住背面光感';
+    if (this.phase === 'release') return '接住了！放平、移开手，放灯';
+    if (this.perfect) return '三灯齐明 · 它把月亮还给你了';
+    const dir = ['向左倾', '放平', '向右倾'][this.target + 1];
+    return (
+      dir +
+      '，' +
+      (this.shade > 0.7 ? '稍稍抬起手' : this.shade < 0.3 ? '慢慢盖住一半' : '停在金圈里')
+    );
+  }
+}
+if (typeof module !== 'undefined') module.exports = { LanternHand };
+let cardRun = null;
+function newNote() {
+  cardRun = { max: 0, phase: 'light', samples: 0, lost: 0 };
+  el('note').hidden = el('handSummary').hidden = true;
+  el('note').value = '';
+}
+function lostHand() {
+  if (!palm) return;
+  if (cardRun.samples) cardRun.lost++;
+  if (!palm.perfect) palm.reset();
+}
+el('handSummary').onclick = () => {
+  if (!cardRun?.samples || !palm) return;
+  const label = {
+    light: '见光校准',
+    dark: '遮光校准',
+    steady: '半遮光接萤火',
+    release: '回正放灯',
+    home: '已完成',
+  };
+  const note = el('note');
+  note.value =
+    '偷月猫 0.7 · 掌心灯（MC1 串口记录，来源待确认）\n单轮最多 ' +
+    cardRun.max +
+    '/3 灯，最近一步：' +
+    label[cardRun.phase] +
+    '，断流 ' +
+    cardRun.lost +
+    ' 次。\n请另补充：实机或模拟、遮光手感、左右方向。';
+  note.hidden = false;
+  note.focus();
+  note.select();
+};
+let palm = null,
+  palmStart = 0;
+function enterPalm() {
+  if (palm) return leavePalm();
+  newNote();
+  palm = new LanternHand();
+  palmStart = clock;
+  clearKeys();
+  drag = null;
+  neutral = false;
+  document.body.classList.add('palm');
+  say('palm', '返回原局');
+  say('name', 'WIO　/　掌心灯');
+  say('story', '别让最后一盏灯熄灭。');
+  say('guide', '用手掌和光感之间的距离，控制萤火的高度。倾斜开发板选方向，让它在金圈里停一会儿。');
+  say('secret', '三盏灯，先左，再右，最后回到掌心。');
+  say('best', '仅使用光线和倾斜读数。按键无法代替半遮光。');
+}
+function leavePalm() {
+  newNote();
+  palm = null;
+  document.body.classList.remove('palm');
+  say('palm', '掌心灯 · Wio');
+  if (!port) say('hardware', '空格遮光，方向键移动。也可以直接按住画面。');
+  clearKeys();
+  neutral = false;
+  prev = '';
+  window.lastGame = null;
+  if (location.hash === '#palm')
+    try {
+      history.replaceState(null, '', location.pathname + location.search);
+    } catch {}
+}
+document.addEventListener('visibilitychange', () => {
+  if (palm && document.hidden && !palm.perfect) palm.reset();
+});
+function onPalm(m) {
+  if (!palm || suspended || document.hidden) return;
+  const state = palm.phase;
+  palm.sample(m);
+  cardRun.samples++;
+  cardRun.max = Math.max(cardRun.max, palm.stamps);
+  cardRun.phase = palm.phase;
+  el('handSummary').hidden = false;
+  if (state !== palm.phase) {
+    if (palm.phase === 'release') tone(836, 0.17);
+    if (state === 'release') tone(1190, 0.32);
+    if (palm.perfect) palmStart = clock;
+    if (diag.palm.length < 120) diag.palm.push([diag.frames, palm.phase, palm.stamps, m.light]);
+  }
+}
+function palmScene(T) {
+  const hand = palm,
+    f = T - palmStart,
+    live = !!device,
+    done = hand.perfect;
+  const light = live ? hand.shade : 0.5 + 0.28 * sin(f * 1.3),
+    axis = live ? hand.axis : sin(f * 0.9);
+  const x = 160 + axis * 91,
+    y = 50 + light * 100;
+  const ready = hand.phase === 'steady',
+    p = hand.phase === 'release' ? 1 : hand.energy / 18;
+  let hint = live ? hand.hint : port ? '等待开发板数据' : '连接 Wio Terminal 后，用手掌接萤火';
+  say('status', hint);
+  say(
+    'best',
+    live
+      ? '已放灯 ' +
+          hand.stamps +
+          ' / 3　·　' +
+          (ready ? '遮光 ' + round(light * 100) + '%　目标 30–70%' : '掌心灯仅用板载传感器')
+      : '动作示意 · 仅真实串口输入可以点灯',
+  );
+  if (!port && !opening && !el('hardware').classList.contains('warn'))
+    say('hardware', '用桌面 Chrome 连接已刷入 MC1 固件的 Wio Terminal。');
+  ctx.drawImage(back[2], 0, 0);
+  box(0, 0, 320, 240, '#080b2b8f');
+  for (let j = 0; j < 20; j++) {
+    const u = (j * 79 + sin(T + j) * 5) % 320,
+      v = 164 - ((j * 24 + T * 5) % 145);
+    glow(u, v, 7, '#88ffff4c');
+    box(u, v, 1, 2, '#c3fff0');
+  }
+  for (let i = 0; i < 3; i++) {
+    const u = [69, 251, 160][i],
+      lit = i < hand.stamps;
+    const v = lit ? 55 + 8 * sin(T + i) : 100;
+    if (lit) {
+      lantern(u, v, 0.89);
+      glow(u, v, 27, '#ff9f415c');
+      ripples(u, 197, T + i, '#ffb962');
+    } else if (i === hand.stamps) {
+      glow(u, v, 30, '#fbb46450');
+      ring(u, v, 21, 1, '#ffde7f');
+      if (p) ring(u, v, 25, p, '#94ffef');
+      for (let s of [-1, 1]) line(u - 4, v + s * 19, u + 4, v + s * 19, '#ffcc74', 2);
+    } else ring(u, v, 5, 1, '#ffeac958');
+  }
+  if (done) {
+    const k = clamp(f / 1.2, 0, 1);
+    moon(160, 139 - 67 * k, 10 + 19 * k, f);
+    for (let j = 0; j < 28; j++)
+      spark(160 + (42 + 2 * j) * k * cos(T + j), 73 + 42 * k * sin(T + j), 1, '#ffe196');
+  } else {
+    for (let j = 1; j < 11; j++) box(x + sin(2 * T + j * 0.4) * 6, y + j * 2, 1, 1, '#c3ffdd');
+    glow(x, y, 34, '#7affd8b9');
+    ell(x, y, 5, 5, '#fffbc0');
+    for (let s of [-1, 1]) ell(x + s * 5, y - 4 + sin(T * 22) * 2, 3, 2, '#c5fffa');
+  }
+  const mid = 160 + 25 * axis;
+  ripples(mid, 195, T, '#6cfbea');
+  ell(mid, 193, 42, 7, '#261a32');
+  cat(mid, 190, 0.95, T, done ? 'full' : p > 0.2 ? 'ready' : '', axis * 3, {
+    paw: p,
+    glance: -2,
+    pitch: axis * 0.14,
+  });
+  for (let i = 0; i < 4; i++) {
+    blossom(16 + 18 * i, 199 + 6 * sin(i + T), 1.1, T + i);
+    blossom(305 - 18 * i, 199 + 6 * sin(i + T), 1, T + i);
+  }
+  cue(160, 21, live ? hint : '掌心灯 · 动作示意', '#ffedaf');
+  if (ready) {
+    box(57, 218, 206, 4, '#0a1129');
+    box(120, 218, 80, 4, '#fbd27f');
+    box(58 + 201 * light, 215, 3, 10, '#aaffef');
+  }
+}
+el('palm').onclick = enterPalm;
+el('againHand').onclick = () => {
+  palm.reset();
+  palmStart = clock;
+};
 let bus,
   recordingBus,
   beat = -1;
@@ -3115,7 +3655,7 @@ document.addEventListener('click', (e) => {
   if (e.target.matches('button')) e.target.blur();
 });
 window.onkeydown = (e) => {
-  if (e.target === el('raceLink')) {
+  if (e.target === el('note') || e.target === el('raceLink')) {
     if (e.code === 'Escape') e.target.blur();
     return;
   }
@@ -3125,6 +3665,11 @@ window.onkeydown = (e) => {
   }
   if (suspended) {
     if (e.code === 'Escape') suspendGame(false);
+    return;
+  }
+  if (palm) {
+    if (e.code === 'Escape') leavePalm();
+    if (e.code === 'KeyR') palm.reset();
     return;
   }
   if (mirror) {
@@ -3231,7 +3776,8 @@ function scoreMusic(g) {
 let diag;
 function initReport() {
   diag = {
-    build: '0.6.0-rc.1',
+    build: '0.7.0-rc.1',
+    palm: [],
     mirror: [],
     relay: [],
     play: [],
@@ -3255,7 +3801,8 @@ function observe(m) {
     diag.invalid++;
     return;
   }
-  if (auto || drag || paws.a || paws.l || Object.values(keys).some(Boolean)) diag.mixedInput = true;
+  if (!palm && (auto || drag || paws.a || paws.l || Object.values(keys).some(Boolean)))
+    diag.mixedInput = true;
   diag.frames++;
   diag.states[m.state]++;
   diag.range = [Math.min(m.light, diag.range[0]), Math.max(m.light, diag.range[1])];
@@ -3323,9 +3870,11 @@ async function connect() {
         let m = readWio(l);
         observe(m);
         if (!m) continue;
+        if (palm && device && performance.now() - lastSample > 260) lostHand();
         if (!device || m.state !== device.state) neutral = false;
         if (!m.cover && !m.axis) neutral = true;
         device = m;
+        onPalm(m);
         lastSample = performance.now();
         el('meters').hidden = false;
         el('level').value = m.light;
@@ -3358,6 +3907,7 @@ async function connect() {
     );
   } finally {
     opening = false;
+    if (palm) palm.reset();
     if (device && relay) resetGrip();
     device = null;
     neutral = false;
@@ -3391,6 +3941,7 @@ function frame(now) {
     device = null;
     neutral = false;
     el('meters').hidden = true;
+    lostHand();
     diag.gaps++;
     say('hardware', '数据中断，已释放输入。');
   }
@@ -3400,6 +3951,12 @@ function frame(now) {
   }
   clock += dt;
   carry += dt;
+  if (palm) {
+    carry = 0;
+    palmScene(clock);
+    requestAnimationFrame(frame);
+    return;
+  }
   const pad = neutral && device && [1, 2].includes(device.state) ? device : null;
   if (mirror) {
     while (carry >= 1 / 60) {
@@ -3587,6 +4144,40 @@ function frame(now) {
   );
   if (g.grace && g.mode === 'play') say('cover', '松手 · 藏月');
   if (g.n === 3 && g.charge >= 34) say('cover', '保持方向 · 松手');
+  if (!duel) {
+    const item = ['兔', '鲤', '爪'];
+    if (g.mode === 'clear' || choice || end) {
+      say(
+        'secret',
+        '奇遇印　' +
+          item.map((v, i) => (g.tales[i] ? v : '〇')).join('　') +
+          '　·　' +
+          g.tales.filter(Boolean).length +
+          ' / 3',
+      );
+      if (g.mode === 'clear')
+        say(
+          'status',
+          g.n === 1
+            ? g.tales[0]
+              ? '月亮里跑出了一只兔子。'
+              : '下次，趁纸鹤刚展翅就松手。'
+            : g.tales[1]
+              ? '钓起一尾鱼，整条河跟着上了天。'
+              : '试试两次金色提竿，看看水里藏着什么。',
+        );
+      if (end && g.tales.every(Boolean) && g.age > 2.8) say('story', '原来它一直在等月兔回家。');
+      if (!end && g.mode === 'play' && g.n === 1 && !g.tales[0] && !g.bells[0])
+        say('secret', '先往左，找一枚铃。松手够快，还能碰见藏在月亮里的小家伙。');
+      if (g.mode === 'clear')
+        say(
+          'guide',
+          g.n === 1
+            ? '它吃了一口月亮，掉进水里的那一半却自己游走了。'
+            : '猫循着岸边的萤火走进林子，远处也有一双眼睛，正等着它。',
+        );
+    }
+  }
   scoreMusic(g);
   paint(g, clock);
   trail(g);
@@ -3603,7 +4194,8 @@ for (let b of el('replay').children)
   };
 start();
 const letter = MirrorRun.decode(location.hash.slice(1));
-if (letter) newMirror(letter.code, letter);
+if (location.hash === '#palm') enterPalm();
+else if (letter) newMirror(letter.code, letter);
 else if (/^#river-\d{3}$/.test(location.hash)) newMirror(Number(location.hash.slice(-3)));
 requestAnimationFrame(frame);
 </script></html>

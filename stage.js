@@ -88,11 +88,11 @@ function night() {
 }
 const back = [null, cache(scenery), cache(river), cache(night)],
   edge = cache(tiles);
-function cat(x, y, s, t, pose, look = 0) {
+function cat(x, y, s, t, pose, look = 0, motion = {}) {
   ctx.save();
   ctx.translate(round(x), round(y));
   ctx.scale(s, s);
-  kitty(0, 0, t, pose, look);
+  kitty(0, 0, t, pose, look, 0, 1, motion);
   ctx.restore();
 }
 function ring(x, y, r, frac, c) {
@@ -341,25 +341,23 @@ function sceneOne(g, T) {
   }
   const leap = win ? sin(clamp(age / 0.54, 0, 1) * PI) : 0;
   let pawX = 266 - 23 * leap;
-  if (!win && !hit) {
-    const reach = clamp((x - 150) / 65, 0, 1);
-    if (reach > 0) {
-      const u = pawX - 20 - 14 * reach,
-        v = floorY(266) - 15 - 10 * reach;
-      ell(u + 4, v + 3, 11, 6, '#111325');
-      ell(u, v, 6, 6, '#24223b');
-      ell(u, v + 1, 3, 2, '#e48890');
-      for (let i = -1; i <= 1; i++) ell(u + i * 3, v - 3 + abs(i), 1, 1, '#ffbb9b');
-    }
-  }
   cat(
     pawX,
     floorY(266) - 2 - 19 * leap,
     1,
     T,
     win && age > 0.36 ? 'full' : hit ? 'caught' : x > 188 ? 'ready' : '',
-    -2,
+    win ? 0 : clamp((x - 266) / 32, -3, 0),
+    {
+      glance: win ? 0 : clamp((y - 145) / 25, -3, 2),
+      paw: hit ? 0 : win ? leap : clamp((x - 137) / 78, 0, 1) * (0.75 + 0.25 * sin(T * 7)),
+      pitch: hit ? 0 : win ? 0.16 * sin(age * 6) : 0.11 * sin(T * 2),
+      spring: leap,
+      nap: !g.active && T % 10 > 8.4,
+    },
   );
+  if (g.rabbit && !win) freeHare(g, T);
+  if (win && g.tales[0]) skyPaw(g, T);
 }
 function sceneTwo(g, T) {
   const { x, charge, count, lure, age } = g,
@@ -409,9 +407,25 @@ function sceneTwo(g, T) {
       for (let i = 0; i < 10; i++)
         crane((i * 67) % 320, 195 - (age - 1.45) * 143 + i * 6, 0.46, T + i, i % 2 ? 1 : -1);
   }
-  let b = 166 + sin(T * 4) * 1.7;
+  if (g.splash && !win) fishRain(g, T);
+  if (win && g.tales[1]) riverSky(g, T);
+  let b = 166 + sin(T * 4) * 1.7 + (g.splash ? (sin(g.splash * 0.39) * g.splash) / 10 : 0);
   line(x + 15, b - 38, x + 26, b + 22, '#482033', 2);
-  cat(x, b, 0.54, T, g.miss ? 'caught' : charge ? 'ready' : 'full', Math.sign(g.target - x) * 2);
+  cat(
+    x,
+    b,
+    0.54,
+    T,
+    g.miss ? 'caught' : charge ? 'ready' : g.splash || win ? 'full' : '',
+    Math.sign(g.target - x) * 2,
+    {
+      pitch: clamp(g.v * 0.13, -0.22, 0.22),
+      glance: charge ? 2 : g.splash ? -2 : 1,
+      paw: charge ? clamp(charge / g.sweet, 0, 1) : 0,
+      crouch: charge ? 0.6 : 0,
+      spring: g.splash / 52,
+    },
+  );
   poly([x - 28, b - 4, x - 17, b + 8, x + 17, b + 8, x + 28, b - 4, x, b], '#27162e');
   line(x - 24, b, x + 24, b, '#f6934e', 2);
   lantern(x - 20, b - 9, 0.53);
@@ -585,6 +599,7 @@ function sceneThree(g, T) {
     spirit(T, 1, true);
     for (let i = 0; i < 3; i++) if (g.bells[i]) bell(100 + 42 * i, 89 + 4 * sin(T * 2 + i), T);
   }
+  if (g.pounce || (g.tales[2] && (choosing || end))) guardian(g, T);
   const foot = dash ? g.y : 181 + (cover && mode === 'play' ? 5 : sin(x * 0.18) * 2);
   if (dash) {
     for (let i = 1; i < 8; i++) {
@@ -602,8 +617,15 @@ function sceneThree(g, T) {
     0,
     0.64,
     T,
-    hit ? 'caught' : mode === 'return' || (cover && mode === 'play') ? '' : 'full',
-    2,
+    hit ? 'caught' : dash ? 'ready' : end && mode !== 'return' ? 'full' : '',
+    dash ? 3 : g.face * 2,
+    {
+      crouch: Math.min(1, g.charge / 34 + Math.sin((g.footfall * PI) / 18) * 0.9),
+      spring: dash ? sin((dash * PI) / 38) : 0,
+      step: !cover && mode === 'play' && !dash && g.dir ? 1 : 0,
+      paw: dash ? 0.8 : g.pounce ? 0.7 : 0,
+      glance: dash ? -2 : 0,
+    },
   );
   ctx.restore();
   if (cover && mode === 'play' && !dash) {

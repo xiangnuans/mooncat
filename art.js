@@ -228,7 +228,7 @@ function moon(x, y, r, t) {
   ctx.restore();
   box(x - r * 0.67, y - r * 0.65, 3, 2, '#fffce0');
 }
-function kitty(x, y, t, mode, look, breed = 0, tailSide = 1) {
+function kitty(x, y, t, mode, look, breed = 0, tailSide = 1, motion = {}) {
   let win = mode === 'full',
     shock = mode === 'caught',
     d = win ? 1.7 * sin(t * 4) : shock ? -4 : sin(t * 3) * 1.6;
@@ -237,23 +237,58 @@ function kitty(x, y, t, mode, look, breed = 0, tailSide = 1) {
     orange = '#ffbd58';
   ctx.save();
   ctx.translate(round(x), round(y));
+  // The ears, gaze, leading paw and tail respond on different beats.
+  const crouch = motion.crouch || 0,
+    spring = motion.spring || 0,
+    paw = motion.paw || 0;
+  const focus = clamp(look, -3, 3),
+    head = motion.pitch || 0,
+    glance = motion.glance || 0;
+  const blink = (t + breed * 0.31) % 5.2;
+  const nap = motion.nap || false;
+  ctx.scale(1 + crouch * 0.11 - spring * 0.07, 1 - crouch * 0.2 + spring * 0.1);
   for (let i = 0; i < 43; i++) {
     let u = tailSide * (17 + sin(i * 0.074) * 22),
-      v = -8 - i * 0.71 + 6 * sin(i * 0.15 + t * 4);
+      v =
+        -8 -
+        i * (0.71 - crouch * 0.35) +
+        (shock ? 2 : 6) * sin(i * 0.15 + t * (shock ? 10 : win ? 5.4 : 3.1)) -
+        (i / 43) ** 3 * (6 * sin(t * 2.1) + paw * 10);
     ell(u, v, 4.5, 4.5, fur);
     if (i > 36) ell(u, v, 3.5, 3.5, orange);
   }
   ell(0, -14, 23, 24, rim);
   ell(0, -13, 23, 24, fur);
+  ell(0, -9, 13, 13, '#ffd8971c');
+  for (let side of [-1, 1]) {
+    line(15 * side, -18, 11 * side, -14, rim, 1);
+    line(16 * side, -14, 14 * side, -12, rim, 1);
+  }
   if (win) {
     glow(0, -13, 38, '#ffaf48ba');
     moon(0, -12, 13, 0);
   }
-  ctx.translate(0, round(d) - 36 - (win ? 10 : 0));
+  ctx.translate(
+    focus * 0.8 + sin(t * 2) * 0.6,
+    round(d) - 36 - (win ? 10 : 0) + crouch * 4 + glance,
+  );
+  ctx.rotate(head);
   ctx.rotate(shock ? -0.17 : win ? 0.1 : -0.065 + 0.04 * sin(t * 2));
   for (let k of [-1, 1]) {
     ctx.save();
     ctx.scale(k, 1);
+    ctx.translate(17, -10);
+    ctx.rotate(
+      shock
+        ? 0.52
+        : nap
+          ? 0.31
+          : 0.06 * sin(t * 3 + k) +
+            0.32 * Math.pow(Math.max(0, sin(t * 3.5 + k)), 22) +
+            0.07 * k * focus -
+            crouch * 0.12,
+    );
+    ctx.translate(-17, 10);
     poly([6, -14, 23, -27, 25, 3], rim);
     poly([6, -12, 22, -25, 24, 3], fur);
     poly([12, -13, 21, -21, 21, -8], '#db6262');
@@ -271,13 +306,17 @@ function kitty(x, y, t, mode, look, breed = 0, tailSide = 1) {
   for (let k of [-1, 1]) {
     let u = k * 11,
       v = 1;
-    if ((win && (!breed || sin(t * 2) < 0.46)) || (!shock && t % 4 < 0.12)) {
+    if (
+      (win && (!breed || sin(t * 2) < 0.46)) ||
+      (!shock && (nap || blink < 0.11 || (blink > 0.25 && blink < 0.32)))
+    ) {
       line(u - 5, 1, u, -2, orange, 2);
       line(u, -2, u + 4, 1, orange, 2);
     } else {
       ell(u, v, 7, shock ? 9 : 6, shock ? '#fffcdd' : '#ffd16c');
-      ell(u + look, v - 1, shock ? 2 : 3, 5, fur);
-      box(u + look - 1, v - 4, 2, 2, '#fff9ce');
+      ell(u + focus, v - 1 + glance * 0.43, shock ? 1.8 : mode === 'ready' ? 4 : 3, 5, fur);
+      box(u + focus + 2, v + 1 + glance * 0.43, 1, 1, '#ffeed0');
+      box(u + focus - 1, v - 4 + glance * 0.43, 2, 2, '#fff9ce');
     }
     for (let j = 0; j < 2; j++) line(k * 18, 7 + j * 3, k * 30, 5 + j * 6, '#dda29a');
     box(k * 16 - 2, 8, 5, 2, '#b74b55');
@@ -295,7 +334,14 @@ function kitty(x, y, t, mode, look, breed = 0, tailSide = 1) {
   box(0, 22, 1, 2, '#764032');
   ctx.restore();
   for (let i of [-1, 1]) {
-    ell(x + i * 15, y, 7, 5, fur);
-    for (let j = -1; j <= 1; j++) box(x + i * 15 + j * 3, y + 2, 2, 1, '#977681');
+    const f = i === (look > 0 ? 1 : -1) ? paw : 0;
+    const X = x + i * (15 + 12 * f),
+      Y = y - 15 * f - (motion.step || 0) * Math.max(0, i * sin(t * 17)) * 6;
+    if (f > 0) line(x + i * 13 - 4, y - 10, X - 4, Y - 4, fur, 8);
+    ell(X, Y - 1, 7, 5, rim);
+    ell(X, Y, 7, 5, fur);
+    if (f > 0.3) ell(X, Y - 1, 3, 2, '#ff9989');
+    for (let j = -1; j <= 1; j++)
+      box(X + j * 3, Y + (f > 0.3 ? -4 : 2), 2, 1, f > 0.3 ? '#ffb19c' : '#977681');
   }
 }

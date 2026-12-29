@@ -60,6 +60,27 @@ const assert = require('node:assert/strict'),
     assert(await p.evaluate(() => mirror.run.frame > 0 && mirror.run.held));
     await send('MC1,1,0,0,800\n');
     assert(await p.evaluate(() => !mirror.run.held && diag.mirror.length >= 2 && !diag.mixedInput));
+    await p.click('#mirror');
+    await p.click('#palm');
+    const seq = (c, d, x, n) => send(('MC1,1,' + c + ',' + d + ',' + x + '\n').repeat(n));
+    await seq(0, 0, 870, 17);
+    await seq(1, 0, 870, 20);
+    assert.equal(await p.evaluate(() => palm.phase), 'dark');
+    await seq(1, 0, 51, 18);
+    for (const d of [-1, 1, 0]) {
+      await seq(0, d, 470, 18);
+      assert.equal(await p.evaluate(() => palm.phase), 'release');
+      await seq(0, 0, 870, 10);
+    }
+    assert(await p.evaluate(() => palm.perfect && diag.palm.at(-1)[2] === 3));
+    await p.click('#handSummary');
+    assert.match(await p.inputValue('#note'), /3\/3 灯/);
+    assert.doesNotMatch(await p.inputValue('#note'), /870|470|http|@/);
+    await p.click('#againHand');
+    await seq(0, 0, 870, 18);
+    await p.waitForTimeout(390);
+    assert.equal(await p.evaluate(() => palm.phase), 'light');
+    await p.click('#palm');
     await p.click('#device');
     await p.waitForFunction(() => port === null, null, { timeout: 1500 });
     assert.deepEqual(errors, []);
