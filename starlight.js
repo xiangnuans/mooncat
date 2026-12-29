@@ -19,7 +19,7 @@ function decodeInk(hash) {
 }
 function inkLink() {
   return (
-    'https://xiangnuans.github.io/mooncat/?v=08rc1#lit1-' +
+    'https://xiangnuans.github.io/mooncat/?v=09rc1#lit1-' +
     ink.path
       .flat()
       .map((n) => (n / 2).toString(16).padStart(2, '0'))

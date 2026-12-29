@@ -170,6 +170,15 @@ window.onkeydown = (e) => {
     if (e.code === 'Escape') suspendGame(false);
     return;
   }
+  if (shore) {
+    if (e.code === 'Escape') closeShore();
+    else if (e.code === 'KeyR' && !e.repeat) newShore();
+    else if (e.code in keys && !e.target.matches('button:focus-visible,a')) {
+      e.preventDefault();
+      keys[e.code] = true;
+    }
+    return;
+  }
   if (ink) {
     if (e.code === 'Escape') exitInk();
     if (e.code === 'KeyR') resetInk();
@@ -288,7 +297,7 @@ function scoreMusic(g) {
 let diag;
 function initReport() {
   diag = {
-    build: '0.8.0-rc.1',
+    build: '0.9.0-rc.1',
     palm: [],
     mirror: [],
     relay: [],
@@ -465,7 +474,8 @@ function frame(now) {
   carry += dt;
   if (palm) {
     carry = 0;
-    if (ink) inkScene(clock);
+    if (shore) playShore(dt);
+    else if (ink) inkScene(clock);
     else palmScene(clock);
     requestAnimationFrame(frame);
     return;
@@ -707,7 +717,8 @@ for (let b of el('replay').children)
   };
 start();
 const letter = MirrorRun.decode(location.hash.slice(1));
-if (location.hash === '#ink' || decodeInk(location.hash)) enterInk(decodeInk(location.hash));
+if (location.hash === '#pocket') openShore();
+else if (location.hash === '#ink' || decodeInk(location.hash)) enterInk(decodeInk(location.hash));
 else if (location.hash === '#palm') enterPalm();
 else if (letter) newMirror(letter.code, letter);
 else if (/^#river-\d{3}$/.test(location.hash)) newMirror(Number(location.hash.slice(-3)));

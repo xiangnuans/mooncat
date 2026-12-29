@@ -20,7 +20,7 @@ el('handSummary').onclick = () => {
   };
   const note = el('note');
   note.value =
-    '偷月猫 0.8 · 掌心灯（MC1 串口记录，来源待确认）\n单轮最多 ' +
+    '偷月猫 0.9 · 掌心灯（MC1 串口记录，来源待确认）\n单轮最多 ' +
     cardRun.max +
     '/3 灯，最近一步：' +
     label[cardRun.phase] +
@@ -70,7 +70,7 @@ document.addEventListener('visibilitychange', () => {
   if (palm && document.hidden && !palm.perfect) palm.reset();
 });
 function onPalm(m) {
-  if (!palm || suspended || document.hidden) return;
+  if (shore || !palm || suspended || document.hidden) return;
   const state = palm.phase;
   if (ink) {
     sampleInk(m);

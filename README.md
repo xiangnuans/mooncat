@@ -2,13 +2,23 @@
 
 手心一暗，天上的月亮落在了屋檐上。喂饱一只猫以后，你还舍得把月亮还给整座城吗？
 
-[开始姑苏三夜](https://xiangnuans.github.io/mooncat/?v=08rc1) · [Wio 掌心灯](https://xiangnuans.github.io/mooncat/?v=08rc1#palm) · [约 20 秒的镜河](https://xiangnuans.github.io/mooncat/?v=08rc1#river-314) · [离线试玩](https://github.com/xiangnuans/mooncat/releases/download/v0.8.0-rc.1/mooncat.html) · [完整源码 ZIP](https://github.com/xiangnuans/mooncat/archive/refs/tags/v0.8.0-rc.1.zip) · [实机代测 / Test on Wio Terminal](docs/TEST.md) · [复现实验](docs/QA.md)
+[开始姑苏三夜](https://xiangnuans.github.io/mooncat/?v=09rc1) · [Wio 掌心灯](https://xiangnuans.github.io/mooncat/?v=09rc1#palm) · [约 20 秒的镜河](https://xiangnuans.github.io/mooncat/?v=09rc1#river-314) · [离线试玩](https://github.com/xiangnuans/mooncat/releases/download/v0.9.0-rc.1/mooncat.html) · [完整源码 ZIP](https://github.com/xiangnuans/mooncat/archive/refs/tags/v0.9.0-rc.1.zip) · [实机代测 / Test on Wio Terminal](docs/TEST.md) · [复现实验](docs/QA.md)
+
+## [一猫两岸 · 掌机预演](https://xiangnuans.github.io/mooncat/?v=09rc1#pocket)
+
+小猫在桥上往左走，河里的影子却往右。见光让桥上的猫接金鱼，遮光唤醒倒影接青鱼。六尾不漏，桥头纸鹤齐飞。打完换一条水路，共四条。手机按住画面上半边控制猫，下半边唤醒影子，左右三格对应手腕方向。键盘左右键倾斜，空格遮光。
+
+![一猫两岸的桥、猫与倒影](pocket.jpg)
+
+[Wio 单文件独立关卡 / Standalone Wio playtest](docs/POCKET.md) · [浏览器演示](https://github.com/xiangnuans/mooncat/releases/download/v0.9.0-rc.1/mooncat-09.mp4) · [上一版 0.8](https://github.com/xiangnuans/mooncat/releases/tag/v0.8.0-rc.1)
+
+新关卡只做过主机模拟和网页测试，开发板测试仍在招募中。原来的三夜故事、掌心灯和萤火来信仍然使用浏览器和可选 MC1 控制器。
 
 ![第二夜，两次金色提竿后，鱼群飞出倒影。](flight.jpg)
 
-**v0.8.0-rc.1 · 寻找 Wio Terminal 持板人。** 游戏在电脑浏览器里运行。开发板采集光线和倾斜，手掌一盖一放，就能让屏幕里的月亮随之升降。无需外接传感器。当前通过浏览器、合成手势与模拟串口验证，尚未取得真实硬件回传。
+**v0.9.0-rc.1 · 寻找 Wio Terminal 持板人。** 三夜故事在电脑浏览器里运行。开发板采集光线和倾斜，手掌一盖一放，就能让屏幕里的月亮随之升降。无需外接传感器。当前通过浏览器、合成手势与模拟串口验证，尚未取得真实硬件回传。
 
-## [萤火来信 · 画一笔，放猫追星](https://xiangnuans.github.io/mooncat/?v=08rc1#ink)
+## [萤火来信 · 画一笔，放猫追星](https://xiangnuans.github.io/mooncat/?v=09rc1#ink)
 
 ![猫追过星路，纸鹤捎走你的信](starlight.jpg)
 
@@ -24,13 +34,13 @@ Wio 专属画法藏在三盏掌心灯之后。开局先右倾，手掌靠近感�
 
 ## 掌心灯 · 把手停在明暗之间
 
-接上已校准的 Wio Terminal，点[掌心灯](https://xiangnuans.github.io/mooncat/?v=08rc1#palm)。先让光感看看天空，再完全盖住。慢慢移动手掌，看看萤火如何随阴影改变高度。左倾、右倾、放平各接一盏灯。它停在金圈后，放平并移开手，把灯送上天。用旧版 MC1 固件即可。未接板时只显示示意动画，不计成绩。
+接上已校准的 Wio Terminal，点[掌心灯](https://xiangnuans.github.io/mooncat/?v=09rc1#palm)。先让光感看看天空，再完全盖住。慢慢移动手掌，看看萤火如何随阴影改变高度。左倾、右倾、放平各接一盏灯。它停在金圈后，放平并移开手，把灯送上天。用旧版 MC1 固件即可。未接板时只显示示意动画，不计成绩。
 
-[三夜、掌心灯与萤火来信演示 · 模拟操作](https://github.com/xiangnuans/mooncat/releases/download/v0.8.0-rc.1/mooncat-08.mp4) · [上一版 0.7](https://github.com/xiangnuans/mooncat/releases/tag/v0.7.0-rc.1) · [0.6](https://github.com/xiangnuans/mooncat/releases/tag/v0.6.0-rc.1)
+[三夜、掌心灯与萤火来信演示 · 模拟操作](https://github.com/xiangnuans/mooncat/releases/download/v0.8.0-rc.1/mooncat-08.mp4) · [0.7](https://github.com/xiangnuans/mooncat/releases/tag/v0.7.0-rc.1) · [0.6](https://github.com/xiangnuans/mooncat/releases/tag/v0.6.0-rc.1)
 
 ## 偷到第十二枚月亮，河底会有什么来接你？
 
-[进入 314 号河道](https://xiangnuans.github.io/mooncat/?v=08rc1#river-314)，按住画面或空格，黑猫跳上锦鲤。松手，纸鹤接你回天上。金月在水下就潜下去，在天上就飞上来。遇到青月，先别换边。等「现在松手」或「现在潜水」亮起时穿过水面，分数翻倍。
+[进入 314 号河道](https://xiangnuans.github.io/mooncat/?v=09rc1#river-314)，按住画面或空格，黑猫跳上锦鲤。松手，纸鹤接你回天上。金月在水下就潜下去，在天上就飞上来。遇到青月，先别换边。等「现在松手」或「现在潜水」亮起时穿过水面，分数翻倍。
 
 共 15 枚月亮，越往后越快。第 12 枚和全收集有不同收尾。按 P 暂停，R 重开，Esc 回到原来的故事。切到别的标签页，正在进行的手动游戏会暂停。开发板接通并校准后，遮光下潜，见光飞起，保持水平即可。
 
@@ -79,6 +89,6 @@ Mooncat is a three-night pixel game about feeding a moon to a cat. Open mooncat.
 
 Select 双猫接月 for the two-cat relay. Hold A and release to throw. Wait for the gold ring, then hold L and release to send it back. Long holds buy your partner time. Space works for both cats. [Previous build / 保留 0.4](https://github.com/xiangnuans/mooncat/releases/tag/v0.4.0-rc.1).
 
-[Mirror River](https://xiangnuans.github.io/mooncat/?v=08rc1#river-314) · Hold to dive and release to fly. Match gold moons by height. Switch sides as the cyan moon meets the cat. Share a replay link to race a friend on the same river. Only the route number and input timing are encoded.
+[Mirror River](https://xiangnuans.github.io/mooncat/?v=09rc1#river-314) · Hold to dive and release to fly. Match gold moons by height. Switch sides as the cyan moon meets the cat. Share a replay link to race a friend on the same river. Only the route number and input timing are encoded.
 
-[Wio only · Lantern Hand](https://xiangnuans.github.io/mooncat/?v=08rc1#palm). Use the distance between your palm and the light sensor to balance a firefly. Tilt left, right, then level. Uncover and return to level each time the firefly locks. Without a serial stream this is a preview only.
+[Wio only · Lantern Hand](https://xiangnuans.github.io/mooncat/?v=09rc1#palm). Use the distance between your palm and the light sensor to balance a firefly. Tilt left, right, then level. Uncover and return to level each time the firefly locks. Without a serial stream this is a preview only.

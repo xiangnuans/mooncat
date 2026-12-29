@@ -137,12 +137,16 @@ footer #duel,footer #relay{grid-column:span 2}
 .ink #inkTools{display:flex!important;gap:7px;flex-wrap:wrap}
 #inkLink{width:100%;padding:6px;color:#ffe8ac;border:1px solid #845d41;background:#071429}
 .ink #linkbox button{flex:0 0 auto;white-space:nowrap;min-height:36px}.ink #inkTools{flex:1;min-width:208px}.ink #inkTools button{padding:6px}
+#pocketBtn,#resetShore{padding:7px 9px;font-size:12px;color:#ffdfb0;background:#482638;border:1px solid #995a51;white-space:nowrap;min-height:34px}
+#resetShore,#shoreHelp,.palm:not(.shores) #pocketBtn,.mirror #pocketBtn,.encore #pocketBtn,.shores #linkbox>:not(#pocketBtn,#resetShore,#shoreHelp),.shores #hardware{display:none!important}
+.shoreHelp{color:#93e7d2;font-size:13px}.shores #resetShore,.shores #shoreHelp{display:inline-block!important}
+.shores #linkbox{margin-top:16px}.shores #best{margin-bottom:14px}.shores button:focus{outline-offset:1px}
 </style>
 <main><article><canvas width="320" height="240" aria-label="偷月猫游戏画面"></canvas><p id="status" aria-live="polite"></p>
 <nav><button id="left">← 左倾</button><button id="cover">按住遮光</button><button id="right">右倾 →</button></nav></article>
 <section><button id="pause" aria-label="暂停游戏" title="暂停游戏 (P)">Ⅱ 暂停</button><small id="name"></small><h1>偷月猫<span>姑苏</span></h1><h2 id="story"></h2><hr><p id="guide"></p>
 <div id="bells" aria-label="本局收集"><span>檐铃</span><span>水铃</span><span>影铃</span></div><p id="secret"></p><div class="scores"><label>挑战码 <input id="code" inputmode="numeric" maxlength="3" value="314"></label><button id="set">开局</button><span id="score"></span></div><p id="best"></p>
-<nav id="replay"><button data-ch="1">重回屋脊</button><button data-ch="2">再渡河</button><button data-ch="3">再入林</button></nav><div id="match" hidden><strong id="racer"></strong><p id="first"></p><p id="second"></p></div><div id="finish"><button hidden id="handoff">换人</button><button hidden id="card">保存月帖</button><button hidden id="shareRace">寄出猫影</button></div><input readonly hidden id="raceLink" aria-label="猫影挑战链接"><footer><button id="mirror">镜河追月</button><button id="duel">双人追影</button><button id="relay">双猫接月</button><button id="auto">看一遍</button><button id="reset">从头来</button><button id="sound">开启音效</button></footer><div id="linkbox"><button id="ink">萤火来信</button><div id="inkTools"><button id="flyInk" hidden>放猫追星</button><button id="rewind">重画</button><button hidden id="postInk">寄出星路</button><input hidden id="inkLink" readonly aria-label="复制星路链接"></div><button id="device">连接 Wio Terminal</button><button id="palm">掌心灯 · Wio</button><button id="againHand">重新接光</button><button hidden id="handSummary">生成反馈</button><textarea hidden readonly id="note" aria-label="掌心灯测试摘要"></textarea><button hidden id="report"  style="margin-left:12px;padding:5px 9px;font-size:12px">导出输入记录</button><span hidden id="meters"><progress id="level" max="1023" value="0"></progress><span id="reading"></span><span id="checks" style="display:block;color:#94e1cc;font-size:12px"></span></span></div><p id="hardware">空格遮光，方向键移动。也可以直接按住画面。</p></section></main><aside id="stop" role="dialog" aria-modal="true" aria-label="暂停" hidden><strong>月色稍歇</strong><p>进度已暂停，回来从这里继续。</p><button id="resume">继续游玩　P</button></aside>
+<nav id="replay"><button data-ch="1">重回屋脊</button><button data-ch="2">再渡河</button><button data-ch="3">再入林</button></nav><div id="match" hidden><strong id="racer"></strong><p id="first"></p><p id="second"></p></div><div id="finish"><button hidden id="handoff">换人</button><button hidden id="card">保存月帖</button><button hidden id="shareRace">寄出猫影</button></div><input readonly hidden id="raceLink" aria-label="猫影挑战链接"><footer><button id="mirror">镜河追月</button><button id="duel">双人追影</button><button id="relay">双猫接月</button><button id="auto">看一遍</button><button id="reset">从头来</button><button id="sound">开启音效</button></footer><div id="linkbox"><button id="pocketBtn">一猫两岸</button><button id="resetShore">再来一局</button><a class="shoreHelp" id="shoreHelp" rel="noopener" target="_blank" href="https://github.com/xiangnuans/mooncat/blob/v0.9.0-rc.1/docs/POCKET.md">Wio 独立版说明 ↗</a><button id="ink">萤火来信</button><div id="inkTools"><button id="flyInk" hidden>放猫追星</button><button id="rewind">重画</button><button hidden id="postInk">寄出星路</button><input hidden id="inkLink" readonly aria-label="复制星路链接"></div><button id="device">连接 Wio Terminal</button><button id="palm">掌心灯 · Wio</button><button id="againHand">重新接光</button><button hidden id="handSummary">生成反馈</button><textarea hidden readonly id="note" aria-label="掌心灯测试摘要"></textarea><button hidden id="report"  style="margin-left:12px;padding:5px 9px;font-size:12px">导出输入记录</button><span hidden id="meters"><progress id="level" max="1023" value="0"></progress><span id="reading"></span><span id="checks" style="display:block;color:#94e1cc;font-size:12px"></span></span></div><p id="hardware">空格遮光，方向键移动。也可以直接按住画面。</p></section></main><aside id="stop" role="dialog" aria-modal="true" aria-label="暂停" hidden><strong>月色稍歇</strong><p>进度已暂停，回来从这里继续。</p><button id="resume">继续游玩　P</button></aside>
 <script>
 const canvas=document.querySelector('canvas'),el=id=>document.getElementById(id);
 const w = 320,
@@ -3196,7 +3200,7 @@ function riverCard() {
 el('mirror').onclick = () => (mirror ? leaveMirror() : newMirror(game.code));
 el('shareRace').onclick = async () => {
   if (!mirror?.run.done) return;
-  const url = 'https://xiangnuans.github.io/mooncat/?v=08rc1',
+  const url = 'https://xiangnuans.github.io/mooncat/?v=09rc1',
     input = el('raceLink');
   const fragment = mirror.run.encode();
   input.value = url + '#' + fragment;
@@ -3211,6 +3215,7 @@ el('shareRace').onclick = async () => {
 };
 function suspendGame(on) {
   suspended = on;
+  shoreTouch = null;
   if (on && palm && !palm.perfect) palm.reset();
   clearKeys();
   drag = null;
@@ -3227,12 +3232,13 @@ el('resume').onclick = () => suspendGame(false);
 document.addEventListener('visibilitychange', () => {
   if (
     document.hidden &&
-    !auto &&
-    (mirror
-      ? mirror.run.frame && !mirror.run.done
-      : relay
-        ? relay.phase !== 'ready' && relay.phase !== 'won'
-        : game.active && !endings.includes(game.mode))
+    (shore || !auto) &&
+    (shore ||
+      (mirror
+        ? mirror.run.frame && !mirror.run.done
+        : relay
+          ? relay.phase !== 'ready' && relay.phase !== 'won'
+          : game.active && !endings.includes(game.mode)))
   )
     suspendGame(true);
 });
@@ -3356,7 +3362,7 @@ el('handSummary').onclick = () => {
   };
   const note = el('note');
   note.value =
-    '偷月猫 0.8 · 掌心灯（MC1 串口记录，来源待确认）\n单轮最多 ' +
+    '偷月猫 0.9 · 掌心灯（MC1 串口记录，来源待确认）\n单轮最多 ' +
     cardRun.max +
     '/3 灯，最近一步：' +
     label[cardRun.phase] +
@@ -3406,7 +3412,7 @@ document.addEventListener('visibilitychange', () => {
   if (palm && document.hidden && !palm.perfect) palm.reset();
 });
 function onPalm(m) {
-  if (!palm || suspended || document.hidden) return;
+  if (shore || !palm || suspended || document.hidden) return;
   const state = palm.phase;
   if (ink) {
     sampleInk(m);
@@ -3528,7 +3534,7 @@ function decodeInk(hash) {
 }
 function inkLink() {
   return (
-    'https://xiangnuans.github.io/mooncat/?v=08rc1#lit1-' +
+    'https://xiangnuans.github.io/mooncat/?v=09rc1#lit1-' +
     ink.path
       .flat()
       .map((n) => (n / 2).toString(16).padStart(2, '0'))
@@ -3843,6 +3849,245 @@ function inkScene(t) {
     for (let i = 0; i < 3; i++)
       sealPaw(137 + 23 * i, 221, 0.7, (i - 1) * 0.2, hits.length > i ? '#ffd993' : '#acb2c277');
 }
+// Generated by pocket/build.py
+const shoreAssets = {"art":{"plaque":["22222222222222222222222222222","11111111111111111111111111111","11111111111111111111111111111","11111111111111111111111111111","11111111111111111111111111111","11111111111111111111111111111","11111111111111111111111111111","11111111111111111111111111111","11111111111111111111111111111","bbbbbbbbbbbbbbbbbbbbbbbbbbbbb"],"cat":["....a.........a....","....aa.......aa....","....afa.....afa....","....affa...affa....","....aaaaaaaaaaa....","...aaaaaaaaaaaaa...","..aaaaaaaaaaaaaaa..","..aa888aaaaa888aa..","..aa898aaaaa898aa..","..aa8a8aaaaa8a8aa..","..aaaaaaaaaaaaaaa..","7.aaaaaaafaaaaaaa.7",".7aaaaaaaaaaaaaaa7.","..aaaaaaaaaaaaaaa..","...aaaaaaaaaaaaa...","....66666666666....","....aaa88888aaa...a","...aaa8999988aaa..a","...aaa8999988aaaaa.","..aaaaa88888aaaaa..","..888aaa888aaa888.."],"fish":[".......7.....","...7..776...6",".788888887.67","7899988888777","788a98888877.",".788887776.67","...66676....6","......6......"],"lantern":["..111..",".77777.","7889887","7889887","7889887",".77777.","..111..","...7...","...8..."],"flower":["....9....","f..999..f","ff.i8i.ff",".fffffff.","..66666..","ddddddddd"],"star":["..8..","..9..","89998","..9..","..8.."],"fire":["..d..","..e..","deeed","..e..","..d.."],"arrow":["..9...",".99...","999999",".99...","..9..."],"up":["..9..",".999.","99999","..9..","..9.."],"bar":["99999"],"mark":["888","898","888"],"empty":["333","313","333"],"wing":["8...........8",".88.......88.","..988...889..","...9999999...",".....999.....","......9......"],"B":["8888.","8...8","8888.","8...8","8888."],"C":[".8888","8....","8....","8....",".8888"],"A":[".888.","8...8","88888","8...8","8...8"],"error":["6...6",".6.6.","..6..",".6.6.","6...6"],"light":["..8..",".888.","88988",".888.","..8.."],"shade":["..8..",".8...","88...",".8..8","..88."],"right":["...9..","...99.","999999","...99.","...9.."],"down":["..9..","..9..","99999",".999.","..9.."],"happy":["....a.........a....","....aa.......aa....","....afa.....afa....","....affa...affa....","....aaaaaaaaaaa....","...aaaaaaaaaaaaa...","..aaaaaaaaaaaaaaa..","..aaaaaaaaaaaaaaa..","..aaa8aaaaaaa8aaa..","..aa8a8aaaaa8a8aa..","..aaaaaaaaaaaaaaa..","7.aaaaaaafaaaaaaa.7",".7aaaaaaaaaaaaaaa7.","..aaaaaaaaaaaaaaa..","...aaaaaaaaaaaaa...","....66666666666....","....aaa88888aaa...a","...aaa8999988aaa..a","...aaa8999988aaaaa.","..aaaaa88888aaaaa..","..888aaa888aaa888.."],"cat2":["....1.........1....","....11.......11....","....1f1.....1f1....","....1ff1...1ff1....","....11111111111....","...1111111111111...","..111111111111111..","..11ddd11111ddd11..","..11ded11111ded11..","..11d1d11111d1d11..","..111111111111111..","c.1111111f1111111.c",".c111111111111111c.","..111111111111111..","...1111111111111...","....bbbbbbbbbbb....","....111ddddd111...1","...111deeeedd111..1","...111deeeedd11111.","..11111ddddd11111..","..ddd111ddd111ddd.."],"happy2":["....1.........1....","....11.......11....","....1f1.....1f1....","....1ff1...1ff1....","....11111111111....","...1111111111111...","..111111111111111..","..111111111111111..","..111d1111111d111..","..11d1d11111d1d11..","..111111111111111..","c.1111111f1111111.c",".c111111111111111c.","..111111111111111..","...1111111111111...","....bbbbbbbbbbb....","....111ddddd111...1","...111deeeedd111..1","...111deeeedd11111.","..11111ddddd11111..","..ddd111ddd111ddd.."],"fish2":[".......c.....","...c..ccb...b",".cdddddddc.bc","cdeeedddddccc","cdd1edddddcc.",".cddddcccb.bc","...bbbcb....b","......b......"],"catdim":["....a.........a....","....aa.......aa....","....afa.....afa....","....affa...affa....","....aaaaaaaaaaa....","...aaaaaaaaaaaaa...","..aaaaaaaaaaaaaaa..","..aahhhaaaaahhhaa..","..aahhhaaaaahhhaa..","..aahahaaaaahahaa..","..aaaaaaaaaaaaaaa..","7.aaaaaaafaaaaaaa.7",".7aaaaaaaaaaaaaaa7.","..aaaaaaaaaaaaaaa..","...aaaaaaaaaaaaa...","....iiiiiiiiiii....","....aaahhhhhaaa...a","...aaahhhhhhhaaa..a","...aaahhhhhhhaaaaa.","..aaaaahhhhhaaaaa..","..hhhaaahhhaaahhh.."],"cat2dim":["....1.........1....","....11.......11....","....1f1.....1f1....","....1ff1...1ff1....","....11111111111....","...1111111111111...","..111111111111111..","..11lll11111lll11..","..11lll11111lll11..","..11l1l11111l1l11..","..111111111111111..","c.1111111f1111111.c",".c111111111111111c.","..111111111111111..","...1111111111111...","....22222222222....","....111lllll111...1","...111lllllll111..1","...111lllllll11111.","..11111lllll11111..","..lll111lll111lll.."],"scene":["g11g11g11g19g11g11g11g11g11g11g11g11g11g11g1111111111111111111h111111111111111111111111111111111111111111111111111111111111111g11g11g11g11g11g1hg11g11g11g11g11g","g11g11g11g11g11g11g11g11g11g11g11g11g11g11g11111111111111111111111111111111111111111111111111111111111111111111111111111111111g11g11g11g11g11g11g11g11g11g11g11g","111gmmgmmgmmgmmgmmgmmgmmgmmgmmgmmgmmgmm111gmm111111111111111111111111111111111111111111111111111111111111111111111111111111111gmmgmmgmmgmmgmmgmmgmmgmmgmmgmm111g","11igmigmigmigmigmigmigmi1migmigmigmigmm11igmm11111111111111111111111111111111111111111111111111111111111111111111111111111111igmigmigmigmigmi1migmigmigmigmm11ig","11ig1ig1i11ig1ig1ig1ig1i11ig1ig1ig1ig1111ig1111111111111111111111111111111111111111111111111111111111111111111111111111111111i11ig1ig1ig1ig1i11ig1ig1ig1ig1111ig","222gmmgmm222gmmgmmgmmgmm222gmmgmm222gmm222gmm222222222222222222222222222222222222222222222222222222222222222222222222222222222222gmmgmmgmmgmm222gmmgmm222gmm222g","22igmigmm22igmigmi2migmm2higmigmm22igmm22igmm22222222222222222222222222922222222222222222222222422222222222222222222222222222222igmigmi2migmm22igmigmm22igmm22ig","22i22ig2222ig2ig2i22ig2222ig2ig2222ig2222i22222222222222222222222222222222222222222222222444444444444422222222222222222222222222ig2ig2i22ig2222ig2ig2222ig2222i2","222222gmm222gmmgmm222gmm222222gmm222gmm22222222222222222222222222g222222222222222222224444444444444444444222222222222222222222222gmmgmm222gmm222222gmm222gmm2222","22222igmm22i2migmm22igmm22222igmm22igmm22222222222222222222222222g22222222222222222244444444444544444444444222222222222222222222i2migmm22igmm22222igmm22igmm2222","22222ig2222ih2ig2222ig2222222ig22h2i22222222222222222222222222222g22222222222222222444444555555555555544444422222222222229222222i22ig2222ig2222222ig2222i2222222","222222gmm222222gmmh22222222h22gmm22222222222222222222222222222222g222h22222222222444444555555555555555554444442222222222222222222222gmm292222222222gmm2222222222","22222i2mm22222igmm22222222222igmm22222222222222222222222222222222g22222222222222444445555555555655555555554444422222222222222222222igmm22222222222igmm2222222222","22222i22222222ig2222222222222i2922222222222222222222222222222222ggg22222222222244445555555666666666665555555444422222222222h2222222ig2222222222222i2222222222222","2222222222222222222222222222222222222222222222222222222g2222222ggggg2222222g224444555556666666696666666655555444422222222222222222222222222222222222222222222222","3333333333333333333333333333333333333333333333333339333g33333ggggggggg33333g344445555566669999999999966665555544443333333333333333333333333333333333333333h33333","3333333333333333333333333333333333333333333333333333333ggggggggg3g3ggggggggg34445555566699999999999999966655555444333333333333333333333333333333333333h333333333","33333333333333333333333333333333333333333333333333333333ggggggg33g33ggggggg3444555566689999999999999999986665555444333333333333333333333333333333333333333333333","33333333333333333333333333333333333333333333333333333333gggggiiiiiiiiiggggg44445555668999999999999999999986655554444333333333333h3333333333333333333333333333333","333h33333333333333333333333333333777777777777733333333333333i7ii5ii7ii533334445555668999999999999999999999866555544433333333333333333333333333333333333333333333","333333333333333333333333333333333333333333333333333333333833i7iiggg7ii533844445556689999999999999999999999986655544443333333333333333333333333333333333333333333","33333333333333333333333333366666633333333333333333333g333333i7gggggggi5333444g5566699999999999999999999999996665554443333333333333333333333333333333333333333333","3333333h333333333333333333333333333333h33333333333333g3333h3ggggggggggg333444g556689999999999999999999999999866555444333333333333333333333333333333h333333333333","33333333333333333333333333333333333333333333333333333gggggggggggiiiggggggggggg7777777777999999999999999999999665555444333333333333333333333333333333333333333333","33333111333333333333333333333333333333333333333333333hggggggggiiiiiiigggggggg556689999999999999999999999999998665554443333333333333333333333333333333333h1113333","444111111144444444444444444444444444444444444444444444ggggggiiiiiiiiiiigggggg55668999999999999999999999999999866555444444444444444444444444444444444444111111144","4111111111114444444444444444444444444444444444444444444444i7ii5ii7ii5ii7i444555668999999999999999999999999999866555444444444444444444444444444444444411111111111","1111111111111144444444h44444444444444444444444444444444844i7ii5ggggg5ii7i44855566899999999999999999999999999986655544444444444444444h444444444444441111111111111","111111111111111144444444444444444444444444444444447g777777i7igggggggggi7i777555g69999999999999999999999999999966555444444444444444444444444449444111111111111111","gggggggggggg4444444444444444444444444444h4444444444g444444ggggggggggggggg445556g88999999999999999999999999999886655544444444444444444444444444444444gggggggggggg","gggggggggggg444444444444444444444444444444446666666ggggggggggggiiiiigggggggggggg68999999999999999999999999999866777777744444444444444444444444444444gggggggggggg","gggggggggggg4444444444444444444444444444444444444444gggggggggiiiiiiiiiggggggggg668999999999999999999999999999866555444444444449444h44444444444444444gggggggggggg","gggggggggggg44444444444444444444444444444444444h4h44ggggggiiiiiiiiiiiiiiigggggg668999999999999999999977777666777777777777774444444444444444444444444gggggggggggg","gggggggggggg44444444444444444444444444444444444444444444i7ii5ii7ii5ii7ii5ii45556689999999999999999999999999998665554444h4444444444444444444444444444gggggggggggg","ggjjgjjgjjgg44444444444444444444444444444444444444444844i7ii5iigggggi7ii5ii4585668899999999999966666666666998866555444444444444444444444444444444444ggjjgjjgjjgg","gg8jg8jg8jgg55555555555555555555555555555555h5555g555555i7iigggggggggggi5ii455556g899999999999999999999999998665555444555555555555555555555555555555gg8jg8jg8jgg","gg8jg8jg8jgg5555555555555555555555555555555555555g555555igggggggggggggggggi448556g888999999899999999999999988665554445555555555555555555555555555555gg8jg8jg8jgg","gg8jg8jg8jgg5555555555555555555555555555555555555ggggggggggggggiiiiigg8gggggg8gggg688999999899999989999999886665554445555555555555555555555555555555gg8jg8jg8jgg","gg8jg8jg8jgg55555555555555555555555555555555555555ggggggggggiiiiiiiiii8gggggggggg668g899999g99999989999998886655544445555555555555555555555555555555gg8jg8jg8jgg","gg8jg8jg8jgg55555555555555555555555555555555555555gggggggiiiiii8iiiiiigiiiiiiiiiiiiiiiiiiiiiiiiiiig999998886655554445h555555555555555555555h55555555gg8jg8jg8jgg","gg8jg8jg8jgg55555gg55555555555555555555555555555555555i7ii5ii7i85ii7iiiii7ii5g455556g8889ggg999999iiiii88g665555444455555555555555555555555555555555gg8jg8jg8jgg","gg8jg8jg8jgg5555gggg55555555555555559555555555555gg855i78i5ii7gggiiigigii7ii5g485556g688gggg999999g9988iii665555844555555gg5555555555555555555555h55gg8jg8jg8jgg","ggjjgjjgjjgg555gggggg55555555h55555555555555555ggggg55i78i5ggiiiigggggggijjjjgjjjjjjgjjjjjjgjjjjjjg888866giiii5484445555gggg5h5555555555555555555555ggjjgjjgjjgg","gggggggggggg44gggggggg5555555555555555555gg5555gggggg5iggggiigggggggjjgjj2222222222222222222222222gjjjj66g5555iiggg44448ggggg55555555555555555555555gggggggggggg","ggggggggggggg4nnnnnnnn555555555555555555gggg55ggg8ggggggiiigggigijjj22222222222222222222222222222222222jjg555444iiig44g8gggggg5555555555555555554gg4gggggggggggg","ggggggggggggggn7n5nn5n46666666666gg6666gggggg4nnn8nnnniigggiijjgj22222222222222222222222222222222222222222jjjj4ggggii4ngnnnnnn666666666666444444gggggggggggggggg","ggggggggggggnnn7n5nn5n4466666666gggg44ggggggggn7ngniiigigiijj2222222222222222222222222222222222222222222222222jjgggggiiin5nn5n66666666644gg4444ggggggggggggggggg","gggggggggggg5nn7n5nn5n444gg4464gggggg4nnnnnnnnn7niin5niigjj22222222222222222222222222222222222222222222222222222gjjnnnngiinn5n8466466644gggg44gggggggggggggggggg","gggggggggggg5nnnnnnnnn44gggg44ggggggggn7n58n5nniignn5njj22222222222222222222666666666666666666622222222222222222222jjnngn5ii5n844gg4444gggggg4nnnnnngggggggggggg","gggggggggggg5nnnnnnnnn4gggggg4nnnnnnnnn7n58n5ninngnjjj222222222222222226666666666666666666666666666622222222222222222jjgnnnning4gggg44ggggggggn7n5nngggggggggggg","ggggggggggggnnnnnnnnnnggggggggn7n5nn5nn7n5gniinnngj222222222222222266666666666666666666666666666666666662222222222222222jjnnniigggggg4nnnnnnnnn7n5nngggggggggggg","ggggggggggggnn8nnnnnn8nnnnnn8nn7n5n85nnnnniinnnjj2222222222222222666666666666666666666666666666666666666662222222222222222jjnngiigggg8n7n5nn8nn7n5n8gggggggggggg","ggggggggggggnn8nnnnnn8n7n5nn8nn7n5n85nnniignnnj22222222222222226666666666666666666666666666666666666666666662222222222222222jngnniinn8n7n5nn8nnnnnn8gggggggggggg","ggggggggggggnngnnnnnngn7n5nngnnnnnngnnninngnjj2222222222222226666666666666666666666666666666666666666666666666222222222222222jg7n5ni5gn7n5nngnnnnnnggggggggggggg","ggggggggggggiiiiiiiiiiiiiiiiiiiiiiiiiiinnngj22222222222222226666666666666666666666666666666666666666666666666662222222222222222jj5nniiiiiiiiiiiiiiiigggggggggggg","ggggggggggggnngnnnnnngnnnnnngnnnnnngnnnnjj222222222222222226666666666666666666666666666666666666666666666666666622222222222222222jjn5gnnnnnngnnnnnnggggggggggggg","ggggggggggggnngnnnnnngnnnnnngnnnnnngnnnj2222222222222222226666666666666666666666666666666666666666666666666666666222222222222222222jngnnnnnngnnnnnnggggggggggggg","ggggggggggggjjgjjjjjjgjjjjjjgjjjjjjgjjj222222222222222222666666666666666666666666666666666666666666666666666666666222222222222222222jgjjjjjjgjjjjjjggggggggggggg","gggggggggggg2222222222222222222222222222222222222222222226666666666666666666666666666666666666666666666666666666662222222222222222222222222222222222gggggggggggg","7777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777","dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd","aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaabbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa","3aaaaaaaaaaaaaaaaaaaaaaaaaaaa33333333aaaaaaaaaaaaaaaaaaabbbbbb3333333bbbbbbbbbbbbbbbbbbbbbb3333bbbbbbbbbbbbbbbbbbbaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa","aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaabbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa","aacccccccaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaabbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbaaaaaaaaaaaaaaaaaaaabaaaaaaaaaaaaaaaaaaaccccccca","aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaabbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbaaaaaaaaaaaaaaaaaabaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa","aaaaaaaaaaaaaaaaaaaaaallabaaaaaaaaaaaccaaaaaaaaaaaaaaaaaaaaaabbbbbcccccccccbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbaaaaaaaaaaaaaaaaaaabaaaaalaaaaaaaaaaaaaaaccccaaaaa","aaaaaaaaaaaaaaaccccccaalalbbaalaalabllbaaaaaaaaaaaaaaaaaaaaaaaaaabbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbaaaaaaaaaaaaaaaaaaaaaaaaalllaccccccccaalaaaaaaaaaa","aaaaaaaaaaaaaaaa333333333aaalaalabllbaaaaaaaaaaaaaaaaaaaaaaaaaaabbbbbbbbbbb333333bbbbbbbbbbbbbbbbdddbbbb333aaaaaaaaaaaaaaaaaaaaaaaaaalllaballaalbbalaaaaaaaaaaaa","accccaaaaaaaaaaaaaaaaaaaaaacclcbabbaalbbaaaaaaaaaaaaaaaaaaaaaaaaabbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbaaaaaaaaaaaaaaaaaaaaaaaaaaaaabaaaaaaaaalaaaaaaaaaaaaaaaaaa","aaaaaaaaaaaabaaaaaaaaabaaaaaabaaaaaaaaalablabaaaaaaaaaaaaaaaaaaaaaaaaaabbbbbbbbbbbbbbbbbbbbbbbbbbbbbaaaaaaaaaaaaaaaaaaaaaaaaaaabaaaabbaaaaaaaaalabaaaaaaaaaaaaaa","aaaaaaaaaaaaaabaaaaaaaaabbaaaabbaaaaaaaaalbblabaaaaaaabaaaaaaaaaaaaaaaaaaaaaabbbbbbbbbbbbbbbbbbbbaabbbbaaaaaaaaaaaaaaaaaaabbaabllbbabbbbbaaaaabbaaaaaaaaaaaaaaaa","aaaaaaaaaaabbaalbbaabbbbbabbbbbaaaaabbaaaaaaaallaaabbaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaacccccccaaaaaaccccccaaababbbbbbbbbbaaaabaaaaaaaaaaaaaaaaaaa","aaaaaaaaaaaaalbbaabbbbbbbbbbbaaaaabbaaaaaaaallaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaccaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaababbbbbbbbbbaaabbbbaaaaaaaaaaaaaaaaaaa","aaaaaaaaaaaaaaalabaababbbbbbbbbbbaabbbaaaaaaabaallaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaadddddaaaaaaabaaaaaabaaaaaaaabbbbbbbbbbbbbbbbbaaaaaaaaaaaaaaaaa","aaaacccaaaaaaaabaaaaaaaabbbbbbbbbbbbbbbbbbaaaabbaaalaccccccccccaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaabbbbbbaaaabbalaaaaaabbbbbbbbbbbbbbbbbbbaabaaaaaaaaaa","aaaaaaaaaaaabbaaaaaaaabbbbbbbbbbbbbbbbbbbabbbbbaaaaccccaaaaaaaaaaaaaaaaaaacccaaaaaaaaaaaaaaaaaaaaaaaaabccccccccccaabbbblaaaaabbbbbbbbbbbbbbbbbbbbbbaaaaaaaaaaaaa","aaaaaaaaaabbbaaaaaabbbbbbbaabbbbbbbbbbbbbbbbbaaaaabaallaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaalbbbbbbaaaaabblbbbbbbbaaabbabbbbbbbbbbbbbbbbbbbbbbaaaaaaaaaaaaaa","aalallaalaaabbbbaaabbbbbbbbbbbbbbbbblbbbbbbbbbbbbaalbblllabaalaaaaaaaaaaalaababbbbbbbbllaaaallllllallllaaabbbbbblbbbbbbbbaabbbbbbbbbbbbbbbbbbbbbaabballaalaalaaa","aaallaalaalaabbbbbaaabbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbalaabaaaalballaaaaalaaaabbbbbballllaalllllllaaaaallabbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbaalaalaaaa","aalaalaalaaabbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbaaaaaaaaaaaaalaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaadddddddllbbbbbbbbbbabbbbbbbbbbbbbbbbbbbbbabbbbbbbbaalaalaalaaa","lallaalaaabbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbaaaaaaaaaaaaaaaaccccccccccaaaaaabbllllllllallccccccclllllllbbbbbbbbbbbbbbbbbbbccccccbbbbbbbbbbbbbbballaalaalaaaaa","allaalaalaabbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbaaaaaaaaaaaaaaaaaaaaalaaaaallaaabblllllllllllllllllllllllllbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbaalaalaaaaaa","aaaaaaalallaaabbbbbbbbbbbb333333333bbbbbbbbbbbbbbbbabbb333333aaaa333333aaaaaabbbbbballllllllllbbbbbbbblllllllllbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbaaalallaala","aalaalaaaaaabbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbaabbbaabbbbbbalaaaaaaaaaaaaaabaabbbbbballllllllllllllllllllllllllbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbaalaaaaalaaa","aaaaaaaaaabbbbbbbbbbbbbbbccccccbbbbbbbbbbbbbbbbbbbblbbcccabaaaaaaaalaabaabblbbbllllllllllllllbbbbbbbcbbbllllbbbbbbbbbbbbbbbbbbbbbccccccccbbbbbbbbbaaaaaaaaaaaaaa","aaaaaaaaaaaab3333333333bbbbbbbbbbbbbbbbbbb3333333bbbbbbbaaaaballaabaalaaaaabbb33333llllllldddddddddlllllllllllbbbbbbbbbabbbbbbbbbbbbbbbbbbbbbbbbbbbaaaaaaaaaaaaa","aaaaaaaaaaaaaabbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbacbbbaaaaaaaaaaaaaaaaaaaaaaaaacccccccclllllllllllllllllllllbbbllllllllllllllbbbbbbbbbbbbbcccccbbbbbbbaaaaaaaaaa","aaaaaaaaaaaabbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbaaaaaaaaaaaacccaaaaaaaaaaaabblllllllllcllllllllllllllllllbbbbbbbbbbbbbbbbblbbaabbbbbbbbbbbbbbbbbaaaaaaaaaaaa","aaaaaaaaaabbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbaaaaaaaaaaaaaaaaaaaaaaaaaaaaaallllllllbbbbbbbbbbllllllllllllbblllllllbbbbbbbbbbbbbbbbbbbbbbbbbbbbbaaaaaaaaaaaaaa","111111111111bbbbbbbbbbbbbbbbbbbbbbbbbbbb1bbbbbbbbbb1bbbbbb111111111111111bbbbbb1lllllllllllllllllllllllllllllllbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb111111111111","11111cccccc111111bcccccbbbbbbbbbbbbbbbbbbbbbbbbbbbbb11llllll1l1111111111ll1llbbbb1llllllllllllllllllllllllllllllbbbbbbbbbbbbbbbbbbbbbbbbcccccccccbb11cccccccc111","11111111111111bbbbbbb11bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbblbb1l1bb11111b1111bblbbbbbllllddlllllllllllllllllllllllb3333bbbbbbbbbbbbbbbb11bbbbbbb3bbbbb11111111111111","111111111bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb1l1bb11l11b1111bbbbbbbblllllllllllllllllllllllllllllbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb11111111111b1","bbb1111111bbbbbbbbbbbbbbbbbbbbbbbbbbbbcccccbbbbbbbbbb11111111111111cc11111111bbbbllllllcclllllllllllllllllllllbbbbbbcccccccccbbbbbbbbbbbbbbbbbbbbbbbbbb1111111bb","1111113333333331111111111111111111111111111111111111111111111111111111111111111bbbbllllllbbbllllllllllllllllllllbb333bbb1111111111111111133111111111111111111111","11111111111111111111111111111111111111111111111111111111111111111111111111111llllllllllllllllllllllllllllllllbbbbbbbb1111111111111111111111111111111111111111111","11111111111111111111111111111111111111111111111111111111111111111111111bbbb1bbbbllllllllllllllllllllllllllbbbbbbbbb111111111111111111111111111111111111111111111","111111111111111111111111111bbbbbb1111111111111111111111111111l1111111bb111bbb1bbbbbllllllllddddlllllllllllllbbbbbbbbb1111111111111111111111111111111111111111111","1111111111111111111111111111111111111111111111111111111111ll11111111ll11b11lbbbbbbbbblllllllllllllllllllllllllbbbbbbbb111111111111111111111111111111111111111111","1111111111111111111111111111ccccclllllllllllll111111111111111l11b11l11b1111bbbbbbbbblllllllllllllllllllllllbbbbbbbbb1111111111ccccccccc1111111111111111111111111","111111111111111111111111111111111111111111111111111111111111111111111111bbbbbbbbbblllllllllllbbbbbllllllbbbbbbbbbb1111111111111111111111111111111111111111111111","1111111111111111111111111111111111111111111111111111111111111111111111111111bbbbbbbbbblllccccccccllccccccccbbbbbbbb1111111111111ccccc111111111111111111111111111","1111111111111111111111111111111111111111111111111111111111111111111111111111111bbbbbbbbbblllllllllllllllbbbbbbbbbbbb11111111111111111111111111111111111111111111","111333333333311111111111111111111111111111111111111l1111111111111111111111111bbbbbbbbbbb33333llddddddbbbbbbbbbbbb11111111111111111111111111111111111111111111111","1111111111111111111111111111111111111111111111111111111111111111111111111111cccccccccbbbbbbbblbbbbbbbbbbbbbbbbb1ccccccc1111111111111111111111cccc111111111111111","1111111111111111111111111111111l111111111cccc1111111111111111111111111111111111bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb1cccccccccc1111111111111111111111111111111111111","111111111111111111111111111111111111111111111111111111111111111111111111111111111bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb11111111111333331111111111111111111111113333333","111111111111111111111111111111111111111111111111111111111111111111111111111111111bbbbbbbbbbbbbbbbbbbbbbbbbbbb111111111111111111111111111l11111111111111111111111","111111111111111111111111111111111111111111111111111111111111111111111111111111111bbbbbbbbbbbbbbbbbbbbbbbbb111111111111ll1111111111111111111111111111111111111111","111111111111111111111111111111111111111333333331111133333331111111111111111111111111bbbbbbbbbbbbbbbbbbbbbbb11111111111111111111111111111111111111111111111111111","11111111111111ccc11111111111111111111111111cccccccccc1111111111111111111111111111111111bbbbbbbbbbbbbbbbbbbb11111111111111111111111111111111111111111111111111111","11111111111111111111111111111111111111111111111111111111111111111111111111111111111111111bbbbbbbbbbbb11111111111111111111111111111111111111111111111111111111111","111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111b111111133331111111111111111111111111111111111111111111113111111111","11111111111111111cc111111111111111111111c11111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111ccccc1111111","1111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111","1111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111","1111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111","1111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111","1111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111"]},"pal":[0,790566,1909828,3356256,6307947,10834023,14972004,16756581,16768907,16774343,1060936,1594473,2722454,6739650,12255217,15436445,1249057,7557232,4466998,12606011,16759427,3175043,4796498,2564415,16776691,8818875,8270926,3096671,16769483],"wave":[0,1,2,2,2,1,0,-1,-2,-2,-2,-1],"routes":[[[-1,0,100,7],[-1,1,90,7],[1,1,80,7],[1,0,67,6],[0,1,52,6],[0,0,40,6]],[[1,0,100,7],[0,1,90,7],[-1,0,80,7],[-1,1,67,6],[1,1,52,6],[1,0,40,6]],[[-1,1,100,7],[1,0,90,7],[0,1,80,7],[0,0,67,6],[1,0,52,6],[-1,1,40,6]],[[1,1,100,7],[-1,1,90,7],[-1,0,80,7],[0,1,67,6],[1,0,52,6],[1,1,40,6]]]};
+// Wio screen rehearsal. It never sends MC1 packets or records physical results.
+let shore = null,
+  shoreArt = null,
+  shoreTouch = null,
+  shoreTime = 0;
+const shoreColors = shoreAssets.pal.map((c) => '#' + c.toString(16).padStart(6, '0'));
+function initShoreArt() {
+  const assets = {};
+  for (const [name, rows] of Object.entries(shoreAssets.art)) {
+    const image = document.createElement('canvas');
+    image.width = rows[0].length;
+    image.height = rows.length;
+    const c = image.getContext('2d');
+    rows.forEach((row, y) => {
+      for (let x = 0; x < row.length; x++) {
+        if (row[x] === '.') continue;
+        c.fillStyle = shoreColors[parseInt(row[x], 36)];
+        c.fillRect(x, y, 1, 1);
+      }
+    });
+    assets[name] = image;
+  }
+  return assets;
+}
+function newShore() {
+  clearKeys();
+  shoreTouch = null;
+  shoreTime = 0;
+  shore = {
+    step: 0,
+    route: shore ? (shore.route + Number(shore.step === 6)) % shoreAssets.routes.length : 0,
+    x: 0,
+    frame: 0,
+    misses: 0,
+    lock: 0,
+    wait: 0,
+    elapsed: 0,
+    axis: 0,
+    dark: 0,
+    started: false,
+    win: false,
+  };
+}
+function openShore() {
+  if (shore) return closeShore();
+  enterPalm();
+  newShore();
+  if (!shoreArt) shoreArt = initShoreArt();
+  document.body.classList.add('shores');
+  say('pocketBtn', '回到三夜');
+  say('name', '掌 机 预 演　/　一 猫 两 岸');
+  say(
+    'guide',
+    '按住画面上半边，猫往指尖走。按下半边，水中倒影醒来，左右反着走。对准小鱼停一会儿。',
+  );
+  say('secret', '键盘用左右键移动，按住空格换倒影。板载版用手腕倾斜、手掌遮光。');
+}
+function closeShore() {
+  shore = null;
+  shoreTouch = null;
+  document.body.classList.remove('shores');
+  say('pocketBtn', '一猫两岸');
+  if (location.hash === '#pocket')
+    try {
+      history.replaceState(null, '', location.pathname + location.search);
+    } catch {}
+  leavePalm();
+}
+function tickShore(g, axis, dark) {
+  g.frame = (g.frame + 1) % 1200;
+  g.axis = axis;
+  g.dark = Number(dark);
+  g.x += clamp(46 * axis - g.x, -11, 11);
+  if (g.wait) {
+    g.wait--;
+    return;
+  }
+  if (g.step === 6) return;
+  const [lane, under, budget, need] = shoreAssets.routes[g.route][g.step];
+  g.started = !!(g.started || axis || dark);
+  if (!g.started) return;
+  g.elapsed++;
+  g.lock =
+    g.x === axis * 46 && g.dark === under && (under ? -axis : axis) === lane ? g.lock + 1 : 0;
+  g.win = g.lock >= need;
+  if (g.win || g.elapsed >= budget) {
+    if (g.win) g.step++;
+    else g.misses++;
+    g.lock = g.elapsed = 0;
+    g.wait = 17;
+  }
+}
+function shoreScene(g, put) {
+  const t = g.frame,
+    W = shoreAssets.wave,
+    wave = W[Math.floor(t / 3) % 12];
+  for (let i = 0; i < 4; i++)
+    put('lantern', [17, 47, 116, 143][i], 12 + (i % 2) * 4 + W[(Math.floor(t / 4) + i * 5) % 12]);
+  for (let i = 0; i < 6; i++) {
+    put(i < g.step ? 'mark' : 'empty', 60 + i * 8, 5);
+  }
+  for (let i = 0; i < 6; i++)
+    put('flower', [8, 53, 65, 95, 107, 151][i], 112 + W[(Math.floor(t / 4) + i) % 12]);
+  const finish = g.step === 6;
+  put('plaque', 80, 63);
+  for (let side = 0; side < 2; side++) {
+    const x = 80 + (1 - 2 * side) * g.x,
+      live = side === g.dark,
+      joy = finish || (g.win && g.wait && live);
+    const y =
+      (side ? 90 : 44) +
+      wave -
+      Math.min(6, Math.floor(Math.abs(g.x - 46 * g.axis) / 5)) -
+      (joy ? (g.wait ? Math.floor(Math.abs(8 - g.wait) / 2) : 2) : 0);
+    const key = (joy || t % 78 < 3 ? 'happy' : 'cat') + (side ? '2' : '');
+    put(live || finish ? key : side ? 'cat2dim' : 'catdim', x, y);
+    if (live) put(side ? 'fire' : 'star', x + 13, y - 8);
+  }
+  if (g.wait) {
+    if (g.win) {
+      const [l, under] = shoreAssets.routes[g.route][g.step - 1];
+      put(
+        under ? 'fish2' : 'fish',
+        80 + 46 * l + (17 - g.wait) * (l <= 0 ? 1 : -1),
+        under ? 90 + g.wait : 46 - g.wait,
+      );
+    }
+    for (let i = 0; i < 5; i++)
+      put(g.win ? 'star' : 'error', 80 + (18 - g.wait) * (i - 2), 63 - W[(t + i * 2) % 12] * 2);
+  } else if (finish) {
+    for (let i = 0; i < 7; i++)
+      put(g.misses ? 'lantern' : 'wing', (t * 2 + i * 23) % 160, 12 + ((i * 11) % 24) + wave);
+    put('A', 80, 63);
+  } else {
+    const [lane, under, budget] = shoreAssets.routes[g.route][g.step];
+    const x = 80 + 46 * lane,
+      y = (under ? 108 : 25) + wave;
+    put(under ? 'fish2' : 'fish', x, y);
+    put(under ? 'up' : 'down', x, y + (under ? -7 : 7));
+    put(under ? 'shade' : 'light', 72, 63);
+    put(['arrow', 'bar', 'right'][(under ? -lane : lane) + 1], 85, 63);
+    for (let i = 0; i < Math.floor(((budget - g.elapsed) * 12) / budget); i++)
+      put('bar', 47 + 6 * i, 119);
+    for (let i = 0; i < g.lock; i++) put('mark', x - 9 + i * 3, y - 6);
+  }
+}
+function playShore(dt) {
+  const g = shore;
+  shoreTime += dt;
+  while (shoreTime >= 0.05) {
+    const axis = shoreTouch ? shoreTouch.axis : Number(keys.ArrowRight) - Number(keys.ArrowLeft);
+    const dark = shoreTouch ? shoreTouch.dark : keys.Space;
+    tickShore(g, axis, dark);
+    if (g.wait === 17) tone(g.win ? 930 : 180, 0.15);
+    shoreTime -= 0.05;
+  }
+  ctx.save();
+  ctx.imageSmoothingEnabled = false;
+  ctx.drawImage(shoreArt.scene, 0, 0, 320, 240);
+  shoreScene(g, (key, x, y) => {
+    const a = shoreArt[key];
+    ctx.drawImage(
+      a,
+      (x - Math.floor(a.width / 2)) * 2,
+      (y - Math.floor(a.height / 2)) * 2,
+      a.width * 2,
+      a.height * 2,
+    );
+  });
+  ctx.restore();
+  const done = g.step === 6;
+  const [lane, under] = shoreAssets.routes[g.route][g.step] || [0, 0];
+  const hint = done
+    ? g.misses
+      ? '六尾归来，盏盏河灯'
+      : '一尾不落，千鹤过桥'
+    : g.wait
+      ? g.win
+        ? '接住了！'
+        : '鱼溜走了，原位再试'
+      : (under ? '按住下方' : '按住上方') +
+        ['左侧', '中间', '右侧'][(under ? -lane : lane) + 1] +
+        (under ? ' · 倒影反向' : ' · 停住接鱼');
+  say(
+    'story',
+    done
+      ? g.misses
+        ? '再试一次，看看谁会飞过桥。'
+        : '两只猫，共赴一场鹤雨。'
+      : g.step < 1
+        ? '河里那只猫，怎么跟我反着走？'
+        : g.step < 3
+          ? '影子醒了，换它去抓鱼。'
+          : '别眨眼，鱼游得更快了。',
+  );
+  say('status', hint);
+  say(
+    'best',
+    '水路 ' +
+      (g.route + 1) +
+      '　已接 ' +
+      g.step +
+      ' / 6　·　漏接 ' +
+      g.misses +
+      ' 次　·　浏览器模拟',
+  );
+}
+function moveShore(e) {
+  const r = canvas.getBoundingClientRect(),
+    x = (e.clientX - r.left) / r.width;
+  shoreTouch = {
+    id: e.pointerId,
+    axis: x < 0.35 ? -1 : x > 0.65 ? 1 : 0,
+    dark: e.clientY - r.top > r.height / 2,
+  };
+}
+canvas.addEventListener('pointerdown', (e) => {
+  if (!shore || suspended || !e.isPrimary || e.button !== 0) return;
+  if (shore.step === 6) {
+    newShore();
+    return;
+  }
+  canvas.setPointerCapture(e.pointerId);
+  moveShore(e);
+});
+canvas.addEventListener('pointermove', (e) => {
+  if (shore && shoreTouch?.id === e.pointerId && !suspended) moveShore(e);
+});
+for (const name of ['lostpointercapture', 'pointercancel', 'pointerup'])
+  canvas.addEventListener(name, (e) => {
+    if (shoreTouch?.id === e.pointerId) shoreTouch = null;
+  });
+window.addEventListener('blur', () => {
+  shoreTouch = null;
+});
+el('pocketBtn').onclick = openShore;
+el('resetShore').onclick = newShore;
 let bus,
   recordingBus,
   beat = -1;
@@ -4015,6 +4260,15 @@ window.onkeydown = (e) => {
     if (e.code === 'Escape') suspendGame(false);
     return;
   }
+  if (shore) {
+    if (e.code === 'Escape') closeShore();
+    else if (e.code === 'KeyR' && !e.repeat) newShore();
+    else if (e.code in keys && !e.target.matches('button:focus-visible,a')) {
+      e.preventDefault();
+      keys[e.code] = true;
+    }
+    return;
+  }
   if (ink) {
     if (e.code === 'Escape') exitInk();
     if (e.code === 'KeyR') resetInk();
@@ -4133,7 +4387,7 @@ function scoreMusic(g) {
 let diag;
 function initReport() {
   diag = {
-    build: '0.8.0-rc.1',
+    build: '0.9.0-rc.1',
     palm: [],
     mirror: [],
     relay: [],
@@ -4310,7 +4564,8 @@ function frame(now) {
   carry += dt;
   if (palm) {
     carry = 0;
-    if (ink) inkScene(clock);
+    if (shore) playShore(dt);
+    else if (ink) inkScene(clock);
     else palmScene(clock);
     requestAnimationFrame(frame);
     return;
@@ -4552,7 +4807,8 @@ for (let b of el('replay').children)
   };
 start();
 const letter = MirrorRun.decode(location.hash.slice(1));
-if (location.hash === '#ink' || decodeInk(location.hash)) enterInk(decodeInk(location.hash));
+if (location.hash === '#pocket') openShore();
+else if (location.hash === '#ink' || decodeInk(location.hash)) enterInk(decodeInk(location.hash));
 else if (location.hash === '#palm') enterPalm();
 else if (letter) newMirror(letter.code, letter);
 else if (/^#river-\d{3}$/.test(location.hash)) newMirror(Number(location.hash.slice(-3)));

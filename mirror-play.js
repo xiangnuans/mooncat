@@ -224,7 +224,7 @@ function riverCard() {
 el('mirror').onclick = () => (mirror ? leaveMirror() : newMirror(game.code));
 el('shareRace').onclick = async () => {
   if (!mirror?.run.done) return;
-  const url = 'https://xiangnuans.github.io/mooncat/?v=08rc1',
+  const url = 'https://xiangnuans.github.io/mooncat/?v=09rc1',
     input = el('raceLink');
   const fragment = mirror.run.encode();
   input.value = url + '#' + fragment;
@@ -239,6 +239,7 @@ el('shareRace').onclick = async () => {
 };
 function suspendGame(on) {
   suspended = on;
+  shoreTouch = null;
   if (on && palm && !palm.perfect) palm.reset();
   clearKeys();
   drag = null;
@@ -255,12 +256,13 @@ el('resume').onclick = () => suspendGame(false);
 document.addEventListener('visibilitychange', () => {
   if (
     document.hidden &&
-    !auto &&
-    (mirror
-      ? mirror.run.frame && !mirror.run.done
-      : relay
-        ? relay.phase !== 'ready' && relay.phase !== 'won'
-        : game.active && !endings.includes(game.mode))
+    (shore || !auto) &&
+    (shore ||
+      (mirror
+        ? mirror.run.frame && !mirror.run.done
+        : relay
+          ? relay.phase !== 'ready' && relay.phase !== 'won'
+          : game.active && !endings.includes(game.mode)))
   )
     suspendGame(true);
 });

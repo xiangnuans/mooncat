@@ -1,4 +1,4 @@
-# 复现实验 · 0.8.0-rc.1
+# 复现实验 · 0.9.0-rc.1
 
 在仓库根目录执行。浏览器实测环境为 macOS、Chrome 和 Node.js 25.6.1，设备输入为合成数据。测试浏览器必须安装在本机。
 
@@ -33,6 +33,18 @@ node tests/serial.cjs
 | serial.cjs | 掌心灯三灯、摘要、断流以及 加测镜河遮光潜水、见光上升和诊断记录。 模拟分片串口，未回正不抢输入，数据中断后清空，导出统计并断开 |
 
 浏览器流程使用自动化输入。双人测试在当前目录生成 test- 开头的图片。引擎测试按每秒 60 步计算，统计的是游戏内的操作窗口，不能用于推断硬件端到端延迟或真人通关率。
+
+## 0.9 一猫两岸
+
+`python3 -B pocket/build.py` 从 pocket/game.py、pocket/device.py 和原控制器的传感器类生成独立 two_shores.py 及网页美术数据。变更后执行 `sh build.sh`。验证步骤如下。
+
+```sh
+python3 -B tests/pocket_device.py
+python3 -B tests/shores.py
+node tests/shores.cjs
+```
+
+分别以替身模块驱动入口，测试四条水路的零漏和漏接路线，并与 Chrome 对比 1,765 帧的精灵和判定。Chrome 还覆盖键盘、暂停、手机视口触控、换关和返回。没有在实体板上测过内存、帧率、方向、光感范围和显示效果。20 Hz 是目标逻辑频率。
 
 ## 0.8 星路和板载反馈
 
