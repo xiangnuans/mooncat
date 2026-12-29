@@ -5,3 +5,5 @@ cat ui.html art.js engine.js tales.js stage.js contest.js relay.js lanterns.js m
 echo '</script></html>' >> mooncat.html
 node verify.cjs
 node regression.cjs
+
+node bakery/build.cjs

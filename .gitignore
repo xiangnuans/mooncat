@@ -6,3 +6,5 @@ node_modules/
 *.elf
 mooncat-inputs*.json
 test-*.png
+
+/bakery.html

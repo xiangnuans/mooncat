@@ -1,4 +1,14 @@
-# 偷月猫 · 姑苏三夜
+# 偷月猫 · 今夜不卖月饼
+
+[进月饼铺](https://xiangnuans.github.io/mooncat/bakery.html?v=010rc1) · [看两种结局](https://github.com/xiangnuans/mooncat/releases/download/v0.10.0-rc.1/bakery.mp4) · [离线版和源码](https://github.com/xiangnuans/mooncat/releases/tag/v0.10.0-rc.1) · [复现与代测 / Wio volunteers](docs/BAKERY.md)
+
+偷一颗就走，还是再等一颗？按住藏成月饼，看到「快松手」就跑。手松晚了，黑芝麻猫也要出炉。
+
+[![黑芝麻猫盯上了案板上的蛋黄](bakery/screen.jpg)](https://xiangnuans.github.io/mooncat/bakery.html?v=010rc1)
+
+本关使用 OpenAI 生成的场景和角色图。录像为浏览器操作，Wio 输入已做模拟测试，尚待实体板验证。
+
+## 姑苏三夜
 
 手心一暗，天上的月亮落在了屋檐上。喂饱一只猫以后，你还舍得把月亮还给整座城吗？
 
