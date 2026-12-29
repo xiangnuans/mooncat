@@ -275,6 +275,17 @@ const getX = (e) =>
     320,
   );
 canvas.onpointerdown = (e) => {
+  if (mirror) {
+    if (drag || e.button !== 0) return;
+    if (mirror.run.done) {
+      restartMirror();
+      return;
+    }
+    canvas.setPointerCapture(e.pointerId);
+    drag = { id: e.pointerId };
+    e.preventDefault();
+    return;
+  }
   if (drag || e.button !== 0 || (!relay && duel?.finished)) return;
   if (!relay && (auto || endings.includes(game.mode))) start();
   if (relay?.phase === 'won') {
@@ -290,7 +301,7 @@ canvas.onpointermove = (e) => {
 };
 canvas.onpointerup = (e) => {
   if (drag?.id !== e.pointerId) return;
-  if (!relay && game.n === 3 && game.mode === 'play' && game.charge >= 34)
+  if (!mirror && !relay && game.n === 3 && game.mode === 'play' && game.charge >= 34)
     game.flick = drag.x < game.x - 10 ? -1 : 1;
   drag = null;
 };
@@ -318,6 +329,7 @@ function touchMove(g) {
     g.x < g.mark - 1
   )
     return [false, 1];
+  if (g.x >= 266 && !g.charge && x >= g.x - 10) return [false, 1];
   return [true, x < g.x - 10 ? -1 : 1];
 }
 function cue(x, y, s, colour = '#fff0bd') {
@@ -371,7 +383,12 @@ function cues(g, T, pad) {
     }
   }
   if (g.mode === 'caught') {
-    cue(160, 46, g.n === 1 ? '下次纸鹤展翅就松手' : '落点有灯，往后退一点', '#ffd8aa');
+    cue(
+      160,
+      46,
+      g.n === 1 ? (g.gong ? '等绿箭头亮起，再按住向右' : '纸鹤展翅时松手') : '落点有灯，往后退一点',
+      '#ffd8aa',
+    );
     return;
   }
   if (g.mode !== 'play' || g.waitRelease) return;

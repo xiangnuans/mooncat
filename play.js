@@ -120,6 +120,14 @@ function start(demo = false) {
   el('auto').textContent = demo ? '自己玩' : '看一遍';
 }
 function down(k) {
+  if (mirror) {
+    if (k === 'Space' && mirror.run.done) {
+      restartMirror();
+      return;
+    }
+    keys[k] = true;
+    return;
+  }
   if (relay) {
     if (relay.phase === 'won') {
       pauseStory(true);
@@ -150,6 +158,22 @@ document.addEventListener('click', (e) => {
   if (e.target.matches('button')) e.target.blur();
 });
 window.onkeydown = (e) => {
+  if (e.target === el('raceLink')) {
+    if (e.code === 'Escape') e.target.blur();
+    return;
+  }
+  if (e.code === 'KeyP' && !e.repeat && e.target !== el('code') && !e.metaKey && !e.ctrlKey) {
+    suspendGame(!suspended);
+    return;
+  }
+  if (suspended) {
+    if (e.code === 'Escape') suspendGame(false);
+    return;
+  }
+  if (mirror) {
+    if (e.code === 'Escape') return leaveMirror();
+    if (e.code === 'KeyR' && !e.repeat) return restartMirror();
+  }
   if (relay) {
     if (e.repeat || e.ctrlKey || e.metaKey || e.altKey) return;
     if (e.code === 'Escape') return pauseStory(false);
@@ -189,7 +213,8 @@ window.onblur = () => {
   drag = null;
 };
 el('relay').onclick = () => pauseStory(!relay);
-el('reset').onclick = el('set').onclick = () => (relay ? pauseStory(true) : start());
+el('reset').onclick = el('set').onclick = () =>
+  mirror ? restartMirror() : relay ? pauseStory(true) : start();
 el('auto').onclick = () => start(!auto);
 el('sound').onclick = () => {
   if (!ac) {
@@ -249,7 +274,8 @@ function scoreMusic(g) {
 let diag;
 function initReport() {
   diag = {
-    build: '0.5.0-rc.1',
+    build: '0.6.0-rc.1',
+    mirror: [],
     relay: [],
     play: [],
     mixedInput: false,
@@ -402,8 +428,7 @@ function frame(now) {
     requestAnimationFrame(frame);
     return;
   }
-  clock += dt;
-  carry += dt;
+
   if (device && now - lastSample > 260) {
     if (relay) resetGrip();
     device = null;
@@ -412,7 +437,22 @@ function frame(now) {
     diag.gaps++;
     say('hardware', '数据中断，已释放输入。');
   }
+  if (suspended) {
+    requestAnimationFrame(frame);
+    return;
+  }
+  clock += dt;
+  carry += dt;
   const pad = neutral && device && [1, 2].includes(device.state) ? device : null;
+  if (mirror) {
+    while (carry >= 1 / 60) {
+      mirrorTick(mirror, !!(drag || keys.Space || pad?.cover), pad);
+      carry -= 1 / 60;
+    }
+    renderMirror(mirror, pad);
+    requestAnimationFrame(frame);
+    return;
+  }
   if (relay) {
     while (carry >= 1 / 60) {
       const held = pawInput(pad);
@@ -552,6 +592,7 @@ function frame(now) {
       id === 'cover' ? input[0] : input[1] === (id === 'left' ? -1 : 1),
     );
   renderContest(g);
+  say('mirror', end ? '闯入镜河' : '镜河追月');
   if (g.mode === 'bargain') {
     say('story', '它也想要一枚铃。');
     say(
@@ -604,4 +645,7 @@ for (let b of el('replay').children)
     neutral = false;
   };
 start();
+const letter = MirrorRun.decode(location.hash.slice(1));
+if (letter) newMirror(letter.code, letter);
+else if (/^#river-\d{3}$/.test(location.hash)) newMirror(Number(location.hash.slice(-3)));
 requestAnimationFrame(frame);

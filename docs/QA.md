@@ -1,4 +1,4 @@
-# 复现实验 · 0.5.0-rc.1
+# 复现实验 · 0.6.0-rc.1
 
 在仓库根目录执行。浏览器实测环境为 macOS、Chrome 和 Node.js 25.6.1，设备输入为合成数据。测试浏览器必须安装在本机。
 
@@ -6,6 +6,8 @@
 sh build.sh
 c++ -std=c++14 controller/test.cpp -o /tmp/mooncat-hand && /tmp/mooncat-hand
 npm install --no-save --package-lock=false --ignore-scripts playwright-core@1.60.0
+node tests/mirror.cjs
+node tests/river.cjs
 node tests/relay.cjs
 node tests/gestures.cjs
 node tests/inputs.cjs
@@ -22,7 +24,9 @@ node tests/serial.cjs
 | duel.cjs | 两人轮流、迹线记录、胜负排序、导出图、清空重赛，双人结果不写单人榜 |
 | relay.cjs | 接月 32 种高低弧线组合，8 个早晚边界，留铃、送铃与重复扣铃保护 |
 | gestures.cjs | 390px 窄屏指针输入通关，单键接月，下载月帖，恢复进度 |
-| serial.cjs | 模拟分片串口，未回正不抢输入，数据中断后清空，导出统计并断开 |
+| mirror.cjs | 1,000 种不同的排列和时序，逐条检查满分、持续按住、正负 5 帧偏差、回放重算及损坏链接 |
+| river.cjs | 浏览器用空格跑完 15 枚月，检查暂停恢复、保存月帖、好友追影、指针操作和重开 |
+| serial.cjs | 加测镜河遮光潜水、见光上升和诊断记录。 模拟分片串口，未回正不抢输入，数据中断后清空，导出统计并断开 |
 
 浏览器流程使用自动化输入。双人测试在当前目录生成 test- 开头的图片。引擎测试按每秒 60 步计算，统计的是游戏内的操作窗口，不能用于推断硬件端到端延迟或真人通关率。
 

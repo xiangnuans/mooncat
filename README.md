@@ -2,13 +2,25 @@
 
 手心一暗，天上的月亮落在了屋檐上。喂饱一只猫以后，你还舍得把月亮还给整座城吗？
 
-[直接在线玩](https://xiangnuans.github.io/mooncat/) · [离线试玩](https://github.com/xiangnuans/mooncat/releases/download/v0.5.0-rc.1/mooncat.html) · [完整源码 ZIP](https://github.com/xiangnuans/mooncat/archive/refs/tags/v0.5.0-rc.1.zip) · [实机代测 / Test on Wio Terminal](docs/TEST.md) · [复现实验](docs/QA.md)
+[镜河追月 · 约 20 秒](https://xiangnuans.github.io/mooncat/?v=06rc1#river-314) · [姑苏三夜](https://xiangnuans.github.io/mooncat/?v=06rc1) · [离线试玩](https://github.com/xiangnuans/mooncat/releases/download/v0.6.0-rc.1/mooncat.html) · [完整源码 ZIP](https://github.com/xiangnuans/mooncat/archive/refs/tags/v0.6.0-rc.1.zip) · [实机代测 / Test on Wio Terminal](docs/TEST.md) · [复现实验](docs/QA.md)
 
-![双猫接月，等对岸的光环变金](relay.jpg)
+![镜河追月，黑猫乘鲤穿过水下灯城](mirror.jpg)
 
-**v0.5.0-rc.1 · 寻找 Wio Terminal 持板人。** 游戏在电脑浏览器里运行。开发板采集光线和倾斜，手掌一盖一放，就能让屏幕里的月亮随之升降。无需外接传感器。当前通过浏览器、合成手势与模拟串口验证，尚未取得真实硬件回传。
+**v0.6.0-rc.1 · 寻找 Wio Terminal 持板人。** 游戏在电脑浏览器里运行。开发板采集光线和倾斜，手掌一盖一放，就能让屏幕里的月亮随之升降。无需外接传感器。当前通过浏览器、合成手势与模拟串口验证，尚未取得真实硬件回传。
+
+## 偷到第十二枚月亮，河底会有什么来接你？
+
+[进入 314 号河道](https://xiangnuans.github.io/mooncat/?v=06rc1#river-314)，按住画面或空格，黑猫跳上锦鲤。松手，纸鹤接你回天上。金月在水下就潜下去，在天上就飞上来。遇到青月，先别换边。等「现在松手」或「现在潜水」亮起时穿过水面，分数翻倍。
+
+共 15 枚月亮，越往后越快。第 12 枚和全收集有不同收尾。按 P 暂停，R 重开，Esc 回到原来的故事。切到别的标签页，正在进行的手动游戏会暂停。开发板接通并校准后，遮光下潜，见光飞起，保持水平即可。
+
+电脑上保存每条河道的最高分猫影。结算时点「寄出猫影」，把链接发给朋友，双方无需同时在线。链接只携带河道编号和每次按放的时机。对方打开时在本地重新演算分数。想换路线，回到三夜，设好三位挑战码再点「镜河追月」。
+
+[查看上一版 0.5](https://github.com/xiangnuans/mooncat/releases/tag/v0.5.0-rc.1) · [浏览器演示](https://github.com/xiangnuans/mooncat/releases/download/v0.6.0-rc.1/mooncat-06.mp4)
 
 ## 两个人能把一轮月亮抛多高？
+
+![双猫接月，等对岸的光环变金](relay.jpg)
 
 点「双猫接月」，左边守朱砂猫，右边守青瓷猫。左手按 A 再松开，月亮飞过石桥。右边等猫爪的光环变金，按住 L 接住它，松开就能回抛。短按走低弧，长按给伙伴多留一点反应时间。月亮掉下去，会有锦鲤把它顶回来。五盏灯全亮后，保存一张画着出手轨迹的月帖。
 
@@ -46,3 +58,5 @@
 Mooncat is a three-night pixel game about feeding a moon to a cat. Open mooncat.html locally. Hold Space and Right, release Space as the paper crane catches the moon, then cover again once the lantern passes left. Press R to retry. Two players can take turns using the same controller in 双人追影. Looking for a volunteer to verify the light and tilt controls on a real Wio Terminal. [Instructions in English](docs/TEST.md#english-quick-test).
 
 Select 双猫接月 for the two-cat relay. Hold A and release to throw. Wait for the gold ring, then hold L and release to send it back. Long holds buy your partner time. Space works for both cats. [Previous build / 保留 0.4](https://github.com/xiangnuans/mooncat/releases/tag/v0.4.0-rc.1).
+
+[Mirror River](https://xiangnuans.github.io/mooncat/?v=06rc1#river-314) · Hold to dive and release to fly. Match gold moons by height. Switch sides as the cyan moon meets the cat. Share a replay link to race a friend on the same river. Only the route number and input timing are encoded.

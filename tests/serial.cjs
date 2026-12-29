@@ -54,6 +54,12 @@ const assert = require('node:assert/strict'),
       5,
     );
     await p.click('#relay');
+    await p.click('#mirror');
+    await send('MC1,1,0,0,800\n');
+    await send('MC1,1,1,0,59\n');
+    assert(await p.evaluate(() => mirror.run.frame > 0 && mirror.run.held));
+    await send('MC1,1,0,0,800\n');
+    assert(await p.evaluate(() => !mirror.run.held && diag.mirror.length >= 2 && !diag.mixedInput));
     await p.click('#device');
     await p.waitForFunction(() => port === null, null, { timeout: 1500 });
     assert.deepEqual(errors, []);
