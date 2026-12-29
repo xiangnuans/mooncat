@@ -2,11 +2,19 @@
 
 手心一暗，天上的月亮落在了屋檐上。喂饱一只猫以后，你还舍得把月亮还给整座城吗？
 
-[开始姑苏三夜](https://xiangnuans.github.io/mooncat/?v=07rc1) · [Wio 掌心灯](https://xiangnuans.github.io/mooncat/?v=07rc1#palm) · [约 20 秒的镜河](https://xiangnuans.github.io/mooncat/?v=07rc1#river-314) · [离线试玩](https://github.com/xiangnuans/mooncat/releases/download/v0.7.0-rc.1/mooncat.html) · [完整源码 ZIP](https://github.com/xiangnuans/mooncat/archive/refs/tags/v0.7.0-rc.1.zip) · [实机代测 / Test on Wio Terminal](docs/TEST.md) · [复现实验](docs/QA.md)
+[开始姑苏三夜](https://xiangnuans.github.io/mooncat/?v=08rc1) · [Wio 掌心灯](https://xiangnuans.github.io/mooncat/?v=08rc1#palm) · [约 20 秒的镜河](https://xiangnuans.github.io/mooncat/?v=08rc1#river-314) · [离线试玩](https://github.com/xiangnuans/mooncat/releases/download/v0.8.0-rc.1/mooncat.html) · [完整源码 ZIP](https://github.com/xiangnuans/mooncat/archive/refs/tags/v0.8.0-rc.1.zip) · [实机代测 / Test on Wio Terminal](docs/TEST.md) · [复现实验](docs/QA.md)
 
 ![第二夜，两次金色提竿后，鱼群飞出倒影。](flight.jpg)
 
-**v0.7.0-rc.1 · 寻找 Wio Terminal 持板人。** 游戏在电脑浏览器里运行。开发板采集光线和倾斜，手掌一盖一放，就能让屏幕里的月亮随之升降。无需外接传感器。当前通过浏览器、合成手势与模拟串口验证，尚未取得真实硬件回传。
+**v0.8.0-rc.1 · 寻找 Wio Terminal 持板人。** 游戏在电脑浏览器里运行。开发板采集光线和倾斜，手掌一盖一放，就能让屏幕里的月亮随之升降。无需外接传感器。当前通过浏览器、合成手势与模拟串口验证，尚未取得真实硬件回传。
+
+## [萤火来信 · 画一笔，放猫追星](https://xiangnuans.github.io/mooncat/?v=08rc1#ink)
+
+![猫追过星路，纸鹤捎走你的信](starlight.jpg)
+
+手指或鼠标按住画一笔，穿过三颗星。试着先去找锦鲤，再让月兔送信。点「寄出星路」，复制链接给朋友。对方轻点拆信才能看见你画了什么。链接只编码这一笔的坐标，最多 192 个点。请别画签名等私人信息。
+
+Wio 专属画法藏在三盏掌心灯之后。开局先右倾，手掌靠近感光处，笔尖就往水边走。电脑画线无法解锁掌心灯或生成串口记录。已有 CircuitPython 的闲置板可试[单文件路径 / No firmware change](docs/CIRCUITPY.md)，板载猫眼反馈仍待实测。
 
 ## 第一次玩，试着跟猫的眼睛走
 
@@ -16,13 +24,13 @@
 
 ## 掌心灯 · 把手停在明暗之间
 
-接上已校准的 Wio Terminal，点[掌心灯](https://xiangnuans.github.io/mooncat/?v=07rc1#palm)。先让光感看看天空，再完全盖住。慢慢移动手掌，看看萤火如何随阴影改变高度。左倾、右倾、放平各接一盏灯。它停在金圈后，放平并移开手，把灯送上天。用旧版 MC1 固件即可。未接板时只显示示意动画，不计成绩。
+接上已校准的 Wio Terminal，点[掌心灯](https://xiangnuans.github.io/mooncat/?v=08rc1#palm)。先让光感看看天空，再完全盖住。慢慢移动手掌，看看萤火如何随阴影改变高度。左倾、右倾、放平各接一盏灯。它停在金圈后，放平并移开手，把灯送上天。用旧版 MC1 固件即可。未接板时只显示示意动画，不计成绩。
 
-[三夜和掌心灯演示 · 模拟操作](https://github.com/xiangnuans/mooncat/releases/download/v0.7.0-rc.1/mooncat-07.mp4) · [上一版 0.6](https://github.com/xiangnuans/mooncat/releases/tag/v0.6.0-rc.1)
+[三夜、掌心灯与萤火来信演示 · 模拟操作](https://github.com/xiangnuans/mooncat/releases/download/v0.8.0-rc.1/mooncat-08.mp4) · [上一版 0.7](https://github.com/xiangnuans/mooncat/releases/tag/v0.7.0-rc.1) · [0.6](https://github.com/xiangnuans/mooncat/releases/tag/v0.6.0-rc.1)
 
 ## 偷到第十二枚月亮，河底会有什么来接你？
 
-[进入 314 号河道](https://xiangnuans.github.io/mooncat/?v=07rc1#river-314)，按住画面或空格，黑猫跳上锦鲤。松手，纸鹤接你回天上。金月在水下就潜下去，在天上就飞上来。遇到青月，先别换边。等「现在松手」或「现在潜水」亮起时穿过水面，分数翻倍。
+[进入 314 号河道](https://xiangnuans.github.io/mooncat/?v=08rc1#river-314)，按住画面或空格，黑猫跳上锦鲤。松手，纸鹤接你回天上。金月在水下就潜下去，在天上就飞上来。遇到青月，先别换边。等「现在松手」或「现在潜水」亮起时穿过水面，分数翻倍。
 
 共 15 枚月亮，越往后越快。第 12 枚和全收集有不同收尾。按 P 暂停，R 重开，Esc 回到原来的故事。切到别的标签页，正在进行的手动游戏会暂停。开发板接通并校准后，遮光下潜，见光飞起，保持水平即可。
 
@@ -71,6 +79,6 @@ Mooncat is a three-night pixel game about feeding a moon to a cat. Open mooncat.
 
 Select 双猫接月 for the two-cat relay. Hold A and release to throw. Wait for the gold ring, then hold L and release to send it back. Long holds buy your partner time. Space works for both cats. [Previous build / 保留 0.4](https://github.com/xiangnuans/mooncat/releases/tag/v0.4.0-rc.1).
 
-[Mirror River](https://xiangnuans.github.io/mooncat/?v=07rc1#river-314) · Hold to dive and release to fly. Match gold moons by height. Switch sides as the cyan moon meets the cat. Share a replay link to race a friend on the same river. Only the route number and input timing are encoded.
+[Mirror River](https://xiangnuans.github.io/mooncat/?v=08rc1#river-314) · Hold to dive and release to fly. Match gold moons by height. Switch sides as the cyan moon meets the cat. Share a replay link to race a friend on the same river. Only the route number and input timing are encoded.
 
-[Wio only · Lantern Hand](https://xiangnuans.github.io/mooncat/?v=07rc1#palm). Use the distance between your palm and the light sensor to balance a firefly. Tilt left, right, then level. Uncover and return to level each time the firefly locks. Without a serial stream this is a preview only.
+[Wio only · Lantern Hand](https://xiangnuans.github.io/mooncat/?v=08rc1#palm). Use the distance between your palm and the light sensor to balance a firefly. Tilt left, right, then level. Uncover and return to level each time the firefly locks. Without a serial stream this is a preview only.

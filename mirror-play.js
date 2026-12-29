@@ -224,7 +224,7 @@ function riverCard() {
 el('mirror').onclick = () => (mirror ? leaveMirror() : newMirror(game.code));
 el('shareRace').onclick = async () => {
   if (!mirror?.run.done) return;
-  const url = 'https://xiangnuans.github.io/mooncat/?v=07rc1',
+  const url = 'https://xiangnuans.github.io/mooncat/?v=08rc1',
     input = el('raceLink');
   const fragment = mirror.run.encode();
   input.value = url + '#' + fragment;

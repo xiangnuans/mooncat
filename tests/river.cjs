@@ -50,7 +50,7 @@ const pw = require('playwright-core'),
     await dl.delete();
     await p.click('#shareRace');
     const url = await p.inputValue('#raceLink');
-    assert(url.startsWith('https://xiangnuans.github.io/mooncat/?v=07rc1#mr1-'));
+    assert(url.startsWith('https://xiangnuans.github.io/mooncat/?v=08rc1#mr1-'));
     await p.goto(base + '?r=1' + new URL(url).hash);
     await step(3);
     assert.deepEqual(await p.evaluate(() => [mirror.friend, mirror.ghost.score]), [true, 3120]);

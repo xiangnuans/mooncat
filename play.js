@@ -158,7 +158,7 @@ document.addEventListener('click', (e) => {
   if (e.target.matches('button')) e.target.blur();
 });
 window.onkeydown = (e) => {
-  if (e.target === el('note') || e.target === el('raceLink')) {
+  if (e.target === el('inkLink') || e.target === el('note') || e.target === el('raceLink')) {
     if (e.code === 'Escape') e.target.blur();
     return;
   }
@@ -168,6 +168,15 @@ window.onkeydown = (e) => {
   }
   if (suspended) {
     if (e.code === 'Escape') suspendGame(false);
+    return;
+  }
+  if (ink) {
+    if (e.code === 'Escape') exitInk();
+    if (e.code === 'KeyR') resetInk();
+    if (e.code === 'Space' && !e.repeat && !e.target.matches('button')) {
+      e.preventDefault();
+      el('flyInk').click();
+    }
     return;
   }
   if (palm) {
@@ -279,7 +288,7 @@ function scoreMusic(g) {
 let diag;
 function initReport() {
   diag = {
-    build: '0.7.0-rc.1',
+    build: '0.8.0-rc.1',
     palm: [],
     mirror: [],
     relay: [],
@@ -356,7 +365,7 @@ async function connect() {
     port = await navigator.serial.requestPort({ filters: [{ usbVendorId: 0x2886 }] });
     await port.open({ baudRate: 115200 });
     say('device', '断开 Wio Terminal');
-    say('hardware', '等待 MC1 数据。请先刷入随附固件。');
+    say('hardware', '等待 MC1 数据。请运行随附的 Arduino 或 CircuitPython 程序。');
     reader = port.readable.getReader();
     opening = false;
     initReport();
@@ -432,7 +441,7 @@ let last = performance.now(),
   prev = '',
   input = [false, 0];
 function frame(now) {
-  let dt = Math.min(0.1, (now - last) / 1000);
+  let dt = clamp((now - last) / 1000, 0, 0.1);
   last = now;
   if (document.hidden) {
     requestAnimationFrame(frame);
@@ -456,7 +465,8 @@ function frame(now) {
   carry += dt;
   if (palm) {
     carry = 0;
-    palmScene(clock);
+    if (ink) inkScene(clock);
+    else palmScene(clock);
     requestAnimationFrame(frame);
     return;
   }
@@ -697,7 +707,8 @@ for (let b of el('replay').children)
   };
 start();
 const letter = MirrorRun.decode(location.hash.slice(1));
-if (location.hash === '#palm') enterPalm();
+if (location.hash === '#ink' || decodeInk(location.hash)) enterInk(decodeInk(location.hash));
+else if (location.hash === '#palm') enterPalm();
 else if (letter) newMirror(letter.code, letter);
 else if (/^#river-\d{3}$/.test(location.hash)) newMirror(Number(location.hash.slice(-3)));
 requestAnimationFrame(frame);

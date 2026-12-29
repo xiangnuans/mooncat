@@ -20,7 +20,7 @@ el('handSummary').onclick = () => {
   };
   const note = el('note');
   note.value =
-    '偷月猫 0.7 · 掌心灯（MC1 串口记录，来源待确认）\n单轮最多 ' +
+    '偷月猫 0.8 · 掌心灯（MC1 串口记录，来源待确认）\n单轮最多 ' +
     cardRun.max +
     '/3 灯，最近一步：' +
     label[cardRun.phase] +
@@ -50,6 +50,8 @@ function enterPalm() {
   say('best', '仅使用光线和倾斜读数。按键无法代替半遮光。');
 }
 function leavePalm() {
+  if (ink) exitInk();
+  document.body.classList.remove('lit');
   newNote();
   palm = null;
   document.body.classList.remove('palm');
@@ -70,6 +72,10 @@ document.addEventListener('visibilitychange', () => {
 function onPalm(m) {
   if (!palm || suspended || document.hidden) return;
   const state = palm.phase;
+  if (ink) {
+    sampleInk(m);
+    return;
+  }
   palm.sample(m);
   cardRun.samples++;
   cardRun.max = Math.max(cardRun.max, palm.stamps);
@@ -83,6 +89,7 @@ function onPalm(m) {
   }
 }
 function palmScene(T) {
+  document.body.classList.toggle('lit', palm.perfect);
   const hand = palm,
     f = T - palmStart,
     live = !!device,
@@ -105,7 +112,7 @@ function palmScene(T) {
       : '动作示意 · 仅真实串口输入可以点灯',
   );
   if (!port && !opening && !el('hardware').classList.contains('warn'))
-    say('hardware', '用桌面 Chrome 连接已刷入 MC1 固件的 Wio Terminal。');
+    say('hardware', '用桌面 Chrome 连接运行 MC1 的 Wio Terminal。');
   ctx.drawImage(back[2], 0, 0);
   box(0, 0, 320, 240, '#080b2b8f');
   for (let j = 0; j < 20; j++) {
