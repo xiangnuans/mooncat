@@ -103,12 +103,32 @@ footer #relay{color:#a9f3e3;border-color:#85e3ce66;background:#21646242}
 @media(max-width:820px){main{display:flex;max-width:570px;gap:12px;padding:18px 0}h1{font-size:22px;letter-spacing:.1em}h2{font-size:17px;display:inline-block;margin:5px 0 2px 8px}
 #status{font-size:12px;margin:10px 0 4px}#guide{min-height:0;font-size:13px;margin:4px 0}#bells{margin-top:4px}#bells span{padding:3px 1px}#secret{font-size:12px}footer{margin-top:8px}#hardware{font-size:11px}nav button{min-height:44px}}
 @media(max-height:510px) and (orientation:landscape){main{display:grid;width:96vw;grid-template-columns:54% 42%;align-items:start}h2,#best,#bells,#secret,hr,#hardware{display:none}h1{display:block;font-size:24px;margin:2px 0}section{max-height:95svh;overflow:auto}article{width:min(100%,calc((96svh - 86px)*1.333));justify-self:center}nav button{min-height:34px;padding:6px 0}#status{margin-top:8px;font-size:11px;min-height:19px}}
+
+body[data-scene="5"]{--haze:#53344a;--mist:#19182f}
+#mirror{grid-column:span 2;color:#ffe2a1;background:linear-gradient(125deg,#53323990,#86443173);border-color:#df945b9e}
+#mirror,#duel,#relay{letter-spacing:.06em;font-size:13px}
+footer #duel,footer #relay{grid-column:span 2}
+.encore #mirror,.mirror #duel,.mirror #relay,.mirror #auto,.mirror #left,.mirror #right,.mirror #bells,.mirror #replay,.mirror #match,.mirror #handoff,.mirror .scores{display:none!important}
+.mirror footer{display:flex}
+#shareRace{background:#163946;color:#b5fbeb;border-color:#6ab5b58c}
+#raceLink{width:100%;padding:8px;border:1px solid #765d51;background:#12192a;color:#ffe9cb;font:14px monospace}
+#pause{background:none;padding:6px 2px 6px 9px;border:0;color:#e9c08b;font-size:12px;float:right;letter-spacing:.12em}
+#stop:not([hidden]){position:fixed;inset:0;background:#080916d9;display:grid;place-content:center;text-align:center;z-index:20;backdrop-filter:blur(4px)}
+#stop strong{font:700 32px "Songti SC",serif;letter-spacing:.22em;color:#ffde95}
+#resume{margin-top:22px;background:#ffe1a6;color:#342336;font-weight:bold}
+#stop p{font-size:14px}
+#raceLink[hidden],#shareRace[hidden],#card[hidden]{display:none!important}
+#guide{font-size:14px}
+#best,#hardware{color:#acc3ce}
+#device{font-size:13px}
+@media(max-width:820px){#status{font-size:13px}#guide{font-size:13px}footer button{min-height:40px}#pause{margin-top:1px}#score{white-space:nowrap}}
+@media(max-height:535px) and (orientation:landscape){#hardware,#best,#secret{display:none}#status{margin:4px auto;font-size:11px;min-height:16px}#guide{font-size:12px}footer{margin-top:4px}footer button{min-height:34px}article{width:min(100%,calc((100svh - 90px)*1.33))}section{min-width:0}}
 </style>
 <main><article><canvas width="320" height="240" aria-label="偷月猫游戏画面"></canvas><p id="status" aria-live="polite"></p>
 <nav><button id="left">← 左倾</button><button id="cover">按住遮光</button><button id="right">右倾 →</button></nav></article>
-<section><small id="name"></small><h1>偷月猫<span>姑苏</span></h1><h2 id="story"></h2><hr><p id="guide"></p>
+<section><button id="pause" aria-label="暂停游戏" title="暂停游戏 (P)">Ⅱ 暂停</button><small id="name"></small><h1>偷月猫<span>姑苏</span></h1><h2 id="story"></h2><hr><p id="guide"></p>
 <div id="bells" aria-label="本局收集"><span>檐铃</span><span>水铃</span><span>影铃</span></div><p id="secret"></p><div class="scores"><label>挑战码 <input id="code" inputmode="numeric" maxlength="3" value="314"></label><button id="set">开局</button><span id="score"></span></div><p id="best"></p>
-<nav id="replay"><button data-ch="1">重回屋脊</button><button data-ch="2">再渡河</button><button data-ch="3">再入林</button></nav><div id="match" hidden><strong id="racer"></strong><p id="first"></p><p id="second"></p></div><div id="finish"><button hidden id="handoff">换人</button><button hidden id="card">保存月帖</button></div><footer><button id="duel">双人追影</button><button id="relay">双猫接月</button><button id="auto">看一遍</button><button id="reset">从头来</button><button id="sound">开启音效</button></footer><div id="linkbox"><button id="device">连接 Wio Terminal</button><button hidden id="report" style="margin-left:12px;padding:5px 9px;font-size:12px">导出输入记录</button><span hidden id="meters"><progress id="level" max="1023" value="0"></progress><span id="reading"></span><span id="checks" style="display:block;color:#94e1cc;font-size:12px"></span></span></div><p id="hardware">空格遮光，方向键移动。也可以直接按住画面。</p></section></main>
+<nav id="replay"><button data-ch="1">重回屋脊</button><button data-ch="2">再渡河</button><button data-ch="3">再入林</button></nav><div id="match" hidden><strong id="racer"></strong><p id="first"></p><p id="second"></p></div><div id="finish"><button hidden id="handoff">换人</button><button hidden id="card">保存月帖</button><button hidden id="shareRace">寄出猫影</button></div><input readonly hidden id="raceLink" aria-label="猫影挑战链接"><footer><button id="mirror">镜河追月</button><button id="duel">双人追影</button><button id="relay">双猫接月</button><button id="auto">看一遍</button><button id="reset">从头来</button><button id="sound">开启音效</button></footer><div id="linkbox"><button id="device">连接 Wio Terminal</button><button hidden id="report" style="margin-left:12px;padding:5px 9px;font-size:12px">导出输入记录</button><span hidden id="meters"><progress id="level" max="1023" value="0"></progress><span id="reading"></span><span id="checks" style="display:block;color:#94e1cc;font-size:12px"></span></span></div><p id="hardware">空格遮光，方向键移动。也可以直接按住画面。</p></section></main><aside id="stop" role="dialog" aria-modal="true" aria-label="暂停" hidden><strong>月色稍歇</strong><p>进度已暂停，回来从这里继续。</p><button id="resume">继续游玩　P</button></aside>
 <script>
 const canvas=document.querySelector('canvas'),el=id=>document.getElementById(id);
 const w = 320,
@@ -1538,6 +1558,7 @@ el('handoff').onclick = () => {
   if (duel?.finished) race(1 - duel.turn);
 };
 el('card').onclick = () => {
+  if(mirror)return riverCard();
   if (relay) return relayCard();
   if (!endings.includes(game.mode) || auto || game.retry || game.age < 1.2) return;
   const postcard = document.createElement('canvas');
@@ -2091,6 +2112,17 @@ const getX = (e) =>
     320,
   );
 canvas.onpointerdown = (e) => {
+  if (mirror) {
+    if (drag || e.button !== 0) return;
+    if (mirror.run.done) {
+      restartMirror();
+      return;
+    }
+    canvas.setPointerCapture(e.pointerId);
+    drag = { id: e.pointerId };
+    e.preventDefault();
+    return;
+  }
   if (drag || e.button !== 0 || (!relay && duel?.finished)) return;
   if (!relay && (auto || endings.includes(game.mode))) start();
   if (relay?.phase === 'won') {
@@ -2106,7 +2138,7 @@ canvas.onpointermove = (e) => {
 };
 canvas.onpointerup = (e) => {
   if (drag?.id !== e.pointerId) return;
-  if (!relay && game.n === 3 && game.mode === 'play' && game.charge >= 34)
+  if (!mirror && !relay && game.n === 3 && game.mode === 'play' && game.charge >= 34)
     game.flick = drag.x < game.x - 10 ? -1 : 1;
   drag = null;
 };
@@ -2134,6 +2166,7 @@ function touchMove(g) {
     g.x < g.mark - 1
   )
     return [false, 1];
+  if (g.x >= 266 && !g.charge && x >= g.x - 10) return [false, 1];
   return [true, x < g.x - 10 ? -1 : 1];
 }
 function cue(x, y, s, colour = '#fff0bd') {
@@ -2187,7 +2220,12 @@ function cues(g, T, pad) {
     }
   }
   if (g.mode === 'caught') {
-    cue(160, 46, g.n === 1 ? '下次纸鹤展翅就松手' : '落点有灯，往后退一点', '#ffd8aa');
+    cue(
+      160,
+      46,
+      g.n === 1 ? (g.gong ? '等绿箭头亮起，再按住向右' : '纸鹤展翅时松手') : '落点有灯，往后退一点',
+      '#ffd8aa',
+    );
     return;
   }
   if (g.mode !== 'play' || g.waitRelease) return;
@@ -2239,6 +2277,684 @@ function canCross(g) {
   }
   return false;
 }
+// Mirror River. One bit per simulation tick is enough to replay a race.
+// The race carries just a three-digit course and shade timing. No device readings.
+class MirrorRun {
+  constructor(code) {
+    this.code = code;
+    this.frame = 0;
+    this.level = -1;
+    this.held = false;
+    this.run = 0;
+    this.events = [];
+    this.next = 0;
+    this.hits = 0;
+    this.chain = 0;
+    this.best = 0;
+    this.score = 0;
+    this.ripples = [];
+    this.moves = [];
+    this.wake = [];
+    this.last = null;
+    let t = 0,
+      seed = code + 137;
+    // The opening teaches both shores before introducing the moving waterline.
+    for (let i = 0; i < 15; i++) {
+      seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0;
+      t += i < 5 ? 94 : i < 10 ? 76 : 62;
+      // Each course changes the beat in three pairs, keeping the total duration fixed.
+      if (i === 6 || i === 8 || i === 10) t += (Math.floor(code / 10 ** ((10 - i) / 2)) % 10) - 5;
+      if (i === 7 || i === 9 || i === 11) t -= (Math.floor(code / 10 ** ((11 - i) / 2)) % 10) - 5;
+      let bank = i < 4 ? [1, -1, 1, -1][i] : [5, 9, 12, 14].includes(i) ? 0 : seed >>> 31 ? 1 : -1;
+      if (i >= 4 && bank && this.events[i - 1]?.bank === bank && this.events[i - 2]?.bank === bank)
+        bank = -bank;
+      this.events.push({ frame: t, bank });
+    }
+    this.limit = t + 20;
+  }
+  get y() {
+    return 120 + 44 * Math.sin((this.level * Math.PI) / 2);
+  }
+  get done() {
+    return this.frame === this.limit;
+  }
+  get act() {
+    return Math.min(2, Math.floor(this.next / 5));
+  }
+  get ending() {
+    return this.hits === 15
+      ? '双城同月'
+      : this.hits >= 12
+        ? '鲤跃天门'
+        : this.hits >= 8
+          ? '千灯照水'
+          : '萤火引路';
+  }
+  tick(down) {
+    down = !!down;
+    if (this.done || (!this.frame && !down)) return;
+    if (this.held !== down) {
+      this.held = down;
+      this.moves.push(this.frame);
+    }
+    this.frame++;
+    const old = this.level;
+    this.level = Math.min(1, Math.max(-1, old + (down ? 1 : -1) / 10));
+    if (old < 0 !== this.level < 0) {
+      this.ripples.push(this.frame);
+      this.crossedAt = this.frame;
+    }
+    this.ripples = this.ripples.filter((n) => this.frame - n < 30);
+    this.wake.push(this.y);
+    if (this.wake.length > 22) this.wake.shift();
+    const ev = this.events[this.next];
+    if (!ev) return;
+    const dt = this.frame - ev.frame;
+
+    if (!ev.bank && dt === -18) this.cueDown = this.level < 0;
+    // Bank moons are forgiving. A water moon needs an actual crossing.
+    const inGate =
+      ev.bank === 0 ? old < 0 !== this.level < 0 : Math.abs(this.y - 120 - 44 * ev.bank) < 20;
+    if (dt >= -11 && dt <= 11 && inGate) {
+      this.hits++;
+      this.chain++;
+      this.best = Math.max(this.best, this.chain);
+      const reward = (ev.bank === 0 ? 2 : 1) * (100 + 10 * Math.min(9, this.chain - 1));
+      this.score += reward;
+      this.last = { frame: this.frame, bank: ev.bank, reward };
+      this.next++;
+    } else if (dt > 11) {
+      this.chain = 0;
+      this.last = {
+        frame: this.frame,
+        bank: ev.bank,
+        reward: 0,
+        miss: ev.bank
+          ? ev.bank === 1
+            ? '要潜水'
+            : '要飞天'
+          : this.crossedAt > ev.frame - 48
+            ? '穿水早了'
+            : '慢了一步',
+      };
+      this.next++;
+    }
+  }
+  encode() {
+    if (!this.done) return null;
+    const bytes = new Uint8Array(Math.ceil(this.limit / 8));
+    for (const i of this.moves) bytes[i >> 3] |= 1 << (i & 7);
+    return (
+      'mr1-' +
+      String(this.code).padStart(3, '0') +
+      '-' +
+      btoa(String.fromCharCode(...bytes))
+        .replaceAll('+', '-')
+        .replaceAll('/', '_')
+        .replace(/=+$/, '')
+    );
+  }
+  static decode(payload) {
+    if (typeof payload !== 'string' || payload.length > 240) return null;
+    const parts = /^mr1-(\d{3})-([A-Za-z0-9_-]+)$/.exec(payload);
+    if (!parts) return null;
+    const g = new MirrorRun(+parts[1]);
+    let bytes;
+    try {
+      bytes = atob(parts[2].replaceAll('-', '+').replaceAll('_', '/'));
+    } catch {
+      return null;
+    }
+    if (bytes.length !== Math.ceil(g.limit / 8) || !(bytes.charCodeAt(0) & 1)) return null;
+    const path = [g.y],
+      points = [0];
+    let pressed = false;
+    for (let i = 0; i < g.limit; i++) {
+      if (bytes.charCodeAt(i >> 3) & (1 << (i & 7))) pressed = !pressed;
+      g.tick(pressed);
+      path.push(g.y);
+      points.push(g.score);
+    }
+    if (g.encode() !== payload) return null;
+    return { code: g.code, score: g.score, hits: g.hits, path, points };
+  }
+}
+if (typeof module !== 'undefined') module.exports = { MirrorRun };
+// Two depths of parallax around a single water line. Scenery is cached on entry.
+function silkTown() {
+  seed = 512;
+  box(0, 0, 320, 120, grad(0, 122, '#101130', '#393265', '#a75471', '#ffaf62'));
+  glow(232, 61, 112, '#ff935e9f');
+  moon(232, 63, 35, -0.95);
+  for (let j = 0; j < 116; j++) box(rnd(320), rnd(74), 1, 1, j % 5 ? '#ffffda83' : '#fffcde');
+  for (let i = 0; i < 18; i++) {
+    let x = rnd(320),
+      y = 44 + rnd(47);
+    for (let j = 0; j < 10; j++)
+      box(x + rnd(34) - 22, y + rnd(6), 4 + rnd(31), 1, j % 2 ? '#ffd6b942' : '#e386886b');
+  }
+  for (let i = 0; i < 3; i++) {
+    for (let x = 0; x < 320; x++) {
+      const peak =
+        sin(x * 0.033 + i * 3.7) * 11 + cos(x * 0.057 + i * 7) * 7 + cos(x * 0.16 + i) * 3 + rnd(2);
+      const y = 78 + i * 11 + peak + 12 * Math.cos((x - 232) * 0.029);
+      box(x, y, 1, 123 - y, ['#72466b', '#4f3860', '#352c51'][i]);
+    }
+    for (let j = 0; j < 20; j++) box(rnd(316), 92 + i * 8 + rnd(5), rnd(38), 1, '#ffc58546');
+  }
+  for (let x = 1; x < 320; x += 15) {
+    let y = 108 + rnd(8);
+    box(x - 10, y, 20, 120 - y, '#2b2346');
+    roof(x, y, 12, '#221e3c', '#b8686b');
+    for (let j = -7; j < 8; j += 4) box(x + j, y + 4, 2, 4, '#feb06c');
+  }
+  // Distant pavilion and its two curved galleries.
+  tower(156, 111, 21, 4, '#261c3c', '#ea9979');
+  for (let k of [-1, 1]) {
+    tower(156 + 32 * k, 113, 10, 2, '#301f45', '#e07a73');
+    for (let i = 0; i < 30; i++) {
+      const a = 156 + k * (20 + i);
+      box(a, 105 + sin(i * 0.105) * 3, 1, 2, '#ce7955');
+      if (i % 4 === 0) box(a, 107 + sin(i * 0.105) * 3, 1, 8, '#241730');
+    }
+  }
+  for (let i = 0; i < 6; i++) {
+    const x = 52 + i * 46,
+      y = 96 + (i % 3) * 3;
+    glow(x, y, 13, '#ff936a68');
+    spark(x, y, 0.7);
+  }
+}
+function silkShore() {
+  seed = 820;
+  for (let x = 2; x < 320; x += 20) {
+    if (x > 112 && x < 220) continue;
+    let y = 101 + rnd(14);
+    box(x - 11, y, 22, 120 - y, '#191932');
+    roof(x, y, 14, '#11152d', '#9c5660');
+    for (let j = -7; j < 7; j += 4) box(x + j, y + 4, 2, 6, j % 3 ? '#dd684c' : '#ffcd76');
+  }
+  for (let x = 0; x < 320; x++) {
+    let y = 106 - 17 * sin((PI * x) / 320) ** 4;
+    let arch = 120 - sqrt(Math.max(0, 33 ** 2 - (x - 160) ** 2)) * 0.73;
+    box(x, y, 1, arch - y, '#181733');
+    box(x, y, 1, 1, '#f7a769');
+    if (x % 10 === 0) {
+      box(x, y - 5, 2, 7, '#211832');
+      box(x, y - 6, 2, 1, '#ffda8a');
+    }
+    box(x, y - 3, 1, 1, '#68344a');
+    if (x % 36 === 0) lantern(x, y - 11, 0.64);
+  }
+  for (let x of [24, 288]) tower(x, 105, 17, 3, '#18152e', '#ee7b6a');
+}
+function mirrorSet() {
+  const far = cache(silkTown),
+    near = cache(silkShore);
+  const sky = cache(() => {
+    box(0, 0, 320, 240, grad(0, 240, '#191538', '#293152', '#18394a', '#091727', '#090e24'));
+    for (let i = 0; i < 180; i++) box(rnd(320), 125 + rnd(116), 1, 1, '#74fdff99');
+  });
+  return { far, near, sky };
+}
+function mirage(m, t) {
+  const { far, near, sky } = m.sets,
+    f = m.run.frame,
+    drift = round(f * 0.34) % 320;
+  ctx.drawImage(sky, 0, 0);
+  ctx.drawImage(far, 0, 0);
+  for (let i = 0; i < 14; i++) {
+    const x = (18 * i * 17 - f * 0.072 + 320 * 4) % 320;
+    lantern(x, 25 + ((i * 937) % 59) - 4 * sin(0.9 * t + i), 0.28 + (i % 3) * 0.14);
+  }
+  for (let j = 0; j < 4; j++)
+    crane(
+      325 - ((t * 18 + j * 12) % 370),
+      52 - 3 * j + sin(j + t) * 3,
+      0.24 + j * 0.035,
+      t + j,
+      -1,
+    );
+  ctx.drawImage(near, -drift, 0);
+  ctx.drawImage(near, 320 - drift, 0);
+  const fade = Math.min(1, f / 680);
+  box(0, 0, 320, 120, 'rgba(14,10,54,' + (0.12 + 0.35 * fade) + ')');
+  ctx.save();
+  ctx.globalAlpha = 0.6;
+  for (let i = 0; i < 120; i += 2) {
+    let dx = round((i * 0.019 + 0.5) * sin(i * 0.72 + t * 2.9) + sin(i * 1.9 + t * 3) * 0.6);
+    ctx.drawImage(canvas, 0, 118 - i, 320, 2, dx, 120 + i, 320, 2);
+  }
+  ctx.restore();
+  box(0, 120, 320, 120, grad(120, 240, '#00838d63', '#073458ac', '#080d2ade'));
+  for (let i = 0; i < 13; i++) {
+    const x = ((i * 41 + sin(i * 3 + t * 0.4) * 9) % 339) - 10;
+    poly([x, 120, x + 7, 120, x - 9, 226, x - 23, 218], grad(120, 225, '#8dfaf51b', '#37abe700'));
+  }
+  for (let j = 0; j < 44; j++) {
+    let x = 242 + sin(0.49 * t + 12 * j) * (10 + j * 0.9);
+    box(x, 120 + j * 2.5, 2 + 9 * abs(cos(t * 2 + j)), 1, j % 4 ? '#fbbd7055' : '#ffdf9381');
+  }
+  for (let j = 0; j < 45; j++) {
+    const x = (650 + j * 19 - ((f * 0.36) % 330)) % 330;
+    const y = 238 - ((j * 17 + t * 11) % 112);
+    if (j % 3) spark(x, y, 0.31, '#8ffaff80');
+    else ell(x, y, 1, 1, '#9cfedf78');
+  }
+  for (let j = 0; j < 8; j++) {
+    const x = 355 - ((f * 0.48 + j * 13 + 120 * (j % 2)) % 390);
+    sprite(x, 203 + sin(t + 2 * j) * 6 + (j % 3) * 6, 0.49, 0.1, () => {
+      poly([8, 0, -1, -4, -10, 0, -1, 3], '#65d7d882');
+      poly([6, 0, 12, -4, 12, 4], '#65d7d8a6');
+    });
+  }
+  for (let j = 0; j < 80; j++)
+    box(4 * j, 119 + sin(t * 4 + j * 0.55), 4, 1, j % 6 ? '#ffdba679' : '#ffe399');
+  for (let i = 0; i < 15; i++)
+    box((32 * i + 7 * t) % 330, 121 + sin(i) * 2, 4 + 6 * abs(cos(i + t)), 1, '#b3fbe680');
+}
+function mirrorRider(x, y, t, down, angle, shadow = false) {
+  sprite(x, y, 1, angle, () => {
+    if (shadow) ctx.globalAlpha = 0.52;
+    if (down) koi(0, 8, 0.67, -0.12, t);
+    else crane(0, 9, 1.06, t);
+    sprite(-3, 6, 0.46, 0, () => kitty(0, 0, t, '', 3, 0, -1));
+    const c = down ? '#78f8e7' : '#ff7651';
+    for (let j = 0; j < 22; j++) box(-7 - j, -3 + 2 * sin(j * 0.3 + t * 7), 2, 2, c);
+    ell(-2, -3, 1.5, 1.5, '#ffda86');
+  });
+}
+function moonSeal(x, y, t, water, first) {
+  const hot = water ? '#83fff0' : '#ffdc82';
+  glow(x, y, first ? 27 : 19, water ? '#1addf484' : '#ff995baa');
+  ell(x, y, 12, 12, water ? '#073c55' : '#52243e');
+  ring(x, y, 11, 1, hot);
+  if (first)
+    for (let j = 0; j < 4; j++)
+      spark(x + 16 * cos((j * PI) / 2 + t), y + 16 * sin((j * PI) / 2 + t), 0.8, hot);
+  if (!water) {
+    ell(x, y, 7, 7, '#ffdf80');
+    ell(x + 3, y - 2, 6, 6, '#52243e');
+    spark(x + 4, y - 3, 0.6);
+  } else
+    for (let k of [-1, 1])
+      poly([x - 5, y + 2 * k, x, y + 8 * k, x + 5, y + 2 * k, x, y + 4 * k], hot);
+}
+function mirrorDraw(m, t) {
+  const r = m.run,
+    f = r.frame;
+  mirage(m, t);
+  const finishing = r.done,
+    rise = Math.min(1, m.out / 96),
+    x = 68 + rise * 94,
+    y = r.y;
+  if (finishing) {
+    // Catch an entire skyline on the carp's back at the end of the crossing.
+    box(0, 0, 320, 240, 'rgba(8,12,38,' + rise * 0.37 + ')');
+    const yy = y + (103 - y) * rise;
+    if (r.hits >= 12) {
+      const size = 1 + rise * 1.25;
+      koi(x, yy + size * 13 + sin(t * 3) * 2, size, -0.08, t);
+      sprite(x - 2, yy, 0.54 + rise * 0.45, 0, () => kitty(0, 0, t, 'full', 1, 0, -1));
+      for (let i = 0; i < 4; i++)
+        spray(
+          [59, 256, 40, 283][i],
+          51 + 36 * (i % 2),
+          (m.out / 72 + i * 0.43) % 1.85,
+          i % 2 ? '#ffba73' : '#89fef4',
+        );
+    } else mirrorRider(x, yy, t, false, 0);
+    for (let j = 0; j < r.hits; j++)
+      lantern((43 * j + 22) % 320, 230 - ((m.out * 0.54 + 69 * j) % 254), 0.45 + 0.13 * (j % 4));
+    if (rise === 1) {
+      cue(160, 171, r.ending + '   ·   ' + r.score + ' 分', '#ffe197');
+      cue(160, 197, '拾月 ' + r.hits + ' / 15     最长连击 ' + r.best, '#aff7ea');
+    }
+    return;
+  }
+  const moving = !!f;
+  const track = m.ghost;
+  if (track && f) {
+    ctx.save();
+    ctx.globalAlpha = 0.6;
+    const path = track.path;
+    for (let i = 1; i < 10; i++) if (f >= 2 * i) ell(42 - i * 3, path[f - 2 * i], 1, 1, '#d5baff');
+    mirrorRider(42, path[f], t, path[f] > 120, 0, true);
+    ctx.restore();
+  }
+  for (const n of r.ripples) {
+    const j = f - n;
+    for (let k of [-1, 1])
+      for (let i = 0; i < 8; i++)
+        box(68 + k * j * (0.55 + 0.09 * i), 120 - j * (i * 0.22 - j * 0.066), 2, 2, '#b7fffb');
+    box(68 - j * 1.4, 121, 2.8 * j, 1, '#fff2bc');
+  }
+  for (let i = 0; i < r.wake.length; i++) {
+    const by = r.wake[i],
+      bx = 68 - 2.7 * (r.wake.length - i);
+    ctx.globalAlpha = (i + 1) / 30;
+    box(bx, by + 7, 3, 2, by > 120 ? '#82fff5' : '#ffc773');
+  }
+  ctx.globalAlpha = 1;
+  for (let i = r.next; i < 15; i++) {
+    const ev = r.events[i],
+      dx = 68 + (ev.frame - f) * 1.77;
+    if (dx > 346) break;
+    const by = 120 + ev.bank * 44;
+    if (i === r.next) {
+      for (let j = 80; j < dx - 13; j += 8) box(j, by, 3, 1, ev.bank ? '#ffe6a3ae' : '#7fffebdb');
+      if (!ev.bank) {
+        const rest = ev.frame - f;
+        if (rest > 36) cue(Math.min(dx, 280), 94, '穿水 ×2', '#96f4eb');
+        else if (rest > 18) cue(145, 95, r.held ? '准备松手' : '准备下潜', '#d3fffb');
+        else {
+          ring(68, 120, Math.max(12, 12 + rest), 1, '#88ffed');
+          cue(
+            145,
+            95,
+            r.held === r.cueDown ? '穿水 ×2' : r.cueDown ? '现在潜水！' : '现在松手！',
+            '#fff5af',
+          );
+        }
+      }
+    }
+    moonSeal(dx, by, t, !ev.bank, i === r.next);
+  }
+  if (r.last) {
+    const a = f - r.last.frame,
+      cy = 120 + 44 * r.last.bank;
+    spray(76, cy, a / 33, r.last.reward ? '#ffda83' : '#94c8d1');
+    if (a < 29)
+      cue(
+        112,
+        cy - 18 - a * 0.55,
+        r.last.reward ? '+' + r.last.reward : r.last.miss,
+        r.last.reward ? '#ffe395' : '#facabd',
+      );
+  }
+  const dy = (y - (r.wake.at(-3) ?? y)) * 0.021;
+  mirrorRider(x, y + 2 * sin(t * 5), t, y > 120, dy);
+  if (!moving) cue(163, 34, '按住潜水，松手飞天', '#fff1c2');
+  else {
+    cue(36, 15, r.score + ' 分');
+    if (r.chain > 1) cue(159, 15, '连击 ×' + r.chain, '#ffd176');
+    cue(277, 15, '拾月 ' + r.hits + '/15', '#affeef');
+    box(10, 231, 300, 1, '#fffce234');
+    for (let i = 0; i < 15; i++)
+      box(
+        10 + 20 * i,
+        230,
+        i === r.next ? 19 : 17,
+        3,
+        i >= r.next ? '#98b9dd52' : m.collected[i] ? '#ffda77' : '#bd7b8e',
+      );
+  }
+}
+let mirror = null,
+  mirrorArt = null,
+  suspended = false;
+function newMirror(code, ghost = null) {
+  const key = 'mooncat-mirror-v1-' + code;
+  let personal = null;
+  try {
+    personal = MirrorRun.decode(localStorage.getItem(key));
+  } catch {}
+  if (personal?.code !== code) personal = null;
+  mirrorArt ??= mirrorSet();
+  mirror = {
+    run: new MirrorRun(code),
+    ghost: ghost || personal,
+    personal,
+    friend: !!ghost,
+    key,
+    sets: mirrorArt,
+    collected: [],
+    out: 0,
+    wait: !!device?.cover,
+  };
+  document.body.classList.add('mirror');
+  document.body.dataset.scene = '5';
+  drag = null;
+  clearKeys();
+  say('mirror', '返回三夜');
+  say('reset', '重游镜河');
+  say('card', '保存月帖');
+  el('card').hidden = true;
+  el('shareRace').hidden = el('raceLink').hidden = true;
+  el('raceLink').value = '';
+  say('shareRace', '寄出猫影');
+  say('name', '镜河　/　' + String(code).padStart(3, '0'));
+  say('story', ghost ? '有人把猫影寄给了你。' : '天上一座城，水下一座城。');
+  if (!port) say('hardware', '空格或按住画面潜水。松开，纸鹤会接住你。');
+}
+function leaveMirror() {
+  mirror = null;
+  document.body.classList.remove('mirror');
+  clearKeys();
+  drag = null;
+  prev = '';
+  el('shareRace').hidden = el('raceLink').hidden = el('card').hidden = true;
+  say('reset', '从头来');
+  say('mirror', '镜河追月');
+  if (!port) say('hardware', '空格遮光，方向键移动。也可以直接按住画面。');
+  if (/^#(mr1-|river-)/.test(location.hash)) {
+    try {
+      history.replaceState(null, '', location.pathname + location.search);
+    } catch {}
+  }
+}
+function restartMirror() {
+  const { run, friend, ghost } = mirror;
+  newMirror(run.code, friend ? ghost : null);
+}
+function mirrorTick(m, held, pad) {
+  const r = m.run;
+  if (m !== mirror) return;
+  if (m.wait) {
+    if (!held && !pad?.cover) m.wait = false;
+    return;
+  }
+  if (r.done) {
+    m.out++;
+    if (m.out >= 96 && pad && !held) m.armed = true;
+    if (m.armed && pad?.cover) {
+      restartMirror();
+      mirror.wait = false;
+    }
+    return;
+  }
+  const previous = r.next,
+    old = r.level,
+    lastHeld = r.held;
+  r.tick(held);
+  if (!r.frame) return;
+  if (lastHeld !== held) tone(held ? 184 : 392, 0.095);
+  if (old < 0 !== r.level < 0) tone(held ? 270 : 590, 0.11);
+  if (r.next !== previous) {
+    const hit = !!r.last.reward;
+    m.collected.push(hit);
+    if (hit) {
+      tone(r.last.bank ? 740 : 990, 0.18);
+      tone(1318, 0.08, 0.06);
+    } else tone(130, 0.19);
+  }
+  if (device) {
+    if (drag || keys.Space) diag.mixedInput = true;
+    if ((r.next !== previous || lastHeld !== held) && diag.mirror.length < 200)
+      diag.mirror.push([diag.frames, r.code, r.frame, held, r.hits, r.score]);
+  }
+  if (r.done) {
+    m.newBest = !m.personal || r.score > m.personal.score;
+    if (m.newBest)
+      try {
+        localStorage.setItem(m.key, r.encode());
+      } catch {
+        m.noSave = true;
+      }
+    say('story', r.ending + ' · ' + r.score + ' 分');
+    if (r.hits >= 12) tone(1108, 0.45);
+  }
+}
+function renderMirror(m, pad) {
+  const r = m.run,
+    ev = r.events[r.next],
+    ready = !r.frame,
+    done = r.done;
+  const verb = pad ? '遮光' : '按住';
+  let instruction = ev?.bank === 1 ? verb + '潜入水下' : ev?.bank === -1 ? '松手飞回夜空' : '';
+  if (ev?.bank === 0) {
+    const rest = ev.frame - r.frame;
+    instruction =
+      rest > 36
+        ? '等青月靠近，再穿水'
+        : rest > 18
+          ? r.held
+            ? '准备松手'
+            : '准备' + verb
+          : rest >= 0
+            ? r.held === r.cueDown
+              ? '穿过水面'
+              : r.cueDown
+                ? '现在' + verb + '！'
+                : '现在松手！'
+            : '穿过水面';
+  }
+  const ghost = m.ghost;
+  say(
+    'guide',
+    done
+      ? r.hits === 15
+        ? '满月了。把你的路线寄给朋友，让他追着你的影子走一遍。'
+        : '再来一次，追着猫影练习。接到十二枚月亮，就能骑上大锦鲤。'
+      : verb + '就潜入水下，松手飞回天上。金月看位置，青月要在它经过时穿过水面。',
+  );
+  say(
+    'status',
+    m.wait
+      ? '先松手，再出发'
+      : ready
+        ? verb + '，去水里偷第一枚月亮'
+        : done
+          ? r.hits === 15
+            ? '十五枚月，一枚也没有落下。'
+            : r.hits >= 12
+              ? '锦鲤来接你了！'
+              : '接住十二枚，唤醒河底的大锦鲤'
+          : instruction,
+  );
+  say(
+    'secret',
+    done
+      ? '拾月 ' +
+          r.hits +
+          ' / 15　·　最长连击 ' +
+          r.best +
+          '　·　' +
+          (m.noSave ? '未保存' : m.newBest ? '新纪录' : '再试一次')
+      : '同一河段连续拾月，得分更高。青月双倍。',
+  );
+  say('cover', done ? '再游一次' : r.held ? '松手 · 飞天' : verb + ' · 潜水');
+  el('cover').classList.toggle('on', r.held && !done);
+  el('cover').classList.toggle('call', !done && ev?.bank === 0 && ev.frame - r.frame <= 18);
+  say(
+    'best',
+    done
+      ? '挑战链接只记录河道编号和按放时机。'
+      : ghost
+        ? (m.friend ? '朋友猫影' : '最佳猫影') +
+          '　' +
+          ghost.score +
+          ' 分' +
+          (r.frame
+            ? '　·　' +
+              (r.score === ghost.points[r.frame]
+                ? '并肩'
+                : (r.score > ghost.points[r.frame] ? '领先 ' : '落后 ') +
+                  abs(r.score - ghost.points[r.frame]) +
+                  ' 分')
+            : '')
+        : '约 20 秒一局。结束后可以把猫影寄给朋友。',
+  );
+  el('card').hidden = el('shareRace').hidden = !done || m.out < 96;
+  mirrorDraw(m, clock);
+}
+function riverCard() {
+  const m = mirror,
+    r = m.run;
+  if (!r.done || m.out < 96) return;
+  const paper = document.createElement('canvas');
+  paper.width = 960;
+  paper.height = 990;
+  const a = paper.getContext('2d');
+  a.imageSmoothingEnabled = false;
+  a.drawImage(canvas, 0, 0, 960, 720);
+  a.fillStyle = '#10132c';
+  a.fillRect(0, 720, 960, 270);
+  a.font = 'bold 42px "Songti SC",serif';
+  a.fillStyle = '#ffe2a2';
+  a.fillText('偷月猫   /   镜河追月', 48, 794);
+  a.textAlign = 'right';
+  a.font = '30px monospace';
+  a.fillText('No. ' + String(r.code).padStart(3, '0'), 904, 790);
+  a.textAlign = 'left';
+  a.font = '24px sans-serif';
+  a.fillStyle = '#addfdf';
+  a.fillText('这十五枚月亮，换你来偷。', 48, 850);
+  a.fillStyle = '#464b67';
+  a.fillRect(55, 921, 849, 2);
+  r.events.forEach((ev, i) => {
+    a.fillStyle = m.collected[i] ? (ev.bank ? '#ffd388' : '#7dfdef') : '#614461';
+    a.beginPath();
+    a.arc(61 + i * 60, 921 + ev.bank * 24, 12, 0, Math.PI * 2);
+    a.fill();
+  });
+  const link = document.createElement('a');
+  link.download = 'mooncat-mirror-' + r.code + '.png';
+  link.href = paper.toDataURL();
+  link.click();
+}
+el('mirror').onclick = () => (mirror ? leaveMirror() : newMirror(game.code));
+el('shareRace').onclick = async () => {
+  if (!mirror?.run.done) return;
+  const url = 'https://xiangnuans.github.io/mooncat/?v=06rc1',
+    input = el('raceLink');
+  const fragment = mirror.run.encode();
+  input.value = url + '#' + fragment;
+  input.hidden = false;
+  input.select();
+  try {
+    await navigator.clipboard.writeText(input.value);
+    say('shareRace', '挑战链接已复制');
+  } catch {
+    say('shareRace', '请手动复制下方内容');
+  }
+};
+function suspendGame(on) {
+  suspended = on;
+  clearKeys();
+  drag = null;
+  paws.a = paws.l = false;
+  if (device) neutral = false;
+  el('stop').hidden = !on;
+  el('stop').inert = !on;
+  el('pause').setAttribute('aria-pressed', String(on));
+  document.querySelector('main').inert = on;
+  if (on) el('resume').focus();
+}
+el('pause').onclick = () => suspendGame(true);
+el('resume').onclick = () => suspendGame(false);
+document.addEventListener('visibilitychange', () => {
+  if (
+    document.hidden &&
+    !auto &&
+    (mirror
+      ? mirror.run.frame && !mirror.run.done
+      : relay
+        ? relay.phase !== 'ready' && relay.phase !== 'won'
+        : game.active && !endings.includes(game.mode))
+  )
+    suspendGame(true);
+});
 let bus,
   recordingBus,
   beat = -1;
@@ -2361,6 +3077,14 @@ function start(demo = false) {
   el('auto').textContent = demo ? '自己玩' : '看一遍';
 }
 function down(k) {
+  if (mirror) {
+    if (k === 'Space' && mirror.run.done) {
+      restartMirror();
+      return;
+    }
+    keys[k] = true;
+    return;
+  }
   if (relay) {
     if (relay.phase === 'won') {
       pauseStory(true);
@@ -2391,6 +3115,22 @@ document.addEventListener('click', (e) => {
   if (e.target.matches('button')) e.target.blur();
 });
 window.onkeydown = (e) => {
+  if (e.target === el('raceLink')) {
+    if (e.code === 'Escape') e.target.blur();
+    return;
+  }
+  if (e.code === 'KeyP' && !e.repeat && e.target !== el('code') && !e.metaKey && !e.ctrlKey) {
+    suspendGame(!suspended);
+    return;
+  }
+  if (suspended) {
+    if (e.code === 'Escape') suspendGame(false);
+    return;
+  }
+  if (mirror) {
+    if (e.code === 'Escape') return leaveMirror();
+    if (e.code === 'KeyR' && !e.repeat) return restartMirror();
+  }
   if (relay) {
     if (e.repeat || e.ctrlKey || e.metaKey || e.altKey) return;
     if (e.code === 'Escape') return pauseStory(false);
@@ -2430,7 +3170,8 @@ window.onblur = () => {
   drag = null;
 };
 el('relay').onclick = () => pauseStory(!relay);
-el('reset').onclick = el('set').onclick = () => (relay ? pauseStory(true) : start());
+el('reset').onclick = el('set').onclick = () =>
+  mirror ? restartMirror() : relay ? pauseStory(true) : start();
 el('auto').onclick = () => start(!auto);
 el('sound').onclick = () => {
   if (!ac) {
@@ -2490,7 +3231,8 @@ function scoreMusic(g) {
 let diag;
 function initReport() {
   diag = {
-    build: '0.5.0-rc.1',
+    build: '0.6.0-rc.1',
+    mirror: [],
     relay: [],
     play: [],
     mixedInput: false,
@@ -2643,8 +3385,7 @@ function frame(now) {
     requestAnimationFrame(frame);
     return;
   }
-  clock += dt;
-  carry += dt;
+
   if (device && now - lastSample > 260) {
     if (relay) resetGrip();
     device = null;
@@ -2653,7 +3394,22 @@ function frame(now) {
     diag.gaps++;
     say('hardware', '数据中断，已释放输入。');
   }
+  if (suspended) {
+    requestAnimationFrame(frame);
+    return;
+  }
+  clock += dt;
+  carry += dt;
   const pad = neutral && device && [1, 2].includes(device.state) ? device : null;
+  if (mirror) {
+    while (carry >= 1 / 60) {
+      mirrorTick(mirror, !!(drag || keys.Space || pad?.cover), pad);
+      carry -= 1 / 60;
+    }
+    renderMirror(mirror, pad);
+    requestAnimationFrame(frame);
+    return;
+  }
   if (relay) {
     while (carry >= 1 / 60) {
       const held = pawInput(pad);
@@ -2793,6 +3549,7 @@ function frame(now) {
       id === 'cover' ? input[0] : input[1] === (id === 'left' ? -1 : 1),
     );
   renderContest(g);
+  say('mirror', end ? '闯入镜河' : '镜河追月');
   if (g.mode === 'bargain') {
     say('story', '它也想要一枚铃。');
     say(
@@ -2845,5 +3602,8 @@ for (let b of el('replay').children)
     neutral = false;
   };
 start();
+const letter = MirrorRun.decode(location.hash.slice(1));
+if (letter) newMirror(letter.code, letter);
+else if (/^#river-\d{3}$/.test(location.hash)) newMirror(Number(location.hash.slice(-3)));
 requestAnimationFrame(frame);
 </script></html>
