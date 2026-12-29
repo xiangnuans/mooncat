@@ -1,0 +1,2849 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8">
+<!--
+MIT License
+
+Copyright (c) 2026 xiangnuans
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to
+deal in the Software without restriction, including without limitation the
+rights to use, copy, modify, merge, publish, distribute, sublicense, and/or
+sell copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in
+all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
+FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS
+IN THE SOFTWARE.
+-->
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>偷月猫 · 姑苏三夜</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 29% 33%,#19384a,transparent 63%),#090f1d;color:#fae9c1;font-family:system-ui,"PingFang SC",sans-serif;min-height:100svh;display:grid;place-items:center}
+main{width:min(1090px,92vw);display:grid;grid-template-columns:1fr 31%;gap:5.2%;align-items:center;padding:5vh 0}
+canvas{width:100%;height:auto;display:block;image-rendering:pixelated;box-shadow:0 20px 64px #020918bf,0 0 0 1px #957144;outline:1px solid #c19c5847;outline-offset:5px}
+section,article{min-width:0}h1{font:800 clamp(50px,5.7vw,76px) "Songti SC","STSong",serif;letter-spacing:.12em;margin:18px 0;position:relative}h1 span{display:inline-block;background:#b43d31;color:#ffe7b3;font:600 13px serif;letter-spacing:1px;writing-mode:vertical-rl;padding:6px 4px;border:3px double #ff916a;transform:rotate(5deg)}
+h2{margin:0 0 16px;font-size:20px;line-height:1.55;font-weight:500}p{font-size:14px;color:#b8c9cf;line-height:1.85;margin:6px 0}small{color:#ffab83;font-size:12px;letter-spacing:.19em}#status{margin:22px 0 15px;font-size:15px;text-align:center;color:#ffdfa1;min-height:28px}
+nav,footer,.scores{display:flex;gap:9px}button,input{font:inherit;font-size:14px;color:#d6e4e6;background:#152838;border:1px solid #385364;border-radius:6px;text-align:center}
+button{cursor:pointer;user-select:none;-webkit-user-select:none;touch-action:none;flex:1;padding:13px 0}button#cover{flex:1.45;background:#ffdb99;border-color:#ffce89;color:#37202b;font-weight:700}button:active,button.on,#cover.on{background:#ff926f;color:#111c28}button:hover{border-color:#f89a7d}
+footer{margin-top:20px}footer button,#device{background:none;padding:9px 0;font-size:13px;color:#a5c3c9}#device{border:0;text-decoration:underline; text-underline-offset:4px}#hardware,#best{font-size:12px;color:#9fb1bd;margin:0}#guide{min-height:78px}
+.scores{align-items:center;justify-content:space-between;margin:18px 0 4px;color:#ecc48c;font-size:13px;font-variant-numeric:tabular-nums}.scores input{width:52px;padding:5px;font-family:monospace;letter-spacing:2px}.scores button{padding:6px;font-size:12px;flex:0 0 auto}hr{height:1px;background:#314452;border:0;margin:19px 0}
+@media(max-width:820px){main{width:min(560px,91vw);display:flex;flex-direction:column;gap:20px;padding:20px 0}section,article{width:100%}h1{display:inline;font-size:28px;margin-left:16px}h1 span,hr{display:none}h2{font-size:17px;margin:6px 0}#guide{min-height:0}#status{margin:12px 0 9px;font-size:13px}footer,.scores{margin-top:10px}}
+
+body{background:radial-gradient(ellipse at 30% 38%,var(--haze,#244453),transparent 65%),#080e1c}
+body[data-scene="2"]{--haze:#592b43}body[data-scene="3"]{--haze:#0d4342}
+h1{margin:9px 0 8px}h2{margin-bottom:10px}hr{margin:12px 0}
+#bells{display:flex;justify-content:space-between;margin-top:13px;gap:7px}
+#bells span{font-size:12px;color:#9aacbc;display:flex;align-items:center;gap:5px;padding:7px 1px;border-block:1px solid #ffdf9e20;flex:1;justify-content:center}
+#bells span:before{content:"◇";font-size:16px}#bells span.lit{color:#ffe0a0;border-color:#efb86272;background:#ffb9520d}#bells span.lit:before{content:"◆";color:#ffbc63;text-shadow:0 0 10px #ff9146}
+#secret{color:#edc889;font-size:13px;min-height:24px}#replay{display:none}#replay.show{display:flex;margin-top:10px}#replay button{padding:9px 0}
+#guide{min-height:72px}#status{font-weight:500}nav button{min-height:50px}
+@media(max-width:820px){#guide{min-height:0}#bells{margin-top:6px}#secret{min-height:0}#status{min-height:24px;margin:12px 0 7px}h2{font-size:17px;margin:5px 0}nav{gap:6px}nav button{padding:9px 0}#cover{min-width:110px}h1{margin-left:12px}}
+[hidden]{display:none!important}
+button:focus-visible,input:focus-visible{outline:2px solid #ffda87;outline-offset:3px}
+button:disabled{opacity:.45;cursor:default}
+button{transition:background .12s,border-color .12s}
+#duel,#card,#handoff{color:#ffe7ac;background:#59352d;border-color:#a26440}
+#duel[aria-pressed=true]{background:transparent;color:#ffbd9e}
+#match{border-left:2px solid #ff926f;padding:0 0 0 12px;margin:12px 0}
+#racer{color:#ffdfa1;font-size:15px}#first,#second{font-size:13px;margin:0;font-variant-numeric:tabular-nums}
+#first{color:#ffae92}#second{color:#9ee4d8}
+#finish{display:flex;gap:7px}#finish button{padding:9px;margin-top:10px}
+#linkbox{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+#meters{font:12px monospace;color:#91efdd;flex:1;min-width:195px}
+#level{margin-right:7px;width:78px;accent-color:#fdb36b}
+#device{flex:none}
+#hardware{min-height:23px;line-height:1.6}#hardware.warn{color:#ffd392}
+#score{white-space:nowrap}.scores{gap:3px}
+#cover.call{background:#fff0cd;box-shadow:0 0 24px #ffb35766}
+#cover.call.on{background:#78efcc;color:#11383a}
+#sound{flex:1.15}#duel{flex:1.2}
+footer{margin-top:11px;gap:6px}footer button{font-size:12px}
+#status{min-height:27px;margin:14px 0 8px}
+#guide{min-height:0}
+@media(max-width:820px){#name{font-size:11px}#guide{font-size:13px;line-height:1.6}
+main{gap:14px;padding:14px 0}#secret{margin:2px 0}#status{font-size:12px}h1{font-size:23px}#hardware{font-size:11px}
+#score{font-size:11px}.scores input{width:42px}.scores{margin-top:7px}}
+
+:root{color-scheme:dark}
+body{--haze:#153848;--mist:#17233b;background:radial-gradient(ellipse at 27% 36%,var(--haze),transparent 63%),linear-gradient(133deg,#0b1423,var(--mist) 58%,#0a111e)}
+body[data-scene="4"]{--haze:#562941;--mist:#221731}
+main{width:min(1230px,92vw);gap:4%;grid-template-columns:1fr minmax(310px,30%);padding:3vh 0}
+canvas{touch-action:none;cursor:crosshair;box-shadow:0 16px 64px #060619a6,0 0 0 1px #dda47f80;outline-color:#e0b88425}
+h1{font-size:clamp(47px,4.65vw,72px);letter-spacing:.18em;margin-top:8px}
+h2{font-family:"Songti SC",serif;font-size:21px;font-weight:700;margin-bottom:11px}
+#guide{color:#d7dfdd;line-height:1.7;font-size:14px;min-height:3.45em}
+#status{font-weight:600;font-size:15px;letter-spacing:.05em;line-height:1.45}
+#status:before,#status:after{content:"✦";color:#d89755;font-size:11px;margin:0 10px}
+nav button,footer button{border-radius:3px}
+#bells{gap:10px;margin-top:8px}
+#bells span{color:#bcccd4;border:0;border-bottom:1px solid #ffdf9e26}
+#bells span.lit{color:#ffce79}
+#best{line-height:1.5}
+#hardware{padding-block:4px}
+#device{text-decoration:none;color:#8bd6c7;font-size:12px}
+footer{display:grid;grid-template-columns:repeat(6,1fr);gap:7px;margin:15px 0 6px}
+footer button{grid-column:span 2;font-size:13px;padding:9px 2px}
+footer #duel,footer #relay{grid-column:span 3;color:#ffdfbd;border-color:#ffb67f66;background:#6732236b;font-size:14px}
+footer #relay{color:#a9f3e3;border-color:#85e3ce66;background:#21646242}
+#linkbox{gap:4px}
+.encore #match,.encore .scores,.encore #bells,.encore #handoff,.encore #replay,.encore #duel,.encore #auto{display:none!important}
+.encore footer{display:flex}
+.encore #left{color:#ffb499}.encore #right{color:#90eadc}
+.encore #left.on,.encore #right.on{color:#11162c}
+#status{margin-top:14px}#finish button{font-size:14px}
+#relay:hover,#duel:hover,footer button:hover{border-color:#ffb766}
+#device:before{content:'◉ ';font-size:11px}
+@media(min-width:821px){article{width:min(100%,calc((94svh - 105px)*1.333));justify-self:center}section{max-width:384px}#guide{font-size:clamp(13px,1.18vw,16px)}}
+@media(max-width:820px){main{display:flex;max-width:570px;gap:12px;padding:18px 0}h1{font-size:22px;letter-spacing:.1em}h2{font-size:17px;display:inline-block;margin:5px 0 2px 8px}
+#status{font-size:12px;margin:10px 0 4px}#guide{min-height:0;font-size:13px;margin:4px 0}#bells{margin-top:4px}#bells span{padding:3px 1px}#secret{font-size:12px}footer{margin-top:8px}#hardware{font-size:11px}nav button{min-height:44px}}
+@media(max-height:510px) and (orientation:landscape){main{display:grid;width:96vw;grid-template-columns:54% 42%;align-items:start}h2,#best,#bells,#secret,hr,#hardware{display:none}h1{display:block;font-size:24px;margin:2px 0}section{max-height:95svh;overflow:auto}article{width:min(100%,calc((96svh - 86px)*1.333));justify-self:center}nav button{min-height:34px;padding:6px 0}#status{margin-top:8px;font-size:11px;min-height:19px}}
+</style>
+<main><article><canvas width="320" height="240" aria-label="偷月猫游戏画面"></canvas><p id="status" aria-live="polite"></p>
+<nav><button id="left">← 左倾</button><button id="cover">按住遮光</button><button id="right">右倾 →</button></nav></article>
+<section><small id="name"></small><h1>偷月猫<span>姑苏</span></h1><h2 id="story"></h2><hr><p id="guide"></p>
+<div id="bells" aria-label="本局收集"><span>檐铃</span><span>水铃</span><span>影铃</span></div><p id="secret"></p><div class="scores"><label>挑战码 <input id="code" inputmode="numeric" maxlength="3" value="314"></label><button id="set">开局</button><span id="score"></span></div><p id="best"></p>
+<nav id="replay"><button data-ch="1">重回屋脊</button><button data-ch="2">再渡河</button><button data-ch="3">再入林</button></nav><div id="match" hidden><strong id="racer"></strong><p id="first"></p><p id="second"></p></div><div id="finish"><button hidden id="handoff">换人</button><button hidden id="card">保存月帖</button></div><footer><button id="duel">双人追影</button><button id="relay">双猫接月</button><button id="auto">看一遍</button><button id="reset">从头来</button><button id="sound">开启音效</button></footer><div id="linkbox"><button id="device">连接 Wio Terminal</button><button hidden id="report" style="margin-left:12px;padding:5px 9px;font-size:12px">导出输入记录</button><span hidden id="meters"><progress id="level" max="1023" value="0"></progress><span id="reading"></span><span id="checks" style="display:block;color:#94e1cc;font-size:12px"></span></span></div><p id="hardware">空格遮光，方向键移动。也可以直接按住画面。</p></section></main>
+<script>
+const canvas=document.querySelector('canvas'),el=id=>document.getElementById(id);
+const w = 320,
+  h = 240,
+  ctx = canvas.getContext('2d'),
+  { sin, cos, abs, round, PI, sqrt } = Math;
+let seed = 41293;
+function rnd(n = 1) {
+  seed = (Math.imul(1664525, seed) + 1013904223) >>> 0;
+  return (seed * n) / 4294967296;
+}
+const box = (x, y, w, h, c) => {
+  ctx.fillStyle = c;
+  ctx.fillRect(round(x), round(y), round(w), round(h));
+};
+function ell(x, y, a, b, c) {
+  ctx.fillStyle = c;
+  ctx.beginPath();
+  ctx.ellipse(round(x), round(y), a, b, 0, 0, 2 * PI);
+  ctx.fill();
+}
+function poly(p, c) {
+  ctx.fillStyle = c;
+  ctx.beginPath();
+  for (let i = 0; i < p.length; i += 2) ctx.lineTo(round(p[i]), round(p[i + 1]));
+  ctx.closePath();
+  ctx.fill();
+}
+function line(x, y, X, Y, c, r = 1) {
+  const n = Math.ceil(Math.max(abs(X - x), abs(Y - y))) || 1;
+  for (let i = 0; i <= n; i++) box(x + ((X - x) * i) / n, y + ((Y - y) * i) / n, r, r, c);
+}
+function glow(x, y, r, c) {
+  let g = ctx.createRadialGradient(x, y, 0, x, y, r);
+  g.addColorStop(0, c);
+  g.addColorStop(1, c.slice(0, 7) + '00');
+  box(x - r, y - r, r * 2, r * 2, g);
+}
+function grad(y, Y, ...colors) {
+  let g = ctx.createLinearGradient(0, y, 0, Y);
+  colors.forEach((c, i) => g.addColorStop(i / (colors.length - 1), c));
+  return g;
+}
+function roof(x, y, r, dark, edge) {
+  for (let i = -r; i <= r; i++) {
+    let q = abs(i / r),
+      u = y - 6 * (1 - q) + 3 * sin(PI * q) - Math.pow(q, 12) * 4;
+    box(x + i, u, 1, y + 4 - u, dark);
+    box(x + i, u, 1, 1, edge);
+    if (i % 4 == 0) box(x + i, y + 4, 2, 1, dark);
+  }
+}
+function tower(x, y, r, n, dark, edge) {
+  for (let j = 0; j < n; j++) {
+    let t = y - j * 13,
+      s = r - j * 2;
+    box(x - s * 0.67, t - 12, s * 1.34, 14, dark);
+    for (let i = x - s * 0.62; i < x + s * 0.62; i += 3) {
+      if (rnd() < 0.84) box(i, t - 7, 2, 5, rnd() < 0.45 ? '#ea8151' : '#ffcc79');
+    }
+    box(x - s * 0.77, t - 2, s * 1.54, 1, edge);
+    roof(x, t - 12, s, dark, edge);
+    if (j === n - 1) {
+      box(x - 1, t - 29, 2, 15, dark);
+      ell(x, t - 24, 2, 2, edge);
+      box(x, t - 31, 1, 3, '#ffd183');
+    }
+  }
+}
+function lantern(x, y, s = 1) {
+  let a = '#ff7851',
+    b = '#ffca77';
+  glow(x, y, 18 * s, '#f6533477');
+  box(x - 3 * s, y - 7 * s, 6 * s, 15 * s, '#412038');
+  ell(x, y, 6 * s, 6.4 * s, '#cd3436');
+  ell(x, y, 4.6 * s, 6 * s, a);
+  ell(x, y, 2.8 * s, 6 * s, b);
+  box(x - 2 * s, y - 4 * s, 1, 8 * s, '#fff4b0');
+  box(x - 2 * s, y + 7 * s, 4 * s, 1, b);
+  box(x - 1, y + 8 * s, 2, 5 * s, a);
+  box(x, y + 10 * s, 1, 5 * s, b);
+}
+function scenery() {
+  seed = 8675309;
+  box(0, 0, 320, 240, grad(0, 180, '#091530', '#143659', '#24718a', '#65aca9', '#f7b074'));
+  for (let i = 0; i < 185; i++) {
+    let x = rnd(320),
+      y = rnd(112);
+    box(x, y, 1, 1, rnd() < 0.8 ? '#67a9bf' : '#ffebc9');
+    if (i % 12 === 0) {
+      box(x - 1, y, 3, 1, '#ffcb93');
+      box(x, y - 1, 1, 3, '#fff4c6');
+    }
+  }
+  for (let i = 0; i < 18; i++) {
+    let x = rnd(360) - 20,
+      y = rnd(80) + 28;
+    for (let j = 0; j < 8; j++)
+      box(x + rnd(40) - 20, y + rnd(7), rnd(44) + 5, 1 + rnd(2), '#a4d6d518');
+  }
+  for (let k = 0; k < 3; k++)
+    for (let x = 0; x < 320; x++) {
+      let y =
+        96 +
+        18 * k +
+        18 * sin(x * 0.027 + k * 1.8) +
+        7 * cos(0.086 * x + k) +
+        3 * sin(x * 0.259) +
+        rnd(3);
+      box(x, y, 1, 170 - y, ['#356d84', '#2a536f', '#213b5b'][k]);
+      if (rnd() < 0.1) box(x, y - 3, 1, 6, '#31566b');
+    }
+  for (let k = 0; k < 2; k++)
+    for (let x = -4; x < 324; x += rnd(19) + 12) {
+      let y = 129 + 15 * k + rnd(12),
+        r = 10 + rnd(6);
+      box(x - r + 2, y, r * 2 - 4, 165 - y, k ? '#192b43' : '#29425c');
+      roof(x, y, r, '#142338', '#3b6172');
+      for (let i = 0; i < 9; i++) {
+        let a = x - r + 4 + rnd(r * 2 - 9),
+          b = y + 6 + rnd(12);
+        box(a, b, 2, 3, rnd() < 0.4 ? '#ffba71' : '#a45247');
+      }
+    }
+  tower(30, 155, 27, 4, '#16253e', '#6d8090');
+  tower(196, 151, 17, 4, '#1e3550', '#779697');
+  tower(306, 153, 30, 6, '#122137', '#6d7d8b');
+  box(0, 161, 320, 79, grad(161, 204, '#287c89', '#123956', '#0f1a35'));
+  for (let j = 0; j < 680; j++) {
+    let x = rnd(320),
+      y = rnd(35) + 161;
+    box(
+      x,
+      y,
+      1 + rnd(6),
+      1,
+      sin(x * 0.178) + sin(x * 0.74) > 1 && rnd() < 0.7 ? '#ffad5eac' : '#90dee338',
+    );
+  }
+  for (let i = 0; i < 102; i++) {
+    let x = 86 + i,
+      y = 159 - 12 * sin((i / 102) * PI);
+    box(x, y, 1, 5, '#102339');
+    box(x, y - 3, 1, 1, '#243854');
+    if (i % 5 == 0) box(x, y - 4, 1, 6, '#152636');
+    if (i % 19 === 0) lantern(x, y - 7, 0.42);
+  }
+  for (let k = 0; k < 2; k++) {
+    ctx.save();
+    if (k) {
+      ctx.translate(320, 0);
+      ctx.scale(-1, 1);
+    }
+    poly([0, 68, 6, 41, 19, 25, 47, 14, 57, 3, 42, 11, 17, 15, 0, 26], '#09152c');
+    line(8, 28, 50, 9, '#351e3c', 3);
+    line(36, 15, 74, 18, '#16192d', 2);
+    line(20, 22, 53, 33, '#12172f', 2);
+    line(14, 31, 14, 77, '#151524');
+    lantern(14, 79, 0.98);
+    line(39, 15, 39, 42, '#131528');
+    lantern(39, 47, 0.63);
+    for (let i = 0; i < 92; i++) {
+      let x = rnd(83),
+        y = rnd(32) - x * 0.3;
+      if (i > 54) {
+        x = rnd(57);
+        y = rnd(6) + 32 - x * 0.09;
+      }
+      for (let j = 0; j < 24; j++) {
+        let xx = x + rnd(15) - 7,
+          yy = y + rnd(10) - 6;
+        box(
+          xx,
+          yy,
+          1 + rnd(4),
+          1 + rnd(3),
+          ['#321935', '#61203f', '#ac3451', '#ee5a62', '#ff9c78'][
+            Math.min(4, Math.max(0, Math.floor((yy - y + 6) * 0.33 + rnd(2) - 1)))
+          ],
+        );
+      }
+    }
+    ctx.restore();
+  }
+}
+function tiles() {
+  for (let i = 0; i < 320; i++) {
+    let y = floorY(i);
+    box(i, y, 1, 240 - y, '#090d20');
+    box(i, y, 1, 4, '#476680');
+    box(i, y - 1, 1, 1, '#96c5c9');
+    box(i, y + 5, 1, 17, '#192235');
+    box(i, y + 24, 1, 2, '#753440');
+    box(i, y + 27, 1, 2, '#c36447');
+    if (i % 6 < 2) box(i, y + 6, 1, 16, '#2d4158');
+  }
+  for (let i = -2; i < 325; i += 9) {
+    let y = floorY(i);
+    ell(i, y + 3, 4.5, 4, '#0a1226');
+    ell(i, y + 2, 3, 3, '#334a5f');
+    ell(i, y + 2, 1.3, 1.3, '#10132a');
+    box(i - 2, y - 1, 4, 1, '#75a4af');
+    if (i % 27 == 7) box(i - 4, y + 28, 6, 16, '#522737');
+  }
+  seed = 612;
+  for (let j = 0; j < 68; j++) {
+    let x = rnd(320);
+    box(x, floorY(x) + rnd(6) - 1, rnd(3) + 1, 1, rnd() > 0.5 ? '#ea6b6d' : '#96354a');
+  }
+}
+function moon(x, y, r, t) {
+  glow(x, y, r * 2.6, '#ffbc5975');
+  glow(x, y, r * 1.5, '#ffde7580');
+  ell(x, y, r, r, '#ff9543');
+  ell(x, y - 1, r - 0.6, r - 0.5, grad(y - r, y + r, '#fffdda', '#ffeaa1', '#ffc666'));
+  ctx.save();
+  ctx.translate(round(x), round(y));
+  ctx.scale(r / 28, r / 28);
+  ctx.rotate(t);
+  for (let [u, v, s] of [
+    [-12, -15, 6],
+    [-4, -18, 3],
+    [12, 7, 7],
+    [17, -6, 4],
+    [3, 12, 4],
+    [-12, 17, 3],
+    [-19, -2, 2],
+  ])
+    ell(u, v, s, s, '#f3ac5057');
+  ctx.restore();
+  box(x - r * 0.67, y - r * 0.65, 3, 2, '#fffce0');
+}
+function kitty(x, y, t, mode, look, breed = 0, tailSide = 1) {
+  let win = mode === 'full',
+    shock = mode === 'caught',
+    d = win ? 1.7 * sin(t * 4) : shock ? -4 : sin(t * 3) * 1.6;
+  const fur = ['#101125', '#903c26', '#555167', '#512f3a', '#314566', '#281e32', '#773944'][breed],
+    rim = ['#616893', '#ffad60', '#ded7b1', '#f88965', '#7ddcd4', '#9d6a9e', '#e6b374'][breed],
+    orange = '#ffbd58';
+  ctx.save();
+  ctx.translate(round(x), round(y));
+  for (let i = 0; i < 43; i++) {
+    let u = tailSide * (17 + sin(i * 0.074) * 22),
+      v = -8 - i * 0.71 + 6 * sin(i * 0.15 + t * 4);
+    ell(u, v, 4.5, 4.5, fur);
+    if (i > 36) ell(u, v, 3.5, 3.5, orange);
+  }
+  ell(0, -14, 23, 24, rim);
+  ell(0, -13, 23, 24, fur);
+  if (win) {
+    glow(0, -13, 38, '#ffaf48ba');
+    moon(0, -12, 13, 0);
+  }
+  ctx.translate(0, round(d) - 36 - (win ? 10 : 0));
+  ctx.rotate(shock ? -0.17 : win ? 0.1 : -0.065 + 0.04 * sin(t * 2));
+  for (let k of [-1, 1]) {
+    ctx.save();
+    ctx.scale(k, 1);
+    poly([6, -14, 23, -27, 25, 3], rim);
+    poly([6, -12, 22, -25, 24, 3], fur);
+    poly([12, -13, 21, -21, 21, -8], '#db6262');
+    ctx.restore();
+  }
+  ell(0, 0, 26, 19, rim);
+  ell(0, 1, 26, 19, fur);
+  if (breed % 2) {
+    ell(0, 8, 9, 8, '#e6aa7a');
+    for (let j = -1; j <= 1; j++) line(6 * j, -16, 4 * j, -10, '#ee9d60', 2);
+  } else if (breed) {
+    poly([-8, -18, 8, -18, 0, -7], '#f8dbbe');
+    ell(0, 8, 10, 8, '#ba7e68');
+  }
+  for (let k of [-1, 1]) {
+    let u = k * 11,
+      v = 1;
+    if ((win && (!breed || sin(t * 2) < 0.46)) || (!shock && t % 4 < 0.12)) {
+      line(u - 5, 1, u, -2, orange, 2);
+      line(u, -2, u + 4, 1, orange, 2);
+    } else {
+      ell(u, v, 7, shock ? 9 : 6, shock ? '#fffcdd' : '#ffd16c');
+      ell(u + look, v - 1, shock ? 2 : 3, 5, fur);
+      box(u + look - 1, v - 4, 2, 2, '#fff9ce');
+    }
+    for (let j = 0; j < 2; j++) line(k * 18, 7 + j * 3, k * 30, 5 + j * 6, '#dda29a');
+    box(k * 16 - 2, 8, 5, 2, '#b74b55');
+  }
+  poly([-2, 5, 3, 5, 0, 8], '#fc9294');
+  if (shock || mode === 'ready') ell(0, 12, shock ? 3 : 6, shock ? 4 : 5, '#9a354b');
+  else {
+    line(-5, 9, -2, 11, '#ffd8a0');
+    line(-2, 11, 0, 9, '#ffd8a0');
+    line(0, 9, 3, 11, '#ffd8a0');
+    line(3, 11, 5, 9, '#ffd8a0');
+  }
+  box(-13, 18, 26, 3, '#ca3e39');
+  ell(0, 22, 3, 3, '#ffbb46');
+  box(0, 22, 1, 2, '#764032');
+  ctx.restore();
+  for (let i of [-1, 1]) {
+    ell(x + i * 15, y, 7, 5, fur);
+    for (let j = -1; j <= 1; j++) box(x + i * 15 + j * 3, y + 2, 2, 1, '#977681');
+  }
+}
+const floorY = (x) => 182 + 12 * Math.sin((Math.PI * x) / 305) - 5 * Math.exp(-x / 12);
+const clamp = (x, a, b) => Math.max(a, Math.min(x, b));
+const endings = ['keep', 'return', 'share'];
+class Night {
+  constructor(code = 314) {
+    this.code = code;
+    this.total = 0;
+    this.fails = 0;
+    this.bells = [false, false, false];
+    this.splits = [];
+    this.waitRelease = false;
+    this.retry = false;
+    this.spent = false;
+    this.chapter(1);
+  }
+  chapter(n) {
+    this.n = n;
+    this.t = 0;
+    this.age = 0;
+    this.x = n === 1 ? 85 : n === 2 ? 45 : 29;
+    this.y = 63;
+    this.v = this.dy = 0;
+    this.count = this.charge = 0;
+    this.cover = false;
+    this.mode = 'play';
+    this.fx = [];
+    this.active = false;
+    this.phase = ((this.code % 7) - 3) * 0.085;
+    this.perfect = 0;
+    this.gong = false;
+    this.dash = 0;
+    this.unlocked = false;
+    this.toss = 0;
+    this.chime = -99;
+    this.bird = -99;
+    this.grace = 0;
+    this.tick0 = this.total;
+    this.miss = 0;
+    this.lure = 0;
+    this.spin = 0;
+    this.face = 1;
+    this.flick = 0;
+    this.ward = false;
+  }
+  get lamp() {
+    return 156 + 46 * Math.sin(1.65 * this.t + this.phase);
+  }
+  get target() {
+    return (
+      [99, 224, 160][Math.min(2, this.count)] +
+      ((this.code % 9) - 4) * 1.65 +
+      (this.count === 2 ? 16 * Math.sin(this.t * 1.37 + this.phase) : 0)
+    );
+  }
+  get reflection() {
+    return 2 * this.target - this.x;
+  }
+  get gate() {
+    return 139 + ((((this.code / 10) | 0) % 5) - 2) * 2;
+  }
+  get sweet() {
+    return 44 + ((((this.code / 100) | 0) + this.count * 7) % 13);
+  }
+  get mark() {
+    return 201 + ((this.code % 5) - 2) * 2;
+  }
+  get beams() {
+    return [85, 166, 241].map((x, i) => {
+      let clock = (this.t + this.phase + 1.2 * i + 3) % 3;
+      return { x, clock, lit: i === 2 || clock < 1.76, keeper: i === 2 };
+    });
+  }
+  get all() {
+    return this.bells.every(Boolean);
+  }
+  burst(x, y, col = '#ffd477') {
+    this.fx.push({ x, y, t: this.t, col });
+  }
+  change(state) {
+    this.mode = state;
+    this.age = 0;
+  }
+  bell() {
+    if (this.bells[this.n - 1]) return;
+    this.bells[this.n - 1] = true;
+    this.chime = this.t;
+    [784, 988, 1318].forEach((f, i) => tone(f, 0.37, i * 0.09));
+    this.burst(this.x, 155, '#8affee');
+  }
+  lose() {
+    this.fails++;
+    if (this.n === 3 && !this.spent && this.bells.slice(0, 2).some(Boolean)) {
+      this.unlocked = false;
+      this.change('bargain');
+      tone(220, 0.4);
+      return;
+    }
+    this.change('caught');
+    this.burst(this.x, this.n === 1 ? this.y : 170, '#ff6657');
+    tone(185, 0.18);
+    tone(110, 0.28, 0.12);
+  }
+  pass() {
+    this.splits[this.n - 1] = this.total;
+    this.cover = false;
+    this.change(this.n === 3 ? 'choice' : 'clear');
+    this.burst(this.x, 163);
+    [523, 659, 784, 1046].forEach((f, i) => tone(f, 0.33, i * 0.115));
+  }
+  tick(c, d) {
+    c = !!c;
+    if (this.waitRelease) {
+      if (!c && !d) this.waitRelease = false;
+      return;
+    }
+    if (!this.active && (c || d)) this.active = true;
+    this.age += 1 / 60;
+    if (this.active) this.t += 1 / 60;
+    this.fx = this.fx.filter((p) => this.t - p.t < 0.65);
+    if (this.mode === 'bargain') {
+      if (!c && !d) this.unlocked = true;
+      if (this.unlocked && d) {
+        if (d < 0) {
+          this.chapter(3);
+          this.waitRelease = true;
+          return;
+        }
+        this.spent = true;
+        this.bells[this.bells[0] ? 0 : 1] = false;
+        this.cover = false;
+        this.charge = this.dash = 0;
+        const lamp = this.beams.find((b) => Math.abs(b.x - this.x) < 21);
+        this.x = lamp.x + 27;
+        this.ward = true;
+        this.face = 1;
+        this.change('play');
+        this.burst(this.x, 161, '#ffe577');
+        tone(787, 0.33);
+        this.waitRelease = true;
+      }
+      return;
+    }
+    if (this.mode === 'caught') {
+      if (this.age > 1.05) {
+        this.chapter(this.n);
+        this.waitRelease = !!(c || d);
+      }
+      return;
+    }
+    if (this.mode === 'clear') {
+      if (this.age > 2.75) {
+        this.chapter(this.n + 1);
+        this.waitRelease = !!(c || d);
+      }
+      return;
+    }
+    if (this.mode === 'choice') {
+      if (this.age > 0.5 && !d && !c) this.unlocked = true;
+      if (this.unlocked && (d || (c && this.all))) {
+        this.change(c && this.all ? 'share' : d < 0 ? 'return' : 'keep');
+        [523, 784, 988, 1046, 1568].forEach((f, i) => tone(f, 0.6, i * 0.16));
+      }
+      return;
+    }
+    if (this.mode !== 'play' || !this.active) return;
+    this.total++;
+    const released = this.cover && !c;
+    this.cover = c;
+    this.dir = d;
+    if (d) this.face = d;
+    if (this.miss) this.miss--;
+    if (this.n === 1) this.roof(c, d, released);
+    if (this.n === 2) this.boat(c, d, released);
+    if (this.n === 3) this.grove(c, this.flick || d, released);
+    this.flick = 0;
+  }
+  roof(c, d, released) {
+    if (this.toss > 0) {
+      this.toss--;
+      let p = 1 - this.toss / 75;
+      this.x = this.takeoff + (85 - this.takeoff) * p;
+      this.y = 174 - 111 * p - 66 * Math.sin(p * Math.PI);
+      if (!this.toss) {
+        this.t = 0;
+        this.fx = [];
+        this.chime = -99;
+        this.bird = -99;
+        this.v = this.dy = 0;
+      }
+      return;
+    }
+    // The crane catches the moon. Keep the original phase until the shield ends.
+    if (this.grace > 0 && c) {
+      this.grace--;
+      this.t -= 1 / 60;
+      return;
+    }
+    if (this.grace > 0) {
+      this.grace = 0;
+      this.burst(this.x, this.y, '#80e4de');
+    }
+    if (!c) {
+      if (released) tone(392, 0.18);
+      this.v = this.dy = 0;
+      this.y += (63 - this.y) * 0.19;
+      return;
+    }
+    this.v = clamp(this.v * 0.955 + d * 0.112, -2.15, 2.15);
+    this.x = clamp(this.x + this.v, 24, this.gong ? 251 : this.gate + 9);
+    this.dy += 0.159;
+    this.y += this.dy;
+    this.spin += this.v * 0.065;
+    const ground = floorY(this.x) - 12;
+    if (this.y > ground) {
+      this.y = ground;
+      if (this.dy > 2) {
+        this.dy *= -0.26;
+        this.burst(this.x, this.y + 10);
+        tone(330, 0.1);
+      } else this.dy = 0;
+    }
+    if (this.x < 49 && this.y > 157 && !this.bells[0]) {
+      this.bell();
+      this.toss = 75;
+      this.takeoff = this.x;
+      return;
+    }
+    if (this.y > 110 && Math.abs(this.x - this.lamp) < 20) return this.lose();
+    if (this.y > 158 && Math.abs(this.x - this.gate) < 12 && !this.gong) {
+      this.gong = true;
+      this.grace = 42;
+      this.bird = this.t;
+      this.burst(this.x, 171);
+      tone(698, 0.5);
+      tone(1046, 0.45, 0.09);
+    }
+    if (this.x > 232 && this.y > 146 && this.gong) this.pass();
+  }
+  boat(c, d, released) {
+    if (this.lure > 0) {
+      this.lure--;
+      return;
+    }
+    if (this.charge === 0) {
+      this.v = clamp(this.v * 0.87 + d * 0.196, -1.5, 1.5);
+      this.x = clamp(this.x + this.v, 29, 289);
+      if (c && Math.abs(this.x - this.target) < 10) {
+        this.charge = 1;
+        this.v = 0;
+        this.miss = 0;
+        tone(392, 0.21);
+      }
+      return;
+    }
+    this.x += (this.target - this.x) * 0.24;
+    if (c) {
+      this.charge++;
+      if (this.charge === this.sweet - 12) tone(740, 0.22);
+    }
+    if (released || this.charge > this.sweet + 13) {
+      const e = Math.abs(this.charge - this.sweet);
+      if (released && e <= 13) {
+        this.lastPerfect = e <= 6;
+        if (this.lastPerfect) this.perfect++;
+        this.burst(this.x, 166);
+        tone(523 + this.count * 131, 0.32);
+        this.count++;
+        if (this.count === 3) {
+          if (this.perfect >= 2) this.bell();
+          this.pass();
+        } else this.lure = 56;
+      } else {
+        this.miss = 65;
+        this.early = this.charge < this.sweet;
+        this.lure = 22;
+        this.fails++;
+        tone(147, 0.24);
+      }
+      this.charge = 0;
+    }
+  }
+  grove(c, d, released) {
+    if (this.dash) {
+      this.dash--;
+      const p = 1 - this.dash / 38;
+      this.x = clamp(this.origin + this.side * 80 * p, 22, 291);
+      this.y = 182 - 60 * Math.sin(Math.PI * p);
+      if (!this.dash) {
+        this.burst(this.x, 180);
+        if (Math.abs(this.origin - this.mark) <= 7 && this.side > 0) this.bell();
+        if (this.beams.some((b) => b.lit && Math.abs(this.x - b.x) < 21)) return this.lose();
+      }
+    } else if (c) {
+      if (this.charge < 46) this.charge++;
+      if (this.charge === 34) tone(880, 0.25);
+    } else {
+      if (released && this.charge >= 34 && d) {
+        this.origin = this.x;
+        this.side = d;
+        this.dash = 38;
+        this.charge = 0;
+        tone(440, 0.15);
+        tone(880, 0.19, 0.08);
+        return;
+      }
+      this.charge = 0;
+      this.x = clamp(this.x + 1.22 * d, 22, 291);
+      if (this.beams.some((b) => b.lit && Math.abs(this.x - b.x) < 21)) return this.lose();
+    }
+    if (!this.dash && this.x >= 272) this.pass();
+  }
+  guide(secret = true, ending = 'share') {
+    if (this.waitRelease) return [false, 0];
+    if (this.mode === 'bargain') return [false, this.unlocked ? -1 : 0];
+    if (this.mode === 'choice')
+      return this.age < 1.18
+        ? [false, 0]
+        : [
+            ending === 'share' && this.all,
+            ending === 'keep' ? 1 : ending === 'share' && this.all ? 0 : -1,
+          ];
+    if (this.mode !== 'play' || this.toss) return [false, 0];
+    if (this.n === 1) {
+      if (secret && !this.bells[0]) return [true, -1];
+      const go = this.grace > 0 ? this.grace > 12 : (this.t < 0.81 && !this.gong) || this.t > 2.19;
+      return [go, go ? 1 : 0];
+    }
+    if (this.n === 2) {
+      if (this.lure) return [false, 0];
+      if (this.charge) return [this.charge < this.sweet + (secret ? 0 : 10), 0];
+      let err = this.target - this.x - this.v * 6.7;
+      return [Math.abs(this.x - this.target) < 7, Math.abs(err) < 1 ? 0 : Math.sign(err)];
+    }
+    if (this.dash) return [false, 0];
+    let p = this.x < 105 ? 39 : this.x < 188 ? 119 : secret ? this.mark : 211;
+    if (this.x < p - 0.75) return [false, 1];
+    return this.charge >= 37 ? [false, 1] : [true, 1];
+  }
+}
+function readWio(s) {
+  const m = /^MC1,([0-3]),([01]),(-?1|0),(\d{1,4})$/.exec(s.trim());
+  if (!m || +m[4] > 1023) return null;
+  return { state: +m[1], cover: m[2] === '1', axis: +m[3], light: +m[4] };
+}
+
+if (typeof module !== 'undefined') module.exports = { Night, readWio };
+function cache(draw) {
+  ctx.clearRect(0, 0, w, h);
+  draw();
+  const c = document.createElement('canvas');
+  c.width = w;
+  c.height = h;
+  c.getContext('2d').drawImage(canvas, 0, 0);
+  return c;
+}
+function river() {
+  seed = 3012;
+  box(0, 0, w, h, grad(0, 150, '#160f32', '#4e3965', '#d37568', '#ffbe85'));
+  glow(225, 78, 100, '#ffa1479d');
+  for (let i = 0; i < 170; i++) box(rnd(320), rnd(85), 1, 1, '#fffadfa1');
+  for (let i = 0; i < 3; i++)
+    for (let x = 0; x < 320; x++) {
+      let j = 75 + i * 18 + 16 * sin(x * 0.047 + i) + 7 * cos(x * 0.13 + i) + rnd(3);
+      box(x, j, 1, 150 - j, ['#944c66', '#563457', '#2e2444'][i]);
+    }
+  for (let x = 9; x < 340; x += 25) tower(x, 142, 17, 1 + ~~rnd(3), '#231936', '#6d4253');
+  tower(161, 142, 26, 6, '#211c38', '#a26760');
+  for (let x = 0; x < 320; x++) {
+    let q = Math.min(abs(x - 103), abs(x - 226)) / 53,
+      y = 96 + 15 * Math.min(q, 1) ** 2;
+    let lo = 148 - 40 * sqrt(Math.max(0, 1 - q * q));
+    box(x, y, 1, lo - y, '#19172d');
+    box(x, y, 1, 2, '#f6a86e');
+    box(x, y - 6, 1, 1, '#532944');
+    if (!(x % 9)) box(x, y - 9, 2, 10, '#251933');
+    box(x, lo - 3, 1, 2, '#b46750');
+  }
+  for (let x = 4; x < w; x += 30) lantern(x, 82 + 14 * sin(((x - 165) * PI) / 123) ** 2, 0.63);
+  const mirror = document.createElement('canvas');
+  mirror.width = w;
+  mirror.height = h;
+  mirror.getContext('2d').drawImage(canvas, 0, 0);
+  box(0, 146, w, 94, grad(146, 240, '#804761', '#2b2447', '#0c122a'));
+  ctx.globalAlpha = 0.52;
+  for (let y = 146; y < h; y++)
+    ctx.drawImage(mirror, 0, Math.max(1, 144 - (y - 146)), 320, 1, round(rnd(5) - 2), y, 320, 1);
+  ctx.globalAlpha = 1;
+  for (let i = 0; i < 600; i++)
+    box(rnd(320), 146 + rnd(94), rnd(10) + 1, 1, i % 6 ? '#db8da337' : '#ffb36799');
+}
+function night() {
+  seed = 484;
+  box(0, 0, w, h, grad(0, 191, '#060c20', '#192948', '#177273'));
+  for (let i = 0; i < 244; i++) box(rnd(320), rnd(150), 1, 1, '#a2efdc99');
+  for (let k = 0; k < 3; k++)
+    for (let j = 0; j < 13; j++) {
+      let x = rnd(330),
+        base = 180,
+        top = rnd(87) + 10 + 25 * k;
+      let c = ['#183452', '#132943', '#0a1931'][k];
+      line(x, base, x, top, c, 3);
+      for (let y = top; y < 170; y += 9) {
+        let a = (y - top) * 0.34 + 3 + rnd(6);
+        poly([x - a, y + 16, x, y - 9, x + a, y + 16, x, y + 12], c);
+      }
+    }
+  for (let x = 0; x < 320; x++) {
+    let y = 183 + sin(x * 0.143) * 1.8;
+    box(x, y, 1, 70, '#081023');
+    box(x, y, 1, 4, '#206369');
+    box(x, y - 1, 1, 1, '#83cab0');
+    if (x % 14 === 0) box(x, y + 3, 2, 9, '#0e3443');
+  }
+  for (let k = 0; k < 2; k++) {
+    ctx.save();
+    if (k) {
+      ctx.translate(320, 0);
+      ctx.scale(-1, 1);
+    }
+    poly([0, 0, 65, 0, 49, 14, 23, 49, 17, 94, 21, 155, 44, 190, 0, 203], '#060f21');
+    for (let i = 0; i < 200; i++) {
+      let x = rnd(103),
+        y = 3 + rnd(48) - 0.38 * x;
+      ell(x, y, 1 + rnd(5), 1 + rnd(3), ['#091631', '#0b2936', '#186157', '#459680'][i % 4]);
+    }
+    ctx.restore();
+  }
+  for (let i = 0; i < 280; i++) {
+    let x = rnd(320),
+      y = rnd(45) + 202;
+    line(x, y, x + rnd(19) - 9, y - rnd(15), '#0d3540');
+    if (i % 13 === 0) ell(x, y - 8, 2, 2, '#d86255');
+  }
+}
+const back = [null, cache(scenery), cache(river), cache(night)],
+  edge = cache(tiles);
+function cat(x, y, s, t, pose, look = 0) {
+  ctx.save();
+  ctx.translate(round(x), round(y));
+  ctx.scale(s, s);
+  kitty(0, 0, t, pose, look);
+  ctx.restore();
+}
+function ring(x, y, r, frac, c) {
+  ctx.strokeStyle = c;
+  ctx.lineWidth = 2;
+  ctx.beginPath();
+  ctx.arc(x, y, r, -PI / 2, -PI / 2 + frac * 2 * PI);
+  ctx.stroke();
+}
+function eye(x, y, hit, lit, t) {
+  line(x, 0, x, y, '#120f22', 1);
+  if (lit) {
+    poly(
+      [x - 4, y, x + 4, y, x + 23, 188, x - 23, 188],
+      grad(y, 187, '#ffb951c4', hit ? '#f83628c4' : '#ff974750'),
+    );
+    ell(x, 187, 22, 3, '#ffce7285');
+    lantern(x, y, 1.6);
+    ell(x, y, 7, 4, '#fff0bd');
+    ell(x + cos(t * 1.65) * 3, y, 2.5, 4, '#301027');
+  } else {
+    ell(x, y, 10, 11, '#203546');
+    line(x - 5, y, x, y + 2, '#81cbc4');
+    line(x, y + 2, x + 5, y, '#81cbc4');
+  }
+  if (hit) {
+    box(x - 1, y - 27, 3, 8, '#ffd77b');
+    box(x - 1, y - 17, 3, 2, '#ffd77b');
+  }
+}
+const tau = 2 * PI;
+function sprite(x, y, s, rot, draw) {
+  ctx.save();
+  ctx.translate(round(x), round(y));
+  ctx.scale(s, s);
+  ctx.rotate(rot);
+  draw();
+  ctx.restore();
+}
+function spark(x, y, size, col = '#fff2b8') {
+  line(x - size, y, x + size, y, col);
+  line(x, y - size - 1, x, y + size + 1, col);
+  box(x, y, 1, 1, '#fff');
+}
+function bell(x, y, t, s = 1) {
+  glow(x, y, 17 * s, '#ffb339a6');
+  sprite(x, y, s, 0.23 * sin(3 * t), () => {
+    ell(0, -6, 2, 3, '#ffe497');
+    ell(0, 0, 6, 6, '#7b3642');
+    ell(0, -1, 5.6, 5.4, '#ff972a');
+    ell(-1, -2, 4, 3, '#ffe694');
+    box(-6, 0, 12, 1, '#b05125');
+    box(-6, 1, 12, 1, '#ffef94');
+    box(0, 3, 1, 3, '#673242');
+    ell(0, 4, 1, 1, '#673242');
+    box(-2, 6, 4, 2, '#ef454a');
+    line(-1, 7, -3, 12, '#ff5c45', 2);
+    line(1, 7, 3, 11, '#ff9559');
+    box(-3, -4, 3, 2, '#fff');
+  });
+}
+function crane(x, y, s, t, dir = 1) {
+  const q = sin(t * 10);
+  sprite(x, y, s, -0.13, () => {
+    ctx.scale(dir, 1);
+    poly([-14, -3, -3, 0, 0, 4], '#e5a66b');
+    poly([-6, 1, -18, -12 * q - 5, 5, 0], '#ffbd95');
+    poly([-9, 0, 4, -3, 10, -11, 6, 2, 0, 5], '#fff6d2');
+    poly([10, -11, 15, -8, 10, -8], '#ff7132');
+    poly([4, 1, -3, 2, -16, -14 * q + 1], '#fffbea');
+    poly([3, 1, -6, -14 * q, -16, -14 * q + 1], '#ffd084');
+    line(-7, 0, 1, 4, '#ef6750');
+  });
+}
+function koi(x, y, s, angle, t) {
+  sprite(x, y, s, angle, () => {
+    const f = sin(8 * t);
+    glow(0, 1, 43, '#ff974569');
+    poly(
+      [
+        -17,
+        0,
+        -31,
+        -12 + 4 * f,
+        -39,
+        -10 + 4 * f,
+        -32,
+        -5,
+        -25,
+        1,
+        -37,
+        9,
+        -39,
+        13,
+        -28,
+        11 + f * 4,
+      ],
+      '#ffb661',
+    );
+    poly([-18, 1, -36, -9 + 4 * f, -25, 1, -37, 11 + f * 4], '#f65b39');
+    poly([-12, -6, -19, -15, -8, -13, 6, -7], '#f67440');
+    for (let i = -23; i < 21; i++) {
+      let r = 10 * sqrt(1 - (i + 1) ** 2 / 484) * (0.85 + i * 0.011),
+        k = f * Math.max(0, -i - 10) * 0.24;
+      box(i, k - r, 2, 2 * r, grad(k - r, k + r, '#ffaf59', '#ffefb4', '#fff7d4', '#ef9963'));
+      if ((i + 8) ** 2 + (r - 5) ** 2 < 31 || (i > 6 && i < 16))
+        box(i, k - r, 2, Math.max(1, r * 0.85 + 2 * sin(i * 0.45)), '#e84427');
+      if (i % 3 === 0 && i < 10)
+        for (let j = 1; j < r; j += 4) {
+          box(i, j - 1, 1, 1, '#f1934988');
+          box(i + 1, j, 1, 1, '#fffbe0');
+        }
+    }
+    poly([7, 4, -4, 14, -11, 12, 0, 4], '#ff8e4b');
+    line(5, 4, -7, 12, '#ffda99');
+    ell(13, -2, 3, 3, '#ffce53');
+    ell(14, -2, 2, 2, '#26132a');
+    box(14, -3, 1, 1, '#fff');
+    line(18, 3, 26, 4 + f * 2, '#ffce89');
+    line(26, 4 + f * 2, 28, 2 + f * 2, '#ffeb9a');
+  });
+}
+function blossom(x, y, s, t) {
+  glow(x, y, 14 * s, '#fb485e45');
+  sprite(x, y, s, 0.3 * sin(t), () => {
+    for (let i = 0; i < 5; i++) {
+      ctx.rotate(tau / 5);
+      ell(0, -3, 2.5, 3.8, '#cb395e');
+      ell(-0.6, -3, 1.7, 3, '#ff8181');
+      box(-1, -6, 2, 1, '#ffd1a9');
+    }
+    ell(0, 0, 1.8, 1.8, '#ffc367');
+    box(0, -1, 1, 1, '#fff');
+  });
+}
+function meteor(x, y, k) {
+  for (let i = 0; i < 18; i++)
+    box(x + i * 1.5, y - i * 0.63, 2, 1, 'rgba(255,225,178,' + (1 - i / 18) * 0.8 + ')');
+  spark(x, y, k);
+}
+function ripples(x, y, t, col) {
+  for (let i = 0; i < 3; i++) {
+    let f = (t * 0.9 + i / 3) % 1;
+    ctx.save();
+    ctx.globalAlpha = 0.78 * (1 - f);
+    ctx.strokeStyle = col;
+    ctx.lineWidth = 1;
+    ctx.beginPath();
+    ctx.ellipse(x, y, f * 46, f * 6, 0, 0, tau);
+    ctx.stroke();
+    ctx.restore();
+  }
+}
+function veil(x, y, k) {
+  ctx.save();
+  ctx.globalAlpha = clamp(k, 0, 1);
+  for (let i = 0; i < 9; i++) glow(x + 17 * i, y + sin(i) * 8, 27, '#65ceeb22');
+  ctx.restore();
+}
+function sceneOne(g, T) {
+  const { x, y, t, age } = g,
+    win = g.mode === 'clear',
+    hit = g.mode === 'caught';
+  if (g.cover && !win) box(0, 0, 320, 240, '#02082055');
+  if (T % 6 < 1.65) meteor(266 - (T % 6) * 109, 17 + (T % 6) * 42, 1);
+  for (let i = 0; i < 8; i++)
+    blossom(
+      i < 4 ? 9 + i * 16 : 313 - (i - 4) * 17,
+      9 + (i % 3) * 10,
+      0.59 + (i % 3) * 0.18,
+      T + i,
+    );
+  if (!win) {
+    if (g.cover)
+      for (let i = 1; i < 8; i++) {
+        ctx.globalAlpha = 0.19 - i * 0.021;
+        ell(x - g.v * i * 1.4, y - g.dy * i * 1.45, 12 - i, 12 - i, '#ffb456');
+      }
+    ctx.globalAlpha = 1;
+    moon(x, hit ? y - 50 * age : y, 12 + 16 * clamp((171 - y) / 108, 0, 1), g.spin);
+    if (!g.cover || g.toss)
+      for (let k = 0; k < 14; k++)
+        box(x - 12 + sin(T * 3 + k) * 6, 162 + k * 2, 13 + rnd(14), 1, '#ffd978a6');
+  }
+  ctx.drawImage(edge, 0, 0);
+  if (!g.gong && !win) {
+    let z = g.gate;
+    ell(z, 193, 14, 3, '#f39639');
+    glow(z, 182, 22, '#ffcb405a');
+    for (let i = 0; i < 2; i++)
+      (line(z - 5, 169 + i * 5, z, 172 + i * 5, '#fff0a9'),
+        line(z, 172 + i * 5, z + 5, 169 + i * 5, '#fff0a9'));
+    crane(z, 186, 0.55, T * 0.3);
+  }
+  if (!g.bells[0]) bell(37, 164 + 2 * sin(T * 3), T);
+  if (g.toss) {
+    crane(x - 1, y - 22, 1.5, T);
+    for (let i = 0; i < 14; i++) spark(x - 8 - rnd(27), y + rnd(29), 0.5);
+  }
+  if (!win) eye(g.lamp, 101 + sin(T * 3) * 3, hit, true, t);
+  if (g.grace) {
+    const f = 1 - g.grace / 42;
+    glow(x, y - 11, 37, '#8bfff189');
+    ring(x, y, 19, 1 - f, '#99ffe6');
+    crane(x - 2, y - 24 - 7 * sin(f * PI), 1.24, T);
+    for (let j = 0; j < 9; j++) {
+      let a = (j * tau) / 9 + f;
+      spark(x + cos(a) * 26, y + sin(a) * 22, 1, '#98ffee');
+    }
+    for (let i = 0; i < 3; i++) {
+      let yy = 116 - i * 9 + sin(T * 6) * 2;
+      line(x - 6, yy, x, yy - 5, '#bcfff4', 2);
+      line(x, yy - 5, x + 6, yy, '#bcfff4', 2);
+    }
+  }
+  if (!g.grace && g.gong && t - g.bird < 3.7) {
+    for (let i = 0; i < 7; i++) {
+      let f = (t - g.bird - i * 0.126) / 2.45;
+      if (f < 0 || f >= 1) continue;
+      crane(
+        g.gate + f * (i % 2 ? 216 : -187) + sin(8 * f + i) * 7,
+        180 - f * 168 - 51 * sin(f * PI),
+        0.33 + 0.56 * sin(f * PI),
+        T + i,
+        i % 2 ? 1 : -1,
+      );
+    }
+  }
+  if (win) {
+    let p = clamp(age / 0.6, 0, 1);
+    if (p < 0.8) moon(x + (260 - x) * p, 163 - p * 29, 12 - p * 8, age);
+    for (let j = 0; j < 3; j++)
+      for (let i = 0; i < 24; i++) {
+        let z = age - 0.4 - j * 0.43;
+        if (z < 0 || z > 1.22) continue;
+        let a = (i * tau) / 24,
+          r = (1 - Math.exp(-z * 3)) * (18 + 8 * (i % 3));
+        box(
+          [168, 82, 224][j] + r * cos(a),
+          [54, 85, 53][j] + r * sin(a) + z * z * 17,
+          2,
+          2,
+          ['#fff6b1', '#ff8670', '#80f8f1'][j],
+        );
+      }
+  }
+  const leap = win ? sin(clamp(age / 0.54, 0, 1) * PI) : 0;
+  let pawX = 266 - 23 * leap;
+  if (!win && !hit) {
+    const reach = clamp((x - 150) / 65, 0, 1);
+    if (reach > 0) {
+      const u = pawX - 20 - 14 * reach,
+        v = floorY(266) - 15 - 10 * reach;
+      ell(u + 4, v + 3, 11, 6, '#111325');
+      ell(u, v, 6, 6, '#24223b');
+      ell(u, v + 1, 3, 2, '#e48890');
+      for (let i = -1; i <= 1; i++) ell(u + i * 3, v - 3 + abs(i), 1, 1, '#ffbb9b');
+    }
+  }
+  cat(
+    pawX,
+    floorY(266) - 2 - 19 * leap,
+    1,
+    T,
+    win && age > 0.36 ? 'full' : hit ? 'caught' : x > 188 ? 'ready' : '',
+    -2,
+  );
+}
+function sceneTwo(g, T) {
+  const { x, charge, count, lure, age } = g,
+    win = g.mode === 'clear';
+  for (let j = 0; j < 88; j += 2) {
+    let u = round((1 + j * 0.046) * sin(j * 1.4 + T * 4) + 1.2 * sin(T + j * 0.5));
+    ctx.drawImage(back[2], 0, 146 + j, 320, 2, u, 146 + j, 320, 2);
+  }
+  for (let i = 0; i < 17; i++) {
+    let a = 14 + i * 18.4,
+      b = 209 + 10 * sin(i * 4 + T);
+    glow(a, b, 9, '#ff731f7c');
+    ell(a, b, 5, 2, '#ee8068');
+    ell(a, b - 2, 2, 3, '#ffe387');
+  }
+  for (let i = 0; i < 18; i++) {
+    let b = 148 - ((T * (5 + (i % 3)) + i * 41) % 162);
+    lantern((i * 83 + sin(T + i) * 8) % 320, b, 0.28 + (i % 3) * 0.083);
+  }
+  for (let i = 0; i < 2; i++) if (count > i) lantern([103, 226][i], 125, 0.85);
+  if (!win && !lure) {
+    const p = g.target,
+      r = clamp(g.reflection, 16, 304);
+    glow(r, 180, 31, '#ffbb587d');
+    for (let j = -12; j <= 12; j++) {
+      let k = sqrt(144 - j * j);
+      box(r - k + sin(T * 5 + j) * 2, 180 + j, k * 2, 1, j % 4 ? '#ffdf89' : '#ef8c42');
+    }
+    ripples(r, 184, T, '#ffe68e');
+    ring(p, 171, 22, 1, '#ffeab388');
+    spark(p, 144, 2);
+  }
+  if ((lure && !g.miss) || win) {
+    let p = clamp(win ? age / 2 : 1 - lure / 56, 0, 1);
+    if (p < 1) {
+      const a = win ? 29 + 271 * p : count === 1 ? 103 + 125 * p : 224 - 64 * p;
+      const b = 176 - (win ? 115 : 82) * sin(p * PI);
+      let rot = Math.atan2(-(win ? 115 : 82) * PI * cos(p * PI), win ? 271 : 121);
+      for (let i = 0; i < 16; i++) spark(a - 30 + rnd(60), b + 8 + rnd(27), 0.4);
+      ctx.save();
+      ctx.translate(a, b);
+      if (count === 2) ctx.scale(-1, 1);
+      koi(0, 0, win ? 1.8 : 0.94, rot, T);
+      ctx.restore();
+    }
+    if (win && age > 1.45)
+      for (let i = 0; i < 10; i++)
+        crane((i * 67) % 320, 195 - (age - 1.45) * 143 + i * 6, 0.46, T + i, i % 2 ? 1 : -1);
+  }
+  let b = 166 + sin(T * 4) * 1.7;
+  line(x + 15, b - 38, x + 26, b + 22, '#482033', 2);
+  cat(x, b, 0.54, T, g.miss ? 'caught' : charge ? 'ready' : 'full', Math.sign(g.target - x) * 2);
+  poly([x - 28, b - 4, x - 17, b + 8, x + 17, b + 8, x + 28, b - 4, x, b], '#27162e');
+  line(x - 24, b, x + 24, b, '#f6934e', 2);
+  lantern(x - 20, b - 9, 0.53);
+  ripples(x, b + 10, T, '#efc181');
+  for (let i = 0; i < 8; i++)
+    box(x - 17 + sin(i + T * 3) * 5, b + 10 + i, 29 - i * 3, 1, '#ffb25788');
+  if (charge) {
+    let s = g.sweet,
+      at = charge / (s + 14);
+    let z = clamp(x, 43, 277),
+      l = z - 39;
+    box(l - 3, 93, 84, 16, '#100e22eb');
+    box(l, 99, 78, 4, '#6d414c');
+    let loc = (v) => (78 * v) / (s + 14);
+    box(l + loc(s - 13), 98, loc(26), 6, '#419f95');
+    box(l + loc(s - 6), 97, loc(12), 8, '#ffcd62');
+    box(l + 78 * at - 1, 95, 2, 12, '#fffef2');
+    line(z, 110, x, 121, '#f9c67e');
+    spark(x, 121, 1);
+  }
+  for (let i = 0; i < 3; i++) if (i < count) crane(139 + i * 21, 27 + 3 * sin(T + i), 0.64, T + i);
+  for (let i = 0; i < 17; i++) {
+    let a = i < 9 ? rnd(72) : 320 - rnd(67);
+    ell(a, 232 + rnd(14), 7, 3, '#104143');
+    if (i % 3 === 0) blossom(a, 229 + rnd(11), 0.86, T + i);
+  }
+}
+function spirit(T, size, asleep) {
+  sprite(241, 43, size, 0.05 * sin(T * 2), () => {
+    glow(0, 0, 58, '#81fcce61');
+    for (let s of [-1, 1]) {
+      ctx.save();
+      ctx.scale(s, 1);
+      poly([2, -17, 26, -32, 23, 1, 0, 20], '#74e6c9');
+      poly([12, -16, 24, -29, 21, -6], '#2c6068');
+      ctx.restore();
+    }
+    ell(0, 0, 29, 22, '#aae2cd');
+    ell(0, 1, 28, 21, '#16283e');
+    for (let s of [-1, 1]) {
+      ctx.save();
+      ctx.scale(s, 1);
+      for (let j = 0; j < 3; j++) line(16, 8 + j * 3, 34, 6 + j * 6, '#65afa5');
+      line(9, -9, 18, -7, '#ed643a', 2);
+      line(16, -8, 22, -12, '#ffaf76');
+      if (asleep) {
+        line(5, 0, 11, 3, '#ffd996');
+        line(11, 3, 18, 0, '#ffd996');
+      } else {
+        glow(12, 1, 14, '#ff6e4391');
+        ell(12, 1, 7, 5, '#ffce60');
+        ell(11, 1, 2, 5, '#811c38');
+        box(10, -1, 2, 2, 'white');
+      }
+      line(0, 9, 6, 12, '#d38568');
+      line(6, 12, 11, 9, '#d38568');
+      ctx.restore();
+    }
+    poly([-3, 6, 3, 6, 0, 9], '#ffab80');
+    poly([0, -19, -4, -13, 0, -6, 4, -13], '#fdb960');
+    box(-1, -15, 2, 4, '#fff');
+  });
+}
+function sceneThree(g, T) {
+  const { age, x, mode, cover, dash } = g,
+    end = endings.includes(mode),
+    hit = mode === 'caught',
+    choosing = mode === 'choice';
+  veil(50, 110 + 5 * sin(T), 0.95);
+  for (let i = 0; i < 68; i++) {
+    let u = (i * 81 + sin(T + i) * 12 + 320) % 320,
+      v = 190 - ((i * 17 + T * 10) % 166);
+    if (sin(i * 12 + T * 2) > 0.3) {
+      glow(u, v, 5, '#affc744d');
+      box(u, v, 1, 1, '#d2ff8e');
+    }
+  }
+  for (let i = 0; i < 45; i++) {
+    let u = i * 7 + sin(i) * 3,
+      v = 204 + 23 * (0.5 + 0.5 * sin(i * 19));
+    line(u, v + 17, u + sin(T + i) * 3, v, '#258183');
+    if (i % 3 === 1) blossom(u, v, 0.5 + 0.25 * sin(i), T);
+  }
+  if (!end && !choosing) {
+    for (let b of g.beams) {
+      if (!b.keeper) {
+        let h = 87 + sin(T * 2 + b.x) * 4;
+        eye(b.x, h, hit && abs(x - b.x) < 21, b.lit, T);
+        ring(
+          b.x,
+          h,
+          15,
+          b.lit ? 1 - b.clock / 1.76 : (3 - b.clock) / 1.24,
+          b.lit ? '#ff8c4f' : '#6ce0c5',
+        );
+      } else {
+        poly([229, 55, 253, 55, 262, 186, 220, 186], grad(55, 186, '#ef4c3588', '#ffbd6460'));
+        ell(241, 185, 21, 3, '#ff9859');
+        spirit(T, clamp((x - 90) / 75, 0.16, 1), !!dash);
+      }
+    }
+    if (!g.bells[2]) {
+      bell(g.mark, 166 + sin(T * 4), T, 0.75);
+      box(g.mark - 7, 183, 15, 2, '#ffcd74');
+    }
+  }
+  if (mode === 'share') {
+    // Reveal the skyline rebuilt from the collected lights.
+    const f = clamp((age - 1.35) / 1.7, 0, 1);
+    ctx.save();
+    ctx.globalAlpha = f * 0.93;
+    for (let y = 0; y < 87; y++) {
+      ctx.globalAlpha = f * clamp(y / 23, 0, 1) * clamp((87 - y) / 12, 0, 1);
+      ctx.drawImage(back[1], 0, 99 + y, 320, 1, 0, round(166 - 70 * f) + y, 320, 1);
+    }
+    ctx.globalAlpha = f;
+    for (let i = 0; i < 14; i++) {
+      const x = 9 + 23 * i,
+        y = 171 + sin(3 * T + i) * 2;
+      glow(x, y, 8, '#ff983551');
+      ell(x, y, 4, 1.7, '#f67d59');
+      ell(x, y - 2, 1.5, 2.7, '#ffe983');
+    }
+    for (let i = 0; i < 7; i++) {
+      const phase = (age * 0.25 + i * 0.136) % 1;
+      crane(
+        350 - 400 * phase,
+        107 - 57 * sin(PI * phase) + sin(i) * 11,
+        0.28 + i * 0.03,
+        T + i,
+        -1,
+      );
+    }
+    ctx.restore();
+  }
+  if (mode === 'return' || mode === 'share') {
+    let p = clamp(age / 1.65, 0, 1);
+    moon(x - (x - 160) * p, 167 - 103 * p, 10 + 23 * p, p * 2);
+    if (mode === 'share')
+      for (let i = 0; i < 24; i++) {
+        let f = clamp((age - 1.55 - i * 0.047) / 1.65, 0, 1),
+          z = i % 12,
+          side = z < 6 ? -1 : 1,
+          u = 160 + f * (side * (42 + 17 * (z % 6)) + (i >= 12 ? 7 : -2) + sin(T + i) * 3),
+          v = 74 + (i >= 12 ? 44 : -36) * f + f * 15 * sin(7 * i + T * 0.9) - 33 * sin(f * PI);
+        if (f > 0) {
+          glow(u, v, 16, '#ffa42677');
+          lantern(u, v, 0.64 * f);
+        }
+      }
+  }
+  if (mode === 'keep' || mode === 'share')
+    for (let i = 0; i < 6; i++) {
+      let p = 30 + 37 * i,
+        f = clamp((age - i * 0.24 - (mode === 'share' ? 0.86 : 0)) * 3, 0, 1);
+      if (f > 0) {
+        const jump = clamp(1 - abs(((T * 0.88 + i * 0.145) % 2) - 1) * 6, 0, 1);
+        sprite(
+          p,
+          184 + 49 * (1 - f) - jump * 9,
+          [0.52, 0.39, 0.46, 0.56, 0.38, 0.48][i],
+          0.1 * sin(T * 3 + i),
+          () => {
+            if (i % 2) ctx.scale(-1, 1);
+            kitty(0, 0, T + i, mode === 'share' ? 'full' : 'ready', 2, i + 1);
+          },
+        );
+      }
+    }
+  if (choosing) {
+    spirit(T, 1, true);
+    for (let i = 0; i < 3; i++) if (g.bells[i]) bell(100 + 42 * i, 89 + 4 * sin(T * 2 + i), T);
+  }
+  const foot = dash ? g.y : 181 + (cover && mode === 'play' ? 5 : sin(x * 0.18) * 2);
+  if (dash) {
+    for (let i = 1; i < 8; i++) {
+      const p = clamp(1 - (dash + 3 * i) / 38, 0, 1);
+      glow(g.origin + 80 * g.side * p, 167 - 60 * sin(PI * p), 14, '#9afff1c9');
+    }
+  }
+  if (!cover || mode !== 'play') glow(x, foot - 20, 63, '#ffb54064');
+  ctx.save();
+  ctx.translate(x, foot);
+  ctx.scale(dash ? g.side : 1, 1);
+  ctx.rotate(dash ? 0.42 * cos((dash / 38) * PI) : 0);
+  cat(
+    0,
+    0,
+    0.64,
+    T,
+    hit ? 'caught' : mode === 'return' || (cover && mode === 'play') ? '' : 'full',
+    2,
+  );
+  ctx.restore();
+  if (cover && mode === 'play' && !dash) {
+    let z = clamp(x + g.face * 80, 22, 291),
+      unsafe = g.beams.some((b) => (b.keeper || (b.clock + 0.65) % 3 < 1.76) && abs(z - b.x) < 21);
+    for (let i = 0; i <= 16; i++) {
+      let p = i / 16;
+      box(x + (z - x) * p, 181 - 60 * sin(PI * p), 2, 2, i * 2 <= g.charge ? '#ffee99' : '#66b19b');
+    }
+    ell(z, 182, 8, 2, unsafe ? '#ff6260' : '#a4ffe0');
+    ring(x, 162, 25, Math.min(1, g.charge / 34), g.charge >= 34 ? '#ffe774' : '#7ddfc8');
+  }
+}
+function paint(g, T) {
+  ctx.drawImage(back[g.n], 0, 0);
+  seed = 725;
+  for (let i = 0; i < 39; i++) {
+    let a = (rnd(321) + T * (rnd(4) + 3)) % 320,
+      b = (rnd(201) + T * (rnd(6) + 3)) % 202;
+    if (g.n === 1) {
+      box(a + sin(T + i) * 4, b, 2, 1, '#ff9292');
+      box(a + sin(T + i) * 4, b + 1, 1, 1, '#c64956');
+    } else box(a, b, 1, 1, i % 3 ? '#ffc374' : '#86fcd7');
+  }
+  [null, sceneOne, sceneTwo, sceneThree][g.n](g, T);
+  for (let p of g.fx)
+    for (let j = 0; j < 28; j++) {
+      let a = (j * PI) / 14,
+        v = (g.t - p.t) * 80;
+      box(p.x + v * cos(a), p.y + v * sin(a) + v * v * 0.005, 2, 2, j % 3 ? p.col : '#fff4b3');
+    }
+  if (g.mode === 'caught' && g.age < 0.15) box(0, 0, 320, 240, '#ff452833');
+  if (g.mode === 'play' && g.n === 1 && g.gong && !g.cover && g.y < 90 && canCross(g)) {
+    for (let i = 0; i < 6; i++) {
+      let xx = g.x + 14 + i * 12;
+      if (xx < 242) {
+        let yy = floorY(xx) - 11 + 2 * sin(T * 6 - i);
+        line(xx, yy - 3, xx + 3, yy, '#92ffcf', 2);
+        line(xx + 3, yy, xx, yy + 3, '#92ffcf', 2);
+      }
+    }
+  }
+  if (g.t - g.chime < 1.18) bell(40, 46 - 10 * (g.t - g.chime), T, 1.27);
+  let close =
+    g.mode === 'clear'
+      ? clamp((g.age - 2.15) / 0.6, 0, 1)
+      : clamp(1 - g.age / 0.38, 0, 1) * (g.n > 1 && g.mode === 'play' ? 1 : 0);
+  if (close > 0) {
+    for (let i = 0; i < w; i += 4) {
+      let height = close * 132 + sin(i * 0.08) * 5;
+      box(i, 0, 4, height, '#070e21');
+      box(i, 240 - height, 4, height, '#070e21');
+    }
+  }
+}
+// Pass the controller. A trace is sampled at 15 Hz, by active time per night.
+// No clock, personal data or previous player's input affects the simulation.
+let duel = null;
+function contestant() {
+  return { paths: [[], [], []], times: [], score: null, ending: null };
+}
+function recordRun(g) {
+  if (!duel || auto || duel.finished || g.retry) return;
+  const runner = duel.runs[duel.turn],
+    index = g.n - 1;
+  const t = g.total - (g.splits[index - 1] || 0);
+  if (g.mode === 'play' && g.active && t % 4 === 0 && t < 60 * 240) {
+    const y = g.n === 1 ? g.y : g.n === 2 ? 161 : g.dash ? g.y : 181;
+    runner.paths[index][t / 4] = [Math.round(g.x), Math.round(y)];
+  }
+  if (g.splits[index]) runner.times[index] = t;
+  if (endings.includes(g.mode) && !runner.score) {
+    runner.ending = g.mode;
+    runner.score = [g.bells.filter(Boolean).length, g.fails, g.total];
+    duel.finished = true;
+  }
+}
+function rank(a, b) {
+  return b[0] - a[0] || a[1] - b[1] || a[2] - b[2];
+}
+function lineScore(s) {
+  return s[0] + ' 铃 · ' + s[1] + ' 失手 · ' + (s[2] / 60).toFixed(2) + ' 秒';
+}
+function verdict() {
+  const [a, b] = duel.runs.map((r) => r.score);
+  if (!b) return '朱砂猫先行 · 交棒给青瓷猫';
+  const v = rank(a, b);
+  if (!v) return '平分秋色 · 双猫共月';
+  const reason =
+    a[0] !== b[0]
+      ? '多拿 ' + abs(a[0] - b[0]) + ' 铃'
+      : a[1] !== b[1]
+        ? '少失手 ' + abs(a[1] - b[1]) + ' 次'
+        : '快 ' + (abs(a[2] - b[2]) / 60).toFixed(2) + ' 秒';
+  return (v < 0 ? '朱砂猫' : '青瓷猫') + '胜 · ' + reason;
+}
+function trail(g) {
+  if (!duel || !duel.turn || g.mode !== 'play') return;
+  const i = g.n - 1,
+    path = duel.runs[0].paths[i],
+    k = Math.floor((g.total - (g.splits[i - 1] || 0)) / 4);
+  if (!path[k]) return;
+  const [x, y] = path[k];
+  ctx.save();
+  for (let j = 8; j > 0; j--) {
+    const p = path[k - j];
+    if (!p) continue;
+    ctx.globalAlpha = (9 - j) * 0.068;
+    ell(p[0], p[1], 1 + (8 - j) * 0.28, 1.5, '#ff967c');
+  }
+  ctx.globalAlpha = 0.68;
+  const cy = y - (g.n === 1 ? 22 : 47);
+  glow(x, cy, 15, '#ff60468a');
+  ell(x, cy, 5, 4, '#ff9171');
+  poly([x - 5, cy, x - 5, cy - 7, x, cy - 3, x + 5, cy - 7, x + 5, cy], '#ff9874');
+  box(x - 3, cy - 1, 1, 2, '#361830');
+  box(x + 2, cy - 1, 1, 2, '#361830');
+  line(x - 2, cy + 6, x, cy + 8, '#fff0ba');
+  line(x, cy + 8, x + 2, cy + 6, '#fff0ba');
+  ctx.restore();
+}
+function renderContest(g) {
+  const end = endings.includes(g.mode);
+  el('set').disabled = el('auto').disabled = el('code').disabled = !!duel;
+  el('duel').setAttribute('aria-pressed', String(!!duel));
+  say('duel', duel ? '退出双人赛' : '双人追影');
+  el('match').hidden = !duel;
+  el('handoff').hidden = !duel?.finished;
+  el('card').hidden = !end || auto || g.retry || g.age < 1.2 || !!(duel && !duel.turn);
+  el('reset').disabled = !!duel?.finished;
+  if (!duel) return;
+  say('best', '两人同码 · 先比铃数，再比失手，最后比用时。');
+  const [a, b] = duel.runs;
+  say(
+    'racer',
+    duel.finished
+      ? verdict()
+      : duel.turn
+        ? '青瓷猫 · 追上朱砂猫的脚印'
+        : '朱砂猫先跑 · 留下你的影子',
+  );
+  say('first', '朱砂猫　' + (a.score ? lineScore(a.score) : '第 ' + g.n + ' 夜'));
+  say(
+    'second',
+    '青瓷猫　' + (b.score ? lineScore(b.score) : duel.turn ? '第 ' + g.n + ' 夜' : '等待接棒'),
+  );
+  say('handoff', duel.turn ? '再比一场' : '换人 · 青瓷猫出发');
+  say('reset', '重跑本棒');
+  el('replay').classList.remove('show');
+  if (end)
+    say(
+      'guide',
+      duel.turn
+        ? '铃数优先，其次比较失手和有效用时。可以保存双人月帖。'
+        : '把控制器交给第二位玩家，再按「换人」。下一棒将看见你每一夜的红猫影。',
+    );
+  if (end) say('status', verdict());
+}
+function race(turn = 0) {
+  if (!turn) duel = { turn: 0, finished: false, runs: [contestant(), contestant()] };
+  duel.turn = turn;
+  duel.finished = false;
+  start(false);
+}
+el('duel').onclick = () => {
+  if (duel) {
+    duel = null;
+    start();
+  } else race();
+};
+el('handoff').onclick = () => {
+  if (duel?.finished) race(1 - duel.turn);
+};
+el('card').onclick = () => {
+  if (relay) return relayCard();
+  if (!endings.includes(game.mode) || auto || game.retry || game.age < 1.2) return;
+  const postcard = document.createElement('canvas');
+  postcard.width = 960;
+  postcard.height = 1000;
+  const a = postcard.getContext('2d');
+  a.imageSmoothingEnabled = false;
+  a.fillStyle = '#0c1626';
+  a.fillRect(0, 0, 960, 1000);
+  a.drawImage(canvas, 0, 0, 960, 720);
+  a.fillStyle = '#ffb678';
+  a.font = '24px monospace';
+  a.fillText(
+    '姑 苏 三 夜    /    ' +
+      (duel ? '双 人 追 影' : '偷 月 猫') +
+      '     ' +
+      String(game.code).padStart(3, '0'),
+    52,
+    779,
+  );
+  a.fillStyle = '#ffecbd';
+  a.font = 'bold 43px "Songti SC",serif';
+  a.fillText(duel ? verdict() : title[game.mode], 50, 849);
+  a.font = '25px sans-serif';
+  a.fillStyle = '#bde9db';
+  if (duel) {
+    a.fillText(el('first').textContent, 52, 909);
+    a.fillText(el('second').textContent, 52, 951);
+  } else {
+    a.fillText(lineScore([game.bells.filter(Boolean).length, game.fails, game.total]), 52, 910);
+    a.fillText('约一场同码挑战，看看你能偷走哪一轮月。', 52, 952);
+  }
+  let link = document.createElement('a');
+  link.href = postcard.toDataURL();
+  link.download = 'mooncat-' + game.code + '-' + game.mode + '.png';
+  link.click();
+};
+// The lantern relay is a self-contained encore. A side is -1 (left) or +1 (right).
+// A fresh touch is required each time. Catching by holding both controls is impossible.
+class Relay {
+  constructor(code, ribbons = 0) {
+    this.code = code;
+    this.ribbons = ribbons;
+    this.passes = 0;
+    this.misses = 0;
+    this.clean = 0;
+    this.side = -1;
+    this.phase = 'ready';
+    this.age = 0;
+    this.shot = 0;
+    this.history = [];
+    this.last = 0;
+    this.time = 0;
+    this.timing = '';
+    this.trail = [];
+    this.bloom = -100;
+  }
+  get len() {
+    return this.high ? 118 : 86;
+  }
+  get start() {
+    return this.len - (this.high ? 25 : 19);
+  }
+  get end() {
+    return this.len + 9;
+  }
+  get home() {
+    return 160 + 90 * this.side;
+  }
+  get pos() {
+    if (this.phase === 'won') {
+      const p = Math.min(1, this.age / 72);
+      return [this.home + (160 - this.home) * p, 150 - 76 * p - 35 * Math.sin(Math.PI * p)];
+    }
+    if (this.phase === 'splash') return [this.home, Math.min(196, 166 + this.age * 2)];
+    if (this.phase !== 'fly') return [this.home, 148 + 2 * Math.sin(this.time / 13)];
+    const t = this.age / this.len;
+    return [160 + this.side * 90 * (2 * t - 1), 148 - (this.high ? 112 : 69) * 4 * t * (1 - t)];
+  }
+  set(phase) {
+    this.phase = phase;
+    this.age = 0;
+  }
+  tick(held) {
+    if (this.phase === 'won') {
+      this.last = 0;
+      this.age++;
+      return;
+    }
+    this.time++;
+    this.age++;
+    const push = held !== 0 && held !== this.last;
+    this.last = held;
+    if (this.phase === 'splash') {
+      if (this.age >= 48) {
+        this.set('ready');
+        this.trail = [];
+      }
+      return;
+    }
+    if (this.phase === 'ready') {
+      if (push && held === this.side) {
+        this.set('hold');
+        this.timing = '';
+        tone(392, 0.12);
+      }
+      return;
+    }
+    if (this.phase === 'hold') {
+      if (held === this.side) return;
+      this.high = this.age >= 28;
+      if (this.history.length === 12) this.history.shift();
+      this.history.push(this.high ? '高' : '低');
+      this.side = -this.side;
+      this.trail = [];
+      this.set('fly');
+      tone(this.high ? 710 : 510, 0.22);
+      return;
+    }
+    this.trail.push(this.pos);
+    if (this.trail.length > 22) this.trail.shift();
+    if (this.age === this.start) tone(890, 0.08);
+    if (push && held === this.side && this.age <= this.end) {
+      if (this.age < this.start) {
+        this.timing = '早';
+        return;
+      }
+      this.passes++;
+      this.bloom = this.time;
+      this.timing = '';
+      if (Math.abs(this.age - this.len) <= 6) this.clean++;
+      this.set(this.passes === 5 ? 'won' : 'hold');
+      tone(610 + this.passes * 57, 0.24);
+      tone(1150, 0.15, 0.07);
+    } else if (this.age > this.end) {
+      this.misses++;
+      this.timing = this.timing || '晚';
+      this.set('splash');
+      tone(140, 0.26);
+    }
+  }
+}
+if (typeof module !== 'undefined') module.exports = { Relay };
+let relay = null,
+  relayNeutral = false,
+  relayBase = null;
+const paws = { a: false, l: false };
+function resetGrip() {
+  relayNeutral = true;
+  if (relay.phase === 'hold') {
+    relay.set('ready');
+    relay.last = 0;
+  }
+}
+function pawInput(pad) {
+  if (drag) return drag.x < 160 ? -1 : 1;
+  const left = paws.a || keys.ArrowLeft,
+    right = paws.l || keys.ArrowRight;
+  if (left || right) return left === right ? relay.last : left ? -1 : 1;
+  if (pad?.cover) return pad.axis || relay.last;
+  return keys.Space ? relay.side : 0;
+}
+function pauseStory(on) {
+  drag = null;
+  clearKeys();
+  paws.a = paws.l = false;
+  relayNeutral = true;
+  if (on) {
+    if (!relay && !port) el('hardware').textContent = '两人各守一边，也可以单人按住中央键接抛。';
+    relay = new Relay(
+      game.code,
+      duel?.finished && duel.turn ? duel.runs.reduce((n, r) => n + r.score[0], 0) : 0,
+    );
+    relayBase = cache(waterTown);
+  } else {
+    if (!port) el('hardware').textContent = '空格遮光，方向键移动。也可以直接按住画面。';
+    relay = null;
+    relayBase = null;
+    neutral = false;
+    prev = '';
+    if (device && !device.axis && !device.cover) neutral = true;
+  }
+  document.body.classList.toggle('encore', on);
+  say('relay', on ? '返回三夜' : '双猫接月');
+  for (const id of ['auto', 'duel', 'set', 'code'])
+    el(id).disabled = on || (!!duel && id !== 'duel');
+  el('reset').disabled = !on && !!duel?.finished;
+  say('reset', on ? '重开接月' : duel ? '重跑本棒' : '从头来');
+  say('left', on ? 'A　朱砂猫' : '← 左倾');
+  say('right', on ? '青瓷猫　L' : '右倾 →');
+  if (!on) {
+    el('card').hidden = true;
+    el('match').hidden = !duel;
+    el('handoff').hidden = !duel?.finished;
+  }
+}
+function relayPanel(r, pad) {
+  const cat = r.side < 0 ? '朱砂猫' : '青瓷猫',
+    key = pad ? (r.side < 0 ? '左倾遮光' : '右倾遮光') : r.side < 0 ? '按 A' : '按 L';
+  const won = r.phase === 'won',
+    can = r.phase === 'fly' && r.age >= r.start;
+  document.body.dataset.scene = '4';
+  say('name', '番外　/　双猫接月');
+  say('story', won ? '你们把月亮抛成了星河。' : '这轮月，要两只猫来接。');
+  say(
+    'guide',
+    won
+      ? '保存月帖，看看你们画出的弧线。再来一次，试试五次全都正中。'
+      : pad
+        ? '向亮起的猫倾斜并遮光。移开手抛月，换边，等光环变金再遮光。'
+        : '左边按 A，右边按 L。松手把月抛给伙伴，等对岸的光环变金再按住接月。也可以一个人玩。',
+  );
+  say(
+    'status',
+    relayNeutral
+      ? '松开按键，回正后开始'
+      : won
+        ? '五灯齐明 · 合作完成'
+        : r.phase === 'splash'
+          ? (r.timing === '早' ? '早了，松开再接。' : '差一点，月亮掉进了河里。') + ' 灯还在。'
+          : r.phase === 'hold'
+            ? r.age >= 28
+              ? '松手抛高月，给对岸多一点时间'
+              : '松手低抛 · 再按一会儿就能高抛'
+            : r.phase === 'ready'
+              ? cat + ' 先来，' + key + '，再松手'
+              : can && r.last !== r.side
+                ? cat + '，现在' + key + '！'
+                : r.timing === '早'
+                  ? '先松开，金环亮了再按'
+                  : cat + ' 准备，等金环亮',
+  );
+  say('secret', '已点亮 ' + r.passes + ' / 5　·　正中 ' + r.clean + '　·　落水 ' + r.misses);
+  say('cover', won ? '再来一局' : '单人 · 接抛');
+  say('best', won ? '这一局的弧线，画在你们的月帖上。' : '轻点低抛，长按高抛。落水从对岸继续。');
+  for (const id of ['left', 'right', 'cover'])
+    el(id).classList.toggle(
+      'on',
+      id === 'left' ? r.last < 0 : id === 'right' ? r.last > 0 : keys.Space,
+    );
+  el('cover').classList.toggle('call', can);
+  el('card').hidden = !won || r.age < 75;
+}
+function relayCard() {
+  const out = document.createElement('canvas');
+  out.width = 960;
+  out.height = 965;
+  const c = out.getContext('2d');
+  c.imageSmoothingEnabled = false;
+  c.drawImage(canvas, 0, 0, 960, 720);
+  c.fillStyle = '#10162a';
+  c.fillRect(0, 720, 960, 245);
+  c.fillStyle = '#ffe2aa';
+  c.font = 'bold 44px "Songti SC",serif';
+  c.fillText('两只猫，把一轮月亮抛成了星河。', 44, 796);
+  c.fillStyle = '#a3e6d7';
+  c.font = '25px sans-serif';
+  c.fillText(
+    '双猫接月    /    五灯齐明       正中 ' + relay.clean + ' 次      落水 ' + relay.misses + ' 次',
+    45,
+    852,
+  );
+  const path = relay.history.slice(-12);
+  path.forEach((h, i) => {
+    c.beginPath();
+    c.moveTo(46 + i * 70, 927);
+    c.quadraticCurveTo(80 + i * 70, h === '高' ? 834 : 885, 114 + i * 70, 927);
+    c.strokeStyle = i % 2 ? '#6adecb' : '#fc9970';
+    c.lineWidth = 4;
+    c.stroke();
+  });
+  const a = document.createElement('a');
+  a.download = 'mooncat-relay.png';
+  a.href = out.toDataURL();
+  a.click();
+}
+// Water town at blue hour. The water samples the skyline, lanterns and changing
+// sky before the near bank is painted. The play field keeps its 320x240 grid.
+function waterTown() {
+  seed = 20261229;
+  box(0, 0, w, h, grad(0, 170, '#100d32', '#26215c', '#995486', '#ff956c', '#ffd272'));
+  for (let i = 0; i < 190; i++) box(rnd(320), rnd(120), 1, 1, i % 3 ? '#9186bf' : '#ffe5b7');
+  glow(160, 95, 106, '#ff917584');
+  for (let j = 0; j < 3; j++)
+    for (let i = 0; i < 320; i++) {
+      let y =
+        84 +
+        18 * j +
+        11 * sin(i * 0.032 + j) +
+        7 * sin(i * 0.061) +
+        5 * sin(i * 0.17 + 3 * j) +
+        rnd(3);
+      box(i, y, 1, 178 - y, ['#7a4977', '#563667', '#372852'][j]);
+    }
+  for (let i = 0; i < 12; i++) {
+    let x = i * 31 - 6,
+      y = 139 + rnd(9);
+    if (abs(x - 160) < 24) continue;
+    tower(x, y, 20, (i % 3) + 1, '#231b40', '#97536a');
+  }
+  for (let k of [-1, 1]) tower(160 + k * 113, 146, 23, 6, '#181731', '#be6668');
+  for (let i = 0; i < 320; i++) {
+    let t = (i - 160) / 160,
+      y = 127 + t * t * 34;
+    let inner = 186 - Math.sqrt(Math.max(0, 49 ** 2 - ((i - 160) * 0.56) ** 2));
+    box(i, y, 1, inner - y, '#1c1c37');
+    box(i, inner - 3, 1, 2, '#9f5360');
+    box(i, y, 1, 1, '#ffb768');
+    box(i, y - 8, 1, 1, '#b25049');
+    if (i % 10 === 0) box(i, y - 10, 2, 11, '#e38854');
+  }
+  for (let i = 0; i < 7; i++) {
+    const x = 125 + 11 * i,
+      y = 159 + 4 * cos(i);
+    box(x, y, 6, 14, '#452c4d');
+    box(x + 1, y + 2, 2, 6, '#f58556');
+  }
+  for (let i = 0; i < 13; i++) lantern(4 + 26 * i, 114 + 32 * ((i - 6) / 6) ** 2, 0.47);
+  for (let k of [-1, 1]) {
+    for (let i = 0; i < 140; i++) {
+      const x = 160 + k * (104 + rnd(60)),
+        y = 7 + rnd(40) - (160 - abs(x - 160)) * 0.37;
+      ell(x, y, rnd(9), rnd(8), i % 4 ? '#0e1128' : '#412242');
+    }
+    for (let i = 0; i < 8; i++) {
+      let x = 160 + k * (99 + 8 * i),
+        y = 12 + sin(i) * 6;
+      for (let j = 0; j < 13; j++) {
+        ell(
+          x + rnd(15),
+          y + rnd(14),
+          4 + rnd(4),
+          2 + rnd(3),
+          ['#482046', '#85274d', '#b34658', '#ed7871'][j % 4],
+        );
+      }
+    }
+    for (let j = 0; j < 19; j++) {
+      let x = 160 + k * (118 + j * 2.3);
+      for (let i = 0; i < 13; i++)
+        box(
+          x + sin(j + i) * 6,
+          8 + rnd(26) - 0.25 * (18 - j),
+          3,
+          2,
+          ['#a5375a', '#fd896e', '#6f2957', '#ed5463'][i % 4],
+        );
+    }
+    line(160 + k * 141, 0, 160 + k * 141, 38, '#30152f', 1);
+    lantern(160 + k * 141, 40, 1.4);
+  }
+}
+function spray(x, y, p, c) {
+  if (p < 0 || p >= 1) return;
+  for (let i = 0; i < 27; i++) {
+    let a = i * 2.39996,
+      r = ((i % 4) * 4 + 15) * Math.sin(p * 1.7);
+    let X = x + r * cos(a),
+      Y = y + r * sin(a) + p * p * 19;
+    if (i % 4 === 0) spark(X, Y, 1 - p, c);
+    else box(X, Y, 1.4 - p, 2 - p, c);
+  }
+}
+function pawCat(x, y, side, t, power, breed) {
+  ctx.save();
+  ctx.translate(round(x), round(y));
+  ctx.scale(-side, 1);
+  const reach = power * 11;
+  ctx.rotate(0.08 * power);
+  kitty(0, 0, t, power > 0.35 ? 'ready' : '', 2, breed, -1);
+  const trim = breed === 1 ? '#ffbd77' : '#9dfbe8';
+  poly([-17, -18, 12, -16, 2, -8, -1, -13, -12, -12], trim);
+  line(-18, -17, -30, -10 + sin(t * 5) * 4, trim, 2);
+  line(-17, -16, -25, -5 + sin(t * 6) * 3, trim, 2);
+  const color = breed === 1 ? '#903c26' : '#314566';
+  ell(19 + reach, -13 - reach, 7, 6, color);
+  ell(22 + reach, -14 - reach, 4, 3, '#ffaf8c');
+  for (let i = -1; i <= 1; i++) ell(22 + reach + i * 3, -19 - reach + abs(i), 1.2, 1.6, '#ffd8ab');
+  ctx.restore();
+}
+function drawRelay(r, t) {
+  ctx.drawImage(relayBase, 0, 0);
+  let win = r.phase === 'won',
+    p = clamp(r.age / 72, 0, 1);
+  const [x, y] = r.pos;
+  for (let i = 0; i < 18; i++) {
+    let u = 62 + i * 12,
+      v = 90 + sin(i * 0.83 + t * 0.35) * 8;
+    box(u, v, 5 + sin(i) * 7, 1, '#ffc7a232');
+  }
+  for (let j = 0; j < 5; j++) {
+    const u = 108 + j * 26,
+      v = 22 - 12 * sin(j * 0.785);
+    if (j < r.passes) {
+      glow(u, v, 14, '#ff8848b0');
+      lantern(u, v + sin(t * 2 + j) * 2, 1);
+      spark(u + 6, v - 4, 1);
+    } else {
+      ell(u, v, 4, 6, '#15142f');
+      ring(u, v, 5, 1, '#b48674');
+    }
+  }
+  if (win) {
+    for (let i = 0; i < 4; i++)
+      spray(
+        [70, 248, 103, 217][i],
+        52 + 22 * (i % 2),
+        (r.age / 70 + i * 0.44) % 1.82,
+        i % 2 ? '#ffde7c' : '#92ffe1',
+      );
+    for (let i = 0; i < 19; i++)
+      lantern((i * 57) % 320, 174 - ((r.age * 0.57 + i * 19) % 198), 0.24 + 0.1 * (i % 4));
+    for (let i = 0; i < 6; i++)
+      crane(((t * 52 + 67 * i) % 396) - 38, 72 + 32 * sin(t * 1.5 + i), 0.5, t + i);
+  }
+  const trail = r.trail;
+  if (!win && r.phase === 'fly') {
+    for (let i = 0; i < trail.length; i++) {
+      let [u, v] = trail[i],
+        f = i / trail.length;
+      box(u, v, 2, 1, i % 3 ? '#fff0bb' : '#9efde5');
+      ell(u, v, 2 + 4 * f, 2 + 4 * f, '#ffdb762a');
+      if (i % 4 === 0) spark(u, v + 4 + 4 * sin(t * 4 + i), 0.5);
+    }
+  }
+  for (let i = 0; i < 2; i++) {
+    let side = 2 * i - 1,
+      u = 160 + side * 90;
+    const active = side === r.side,
+      dir = active && (r.phase === 'ready' || (r.phase === 'fly' && r.age >= r.start));
+    if (active && !win) {
+      glow(u, 148, dir ? 43 : 25, dir ? '#ffcf68a8' : '#8edfd54a');
+      ring(
+        u,
+        148,
+        17 + sin(7 * t),
+        r.phase === 'hold' ? Math.min(1, r.age / 28) : 1,
+        dir || (r.age >= 28 && r.phase === 'hold') ? '#ffea86' : '#95cdd3',
+      );
+      if (dir)
+        for (let j = 0; j < 4; j++)
+          spark(u + 21 * cos(t * 2 + (j * PI) / 2), 148 + 21 * sin(t * 2 + (j * PI) / 2), 1);
+    }
+    if (!win && active && r.phase === 'hold') {
+      for (let j = 1; j < 10; j++) {
+        let f = j * 0.1;
+        box(
+          u - side * 180 * f,
+          148 - (r.age >= 28 ? 112 : 69) * 4 * f * (1 - f),
+          2,
+          2,
+          '#ffe498cc',
+        );
+      }
+    }
+  }
+  if (r.phase !== 'splash') moon(x, y, win ? 11 + 21 * p : 11, t * 0.25);
+  if (win && p >= 1) {
+    glow(160, 75, 55, '#fff19945');
+    moonHare(160, 75, t, 1);
+  }
+  // Reflect the dynamic sky in water broken by wind.
+  box(0, 174, 320, 66, grad(174, 240, '#62385e', '#271939', '#0d1330'));
+  ctx.save();
+  ctx.globalAlpha = 0.53;
+  for (let i = 0; i < 66; i++) {
+    const shift = round((1 + i * 0.058) * (sin(i * 1.4 + 4 * t) + 0.45 * cos(i * 2.7 + 2 * t)));
+    ctx.drawImage(canvas, 0, 173 - round(i * 2.45), 320, 1, shift, 174 + i, 320, 1);
+  }
+  ctx.restore();
+  for (let i = 0; i < 33; i++)
+    box(
+      x - 7 + sin(t * 3 + i * 2.3) * (3 + i * 0.38),
+      175 + i * 2,
+      4 + 9 * Math.abs(cos(i)),
+      1,
+      i % 3 ? '#ffbe6c90' : '#ffea9aab',
+    );
+  for (let k of [-1, 1]) {
+    let u = 160 + 122 * k;
+    roof(u, 179, 54, '#18132b', '#cd6c55');
+    box(u - 46, 184, 92, 56, '#110f28');
+    for (let i = -5; i <= 5; i++) {
+      let a = u + 9 * i;
+      box(a, 189, 8, 36, '#371932');
+      box(a + 1, 192, 6, 30, grad(192, 222, '#a44149', '#fe9057', '#ed6147'));
+      box(a + 2, 193, 3, 28, '#ffd46a78');
+      box(a + 4, 192, 1, 30, '#541a2f');
+      for (let j = 0; j < 5; j++) box(a + 1, 194 + j * 6, 6, 1, '#602338');
+    }
+    box(u - 47, 204, 98, 3, '#23152e');
+    box(u - 47, 222, 98, 9, '#201327');
+    for (let i = 0; i < 4; i++) box(u - 44 + i * 25, 183, 3, 53, '#1d1631');
+    line(u - 42, 227, u + 45, 227, '#ae5c51');
+    lantern(u - 29 * k, 196 + 0.9 * sin(t * 3), 1.15);
+    for (let i = 0; i < 13; i++)
+      ell(u + k * round(sin(i) * 50), 235 + sin(7 * i) * 4, 8, 7, i % 2 ? '#121e32' : '#203144');
+    pawCat(
+      u,
+      171 - (win ? Math.max(0, sin(t * 4 + k)) * 8 : 0),
+      k,
+      t + k + 2,
+      win
+        ? 1
+        : k === r.side
+          ? r.phase === 'hold' || r.phase === 'ready'
+            ? 1
+            : clamp(r.age / r.len, 0, 1)
+          : 0,
+      k === -1 ? 1 : 4,
+    );
+    if (r.ribbons)
+      for (let j = 0; j < Math.min(3, r.ribbons - (k === 1 ? 3 : 0)); j++)
+        bell(u - 20 + 20 * j, 201, t + j, 0.65);
+  }
+  if (win) {
+    const f = (t * 0.42) % 1;
+    const u = 106 + 108 * f;
+    koi(u, 205 - 49 * sin(PI * f), 0.63, Math.atan2(-49 * PI * cos(PI * f), 108), t);
+    ripples(160, 210, t, '#eeae67');
+  }
+  if (r.phase === 'splash') {
+    ripples(x, 194, t, '#ffda91');
+    spray(x, 189, r.age / 42, '#ffd892');
+    koi(x, 197 - 38 * sin((PI * r.age) / 48), 0.58, Math.sin(t), t);
+  }
+  spray(r.home, 144, (r.time - r.bloom) / 37, '#ffdf75');
+  for (let i = 0; i < 18; i++)
+    box((i * 79 + t * 10) % 321, (i * 29 + t * 16) % 240, 2, 1, '#f98b92');
+}
+function moonHare(x, y, t, s) {
+  // Tiny cut-paper rabbit inside the disc.
+  sprite(x, y, s, 0, () => {
+    const c = '#cb743282',
+      hop = 3 * Math.max(0, Math.sin(t * 3));
+    ell(0, 6 - hop, 8, 7, c);
+    ell(5, -1 - hop, 5, 5, c);
+    ell(4, -9 - hop, 2, 6, c);
+    ell(8, -9 - hop, 1.5, 5, c);
+    ell(-8, 4 - hop, 3, 3, '#fffcc3');
+    box(7, -2 - hop, 1, 2, '#8b4636');
+  });
+}
+// One pointer can operate every chapter. Move across the scene to steer.
+let drag = null;
+const getX = (e) =>
+  clamp(
+    ((e.clientX - canvas.getBoundingClientRect().left) * 320) /
+      canvas.getBoundingClientRect().width,
+    0,
+    320,
+  );
+canvas.onpointerdown = (e) => {
+  if (drag || e.button !== 0 || (!relay && duel?.finished)) return;
+  if (!relay && (auto || endings.includes(game.mode))) start();
+  if (relay?.phase === 'won') {
+    pauseStory(true);
+    return;
+  }
+  canvas.setPointerCapture(e.pointerId);
+  drag = { id: e.pointerId, x: getX(e), mode: game.mode, n: game.n, init: game.x };
+  e.preventDefault();
+};
+canvas.onpointermove = (e) => {
+  if (drag?.id === e.pointerId) drag.x = getX(e);
+};
+canvas.onpointerup = (e) => {
+  if (drag?.id !== e.pointerId) return;
+  if (!relay && game.n === 3 && game.mode === 'play' && game.charge >= 34)
+    game.flick = drag.x < game.x - 10 ? -1 : 1;
+  drag = null;
+};
+canvas.onpointercancel = canvas.onlostpointercapture = (e) => {
+  if (drag?.id === e.pointerId) drag = null;
+};
+function touchMove(g) {
+  if (!drag || drag.mode !== g.mode || drag.n !== g.n) return null;
+  let x = drag.x;
+  if (g.mode === 'choice') return [x >= 116 && x <= 204, x < 116 ? -1 : x > 204 ? 1 : 0];
+  if (g.mode === 'bargain') return [false, x < 160 ? -1 : 1];
+  if (g.n === 1) return [true, x < 55 ? -1 : 1];
+  if (g.n === 2) {
+    let delta = x - g.x - g.v * 6.7;
+    return [
+      !!g.charge || (Math.abs(g.target - g.x) < 10 && abs(x - g.target) < 26),
+      abs(delta) > 1 ? Math.sign(delta) : 0,
+    ];
+  }
+  if (
+    !g.charge &&
+    drag.init >= 183 &&
+    drag.init < g.mark &&
+    abs(x - g.mark) <= 14 &&
+    g.x < g.mark - 1
+  )
+    return [false, 1];
+  return [true, x < g.x - 10 ? -1 : 1];
+}
+function cue(x, y, s, colour = '#fff0bd') {
+  ctx.save();
+  ctx.font = 'bold 10px "PingFang SC",sans-serif';
+  ctx.textAlign = 'center';
+  ctx.textBaseline = 'middle';
+  const r = Math.ceil(ctx.measureText(s).width * 0.5) + 8;
+  x = clamp(x, r + 2, 318 - r);
+  box(x - r, y - 9, r * 2, 18, '#0b1025ed');
+  box(x - r, y - 7, 1, 14, colour);
+  box(x + r, y - 7, 1, 14, colour);
+  ctx.fillStyle = colour;
+  ctx.fillText(s, round(x), round(y) + 0.5);
+  ctx.restore();
+}
+function cues(g, T, pad) {
+  if (g.mode === 'bargain') {
+    box(0, 0, 320, 240, '#080920a6');
+    cue(160, 80, '守灯猫醒了。留一枚铃给它？');
+    bell(105, 121, T, 1.6);
+    cat(211, 135, 0.62, T, 'caught', -2);
+    cue(87, 166, '← 留铃重来', '#ffcc9e');
+    cue(231, 166, '送铃过关 →', '#9cfff4');
+    if (!g.unlocked) cue(160, 210, '先松手，回正');
+    return;
+  }
+  if (g.mode === 'play' && g.n === 1) {
+    if (g.cover && g.y < 153 && !g.toss) {
+      for (let j = 0; j < 12; j++) {
+        let f = j / 12;
+        box(
+          g.x + (6 + f * 11) * sin(T * 10 + j * 0.53),
+          g.y - 10 - 30 * f,
+          2,
+          1,
+          j % 3 ? '#ffd981' : '#fffce0',
+        );
+      }
+    }
+    if (!g.active || g.y < 78) {
+      let v = T * 1.3;
+      for (let j = 0; j < 4; j++)
+        crane(
+          332 - ((v * 14 + j * 12) % 377),
+          51 + sin(T + j) * 3 + j * 5,
+          0.24 + j * 0.045,
+          T + j,
+          -1,
+        );
+    }
+  }
+  if (g.mode === 'caught') {
+    cue(160, 46, g.n === 1 ? '下次纸鹤展翅就松手' : '落点有灯，往后退一点', '#ffd8aa');
+    return;
+  }
+  if (g.mode !== 'play' || g.waitRelease) return;
+  if (g.n === 1) {
+    if (!g.active) {
+      moonHare(g.x, g.y, T, 1);
+      const f = 0.5 + 0.5 * sin(T * 3);
+      ring(g.x, g.y, 31 + f * 5, 1, '#ffe29e44');
+      cue(84, 112, pad ? '遮光 · 向右倾' : '按住月亮');
+    } else if (g.grace) cue(g.x, 66, pad ? '移开手' : '现在松手', '#a1ffde');
+    else if (g.gong && !g.cover && g.y < 90) {
+      const go = canCross(g);
+      cue(
+        g.x,
+        22,
+        go ? (pad ? '遮光，向右倾' : '按住向右送月') : '等巡灯走开',
+        go ? '#a1ffde' : '#ffd2a0',
+      );
+    }
+  }
+  if (g.n === 2 && !g.charge && !g.lure) {
+    const k = g.target;
+    for (let j = 0; j < 3; j++)
+      spark(k + 12 * sin(T * 3 + j * 2.1), 160 + 5 * cos(T * 3 + j * 2.1), 0.6, '#fff8ab');
+    if (abs(k - g.x) > 10) {
+      let s = Math.sign(k - g.x);
+      for (let j = 0; j < 3; j++) {
+        const u = g.x + (k - g.x) * (0.3 + 0.17 * j);
+        line(u - s * 3, 183, u, 186, '#fff6ab');
+        line(u, 186, u - s * 3, 189, '#fff6ab');
+      }
+    }
+  }
+  if (g.n === 3 && g.charge >= 34 && !g.dash) cue(g.x, 68, '松手 · 影跃', '#91ffe0');
+}
+function canCross(g) {
+  // Forecast the first half of the slide, including the time until the moon drops.
+  let x = g.x,
+    v = 0,
+    y = g.y,
+    dy = 0;
+  for (let i = 1; i <= 90; i++) {
+    v = Math.min(2.15, v * 0.955 + 0.112);
+    x += v;
+    dy += 0.159;
+    y = Math.min(y + dy, floorY(x) - 12);
+    if (y > 110 && abs(x - (156 + 46 * sin(1.65 * (g.t + i / 60) + g.phase))) < 20) return false;
+    if (x > 232 && y > 146) return true;
+  }
+  return false;
+}
+let bus,
+  recordingBus,
+  beat = -1;
+let neutral = false,
+  ac,
+  muted = true,
+  game = new Night(),
+  auto = false,
+  port,
+  reader,
+  device,
+  lastSample = 0,
+  opening = false;
+function tone(hz, d, delay = 0) {
+  if (muted || !ac) return;
+  for (let k of [1, 2, 3]) {
+    let o = ac.createOscillator(),
+      gain = ac.createGain(),
+      start = ac.currentTime + delay;
+    o.frequency.value = hz * k;
+    gain.gain.setValueAtTime(0.0001, start);
+    gain.gain.exponentialRampToValueAtTime(0.074 / (k * k), start + 0.008);
+    gain.gain.exponentialRampToValueAtTime(0.0001, start + d + 0.1 / k);
+    o.connect(gain);
+    gain.connect(bus);
+    o.start(start);
+    o.stop(start + d + 0.15);
+  }
+}
+const labels = ['', '第一夜　/　姑苏屋脊', '第二夜　/　锦鲤渡月', '第三夜　/　守灯之森'];
+const story = ['', '今晚，猫想吃一口月亮。', '倒影咬钩了。别急着提竿。', '这回，连影子也会飞。'];
+const guide = [
+  '',
+  '按住空格和 →，纸鹤展翅就松开空格。等灯往左走，再遮光向右，喂猫吃月亮。',
+  '船与月影反向漂。驶入金环，按住遮光，等白线滑进彩条就松手。捞齐三次，留意最后会游动的月影。',
+  '遮光藏身，蓄满后保持倾斜、松开遮光就能跃过灯。前两盏闭眼也能走，最后一盏永远醒着。',
+];
+const title = {
+  keep: '你藏了月亮，猫闻着味来了。',
+  return: '月归天上，满城又亮了。',
+  share: '你把一轮月，分成了万家灯。',
+};
+function message(g) {
+  const { mode: m, n, x, t, cover } = g;
+  if (m === 'bargain') return '← 保留铃铛，重走森林　·　→ 送一铃，越过这盏灯';
+  if (g.waitRelease) return '先松开遮光，回正方向，再动手。';
+  if (m === 'caught') return '露馅了！铃铛还在，重来这一夜。';
+  if (m === 'clear')
+    return n === 1 ? '猫说没有偷。那肚子怎么亮了？' : '水下那条鱼，把你送到了森林。';
+  if (m === 'choice')
+    return !g.unlocked
+      ? '先松开遮光，回正方向。'
+      : g.all
+        ? '← 还月　　 遮光 · 分月　　 藏月 →'
+        : '← 还给夜空　　　　 留给小猫 →';
+  if (endings.includes(m))
+    return auto ? '演示结束 · 点「自己玩」挑战三夜' : '三夜已过 · 可回到任一夜补铃';
+  if (n === 1) {
+    if (g.grace) return '纸鹤接住了！现在松开遮光。';
+    if (g.toss) return '纸鹤借你一程，回到天上再出发。';
+    if (x < 66 && !g.bells[0]) return '遮住光，带着月亮碰一下铃铛。';
+    if (cover && g.gong && g.lamp > x && g.lamp - x < 66) return '鹤醒了！松开遮光，藏回天上。';
+    if (!cover && g.gong)
+      return g.y < 90 && canCross(g) ? '灯笼过去了，遮光向右！' : '藏好月亮，等灯笼往左走。';
+    return g.gong ? '遮光向右，快送到猫嘴边。' : '先遮光，带月亮向右碰纸鹤。';
+  }
+  if (n === 2) {
+    if (g.miss) return g.early ? '松早了，再等白线进入彩条。' : '鱼跑了！下次提早松开。';
+    if (g.lure) return g.lastPerfect ? '正中金线！锦鲤送你一道星光。' : '捞到了！去找下一圈月影。';
+    if (g.charge)
+      return g.charge < g.sweet - 13
+        ? '别松手，等白线进彩条。'
+        : g.charge > g.sweet + 6
+          ? '快松手！'
+          : g.charge >= g.sweet - 6
+            ? '金线！现在松！'
+            : '进圈了，松手收线！';
+    return (
+      '月影 ' +
+      (g.count + 1) +
+      ' / 3　' +
+      (Math.abs(g.target - x) < 10
+        ? '对齐了，按住遮光。'
+        : x < g.target
+          ? '往右划，追上金环。'
+          : '往左划，追上金环。')
+    );
+  }
+  if (g.dash) return '影子替你挨了一照。';
+  if (cover)
+    return g.charge < 34
+      ? '保持遮光，等弧线变金。'
+      : !g.dir
+        ? '保持遮光，再按住方向。'
+        : '保持方向，松开遮光跃过去！';
+  if (Math.abs(x - g.mark) < 8) return '踩中铃印！遮光蓄满，向右跃。';
+  if (x > 187) return x < 220 ? '在发光的铃印处起跳，越过守灯猫。' : '继续往右，去见月亮。';
+  return '遮光蓄满，保持右倾，只松开遮光。';
+}
+const keys = { ArrowLeft: false, ArrowRight: false, Space: false },
+  map = { left: 'ArrowLeft', right: 'ArrowRight', cover: 'Space' };
+function clearKeys() {
+  for (const k in keys) keys[k] = false;
+}
+function start(demo = false) {
+  drag = null;
+  if (duel) {
+    duel.finished = false;
+    duel.runs[duel.turn] = contestant();
+    if (duel.turn) el('code').value = game.code;
+  }
+  say('reset', duel ? '重跑本棒' : '从头来');
+  neutral = false;
+  let code = el('code');
+  if (!/^\d{1,3}$/.test(code.value)) code.value = String(game.code);
+  game = new Night(+code.value);
+  code.value = String(game.code).padStart(3, '0');
+  auto = demo;
+  clearKeys();
+  el('auto').textContent = demo ? '自己玩' : '看一遍';
+}
+function down(k) {
+  if (relay) {
+    if (relay.phase === 'won') {
+      pauseStory(true);
+      return;
+    }
+    keys[k] = true;
+    return;
+  }
+  if (duel?.finished) return;
+  if (auto || endings.includes(game.mode)) start();
+  keys[k] = true;
+}
+for (const [id, k] of Object.entries(map)) {
+  let b = el(id);
+  b.onpointerdown = (e) => {
+    e.preventDefault();
+    b.setPointerCapture(e.pointerId);
+    down(k);
+  };
+  b.onpointerup = b.onpointercancel = b.onlostpointercapture = () => (keys[k] = false);
+  b.oncontextmenu = (e) => e.preventDefault();
+}
+document.addEventListener('focusin', (e) => {
+  if (e.target.matches('button'))
+    e.target.dataset.tabFocus = e.target.matches(':focus-visible') ? '1' : '0';
+});
+document.addEventListener('click', (e) => {
+  if (e.target.matches('button')) e.target.blur();
+});
+window.onkeydown = (e) => {
+  if (relay) {
+    if (e.repeat || e.ctrlKey || e.metaKey || e.altKey) return;
+    if (e.code === 'Escape') return pauseStory(false);
+    if (e.code === 'KeyR') return pauseStory(true);
+    if (e.code === 'KeyA' || e.code === 'KeyL') {
+      paws[e.code === 'KeyA' ? 'a' : 'l'] = true;
+      return;
+    }
+  }
+  if (
+    e.code === 'Space' &&
+    e.target?.matches?.('button:focus-visible') &&
+    e.target.closest('footer,#finish,#replay') &&
+    e.target.dataset.tabFocus === '1'
+  )
+    return;
+  if (e.target === el('code')) {
+    if (e.key === 'Enter') {
+      start();
+      el('code').blur();
+    }
+    return;
+  }
+  if (e.code in keys) {
+    e.preventDefault();
+    if (!e.repeat) down(e.code);
+  }
+  if (!relay && e.code === 'KeyR' && !e.repeat && !duel?.finished) start();
+};
+window.onkeyup = (e) => {
+  if (e.code === 'KeyA' || e.code === 'KeyL') paws[e.code === 'KeyA' ? 'a' : 'l'] = false;
+  if (e.code in keys) keys[e.code] = false;
+};
+window.onblur = () => {
+  clearKeys();
+  paws.a = paws.l = false;
+  drag = null;
+};
+el('relay').onclick = () => pauseStory(!relay);
+el('reset').onclick = el('set').onclick = () => (relay ? pauseStory(true) : start());
+el('auto').onclick = () => start(!auto);
+el('sound').onclick = () => {
+  if (!ac) {
+    ac = new AudioContext();
+    bus = ac.createGain();
+    bus.connect(ac.destination);
+    const echo = ac.createDelay(),
+      tail = ac.createGain();
+    echo.delayTime.value = 0.29;
+    tail.gain.value = 0.17;
+    bus.connect(echo);
+    echo.connect(tail);
+    tail.connect(ac.destination);
+  }
+  muted = !muted;
+  bus.gain.setTargetAtTime(muted ? 0 : 0.88, ac.currentTime, 0.025);
+  if (!muted) {
+    ac.resume();
+    tone(523, 0.17);
+  }
+  say('sound', muted ? '开启音效' : '关闭音效');
+};
+function scoreMusic(g) {
+  if (!ac || muted || !g.active || document.hidden) return;
+  const b = Math.floor(clock * 2.8);
+  if (beat === b) return;
+  beat = b;
+  const part = [
+    [0],
+    [0, 7, 12, 0, 16, 14, 12, 7, 9, 0, 12, 7, 4, 0, 2, 0],
+    [12, 9, 7, 2, 0, 7, 9, 14, 16, 0, 14, 9, 7, 4, 2, 0],
+    [2, 0, 9, 12, 0, 9, 7, 0, 4, 7, 9, 0, 7, 0, 2, 0],
+  ];
+  const n = part[g.n][b % 16],
+    f = 196 * 2 ** (n / 12);
+  function note(freq, dur, vol) {
+    let o = ac.createOscillator(),
+      gain = ac.createGain(),
+      u = ac.currentTime;
+    o.type = 'sine';
+    o.frequency.setValueAtTime(freq * 1.008, u);
+    o.frequency.exponentialRampToValueAtTime(freq, u + 0.07);
+    gain.gain.setValueAtTime(0.0001, u);
+    gain.gain.exponentialRampToValueAtTime(vol, u + 0.028);
+    gain.gain.exponentialRampToValueAtTime(0.0001, u + dur);
+    o.connect(gain);
+    gain.connect(bus);
+    o.start(u);
+    o.stop(u + dur + 0.01);
+  }
+  if (b % 4 === 0) note([98, 73.416, 82.407, 110][(b >> 2) % 4], 2.35, 0.058);
+  if (n) {
+    note(f, 1.55, 0.041);
+    note(f * 2, 0.49, 0.011);
+  }
+}
+let diag;
+function initReport() {
+  diag = {
+    build: '0.5.0-rc.1',
+    relay: [],
+    play: [],
+    mixedInput: false,
+    source: 'MC1 serial · unverified hardware',
+    frames: 0,
+    invalid: 0,
+    gaps: 0,
+    shades: 0,
+    left: 0,
+    right: 0,
+    recentered: 0,
+    range: [1024, -1],
+    states: [0, 0, 0, 0],
+    transitions: [],
+  };
+}
+initReport();
+function observe(m) {
+  if (!m) {
+    diag.invalid++;
+    return;
+  }
+  if (auto || drag || paws.a || paws.l || Object.values(keys).some(Boolean)) diag.mixedInput = true;
+  diag.frames++;
+  diag.states[m.state]++;
+  diag.range = [Math.min(m.light, diag.range[0]), Math.max(m.light, diag.range[1])];
+  if (device && !device.cover && m.cover) diag.shades++;
+  if (device && device.axis !== m.axis) diag[['left', 'recentered', 'right'][m.axis + 1]]++;
+  say(
+    'checks',
+    [
+      ['遮光', diag.shades],
+      ['左倾', diag.left],
+      ['右倾', diag.right],
+      ['回正', diag.recentered],
+    ]
+      .map(([k, n]) => (n ? '✓ ' : '○ ') + k)
+      .join('　') + (diag.mixedInput ? '　混合输入' : ''),
+  );
+  const evt = [m.state, m.cover ? 1 : 0, m.axis];
+  if (!device || device.state !== m.state || device.axis !== m.axis || device.cover !== m.cover) {
+    if (diag.transitions.length < 600) diag.transitions.push([diag.frames, ...evt, m.light]);
+  }
+  el('report').hidden = false;
+}
+el('report').onclick = () => {
+  const a = document.createElement('a'),
+    url = URL.createObjectURL(
+      new Blob([JSON.stringify(diag, null, 2)], { type: 'application/json' }),
+    );
+  a.download = 'mooncat-inputs.json';
+  a.href = url;
+  a.click();
+  setTimeout(() => URL.revokeObjectURL(url), 1200);
+};
+function say(id, text) {
+  if (el(id).textContent !== text) el(id).textContent = text;
+}
+async function connect() {
+  if (opening) return;
+  if (port && reader) {
+    await reader.cancel();
+    return;
+  }
+  if (!navigator.serial) {
+    say('hardware', '请使用支持 Web Serial 的桌面 Chrome。');
+    return;
+  }
+  opening = true;
+  try {
+    port = await navigator.serial.requestPort({ filters: [{ usbVendorId: 0x2886 }] });
+    await port.open({ baudRate: 115200 });
+    say('device', '断开 Wio Terminal');
+    say('hardware', '等待 MC1 数据。请先刷入随附固件。');
+    reader = port.readable.getReader();
+    opening = false;
+    initReport();
+    el('report').hidden = true;
+    let s = '',
+      decoder = new TextDecoder();
+    while (true) {
+      let { value, done } = await reader.read();
+      if (done) break;
+      s += decoder.decode(value, { stream: true });
+      let lines = s.split('\n');
+      s = lines.pop().slice(-80);
+      for (let l of lines) {
+        let m = readWio(l);
+        observe(m);
+        if (!m) continue;
+        if (!device || m.state !== device.state) neutral = false;
+        if (!m.cover && !m.axis) neutral = true;
+        device = m;
+        lastSample = performance.now();
+        el('meters').hidden = false;
+        el('level').value = m.light;
+        say(
+          'reading',
+          String(m.light).padStart(4, '0') +
+            '  ' +
+            (m.cover ? '遮光' : '见光') +
+            '  ' +
+            ['← 左倾', '· 回正', '右倾 →'][m.axis + 1],
+        );
+        el('hardware').classList.toggle('warn', m.state !== 1 || !neutral);
+        say(
+          'hardware',
+          !neutral && [1, 2].includes(m.state)
+            ? '松开遮光并回正，准备开始。'
+            : [
+                '先平放无遮挡按 B，再遮光并向右倾斜按 C。',
+                '已校准 · 遮光或按 A，左右倾斜移动。',
+                '光差小 · 用 A 代替遮光，倾斜移动。',
+                '未读取到加速度计，请检查开发板。',
+              ][m.state],
+        );
+      }
+    }
+  } catch (e) {
+    say(
+      'hardware',
+      e.name === 'NotFoundError' ? '已取消选择。' : '连接失败，检查固件或关闭串口监视器。',
+    );
+  } finally {
+    opening = false;
+    if (device && relay) resetGrip();
+    device = null;
+    neutral = false;
+    el('meters').hidden = true;
+    if (reader) {
+      reader.releaseLock();
+      reader = null;
+      say('hardware', '设备已断开，可用键盘继续。');
+    }
+    if (port) await port.close().catch(() => {});
+    port = null;
+    say('device', '连接 Wio Terminal');
+  }
+}
+el('device').onclick = connect;
+let last = performance.now(),
+  carry = 0,
+  clock = 0,
+  prev = '',
+  input = [false, 0];
+function frame(now) {
+  let dt = Math.min(0.1, (now - last) / 1000);
+  last = now;
+  if (document.hidden) {
+    requestAnimationFrame(frame);
+    return;
+  }
+  clock += dt;
+  carry += dt;
+  if (device && now - lastSample > 260) {
+    if (relay) resetGrip();
+    device = null;
+    neutral = false;
+    el('meters').hidden = true;
+    diag.gaps++;
+    say('hardware', '数据中断，已释放输入。');
+  }
+  const pad = neutral && device && [1, 2].includes(device.state) ? device : null;
+  if (relay) {
+    while (carry >= 1 / 60) {
+      const held = pawInput(pad);
+      if (relayNeutral) {
+        if (!held && !pad?.axis && !pad?.cover) relayNeutral = false;
+      } else {
+        if (device && (drag || paws.a || paws.l || Object.values(keys).some(Boolean)))
+          diag.mixedInput = true;
+        let phase = relay.phase;
+        relay.tick(held);
+        if (device && phase !== relay.phase && diag.relay.length < 150)
+          diag.relay.push([
+            diag.frames,
+            relay.phase,
+            relay.side,
+            relay.passes,
+            relay.misses,
+            !!relay.high,
+          ]);
+      }
+      carry -= 1 / 60;
+    }
+    relayPanel(relay, pad);
+    drawRelay(relay, clock);
+    requestAnimationFrame(frame);
+    return;
+  }
+  const g = game;
+  while (carry >= 1 / 60) {
+    input = auto
+      ? g.guide()
+      : touchMove(g) || [
+          !!(keys.Space || pad?.cover),
+          +keys.ArrowRight - keys.ArrowLeft || pad?.axis || 0,
+        ];
+    if (device && (auto || drag || Object.values(keys).some(Boolean))) diag.mixedInput = true;
+    const modeBefore = g.mode;
+    g.tick(...input);
+    if (modeBefore !== g.mode) drag = null;
+    recordRun(g);
+    if (device && diag.play.length < 150) {
+      const event = [
+        g.code,
+        g.n,
+        g.mode,
+        g.fails,
+        g.bells.filter(Boolean).length,
+        g.count,
+        !!g.gong,
+      ];
+      if (JSON.stringify(event) !== JSON.stringify(diag.play.at(-1)?.slice(1)))
+        diag.play.push([diag.frames, ...event]);
+    }
+    carry -= 1 / 60;
+  }
+  const m = g.mode,
+    end = endings.includes(m),
+    choice = m === 'choice';
+  if (prev !== m || g !== window.lastGame) {
+    let key = 'mooncat-night-v3-' + g.code,
+      best = null;
+    try {
+      best = JSON.parse(localStorage.getItem(key));
+      const bells = g.bells.filter(Boolean).length;
+      if (
+        end &&
+        !auto &&
+        !duel &&
+        !g.retry &&
+        (!best ||
+          bells > best[0] ||
+          (bells === best[0] && (g.fails < best[1] || (g.fails === best[1] && g.total < best[2]))))
+      ) {
+        best = [bells, g.fails, g.total];
+        localStorage.setItem(key, JSON.stringify(best));
+      }
+    } catch {}
+    say(
+      'best',
+      g.retry
+        ? '补铃模式 · 保留本局铃铛，不覆盖纪录'
+        : best
+          ? '同码最佳　' +
+            best[0] +
+            ' 铃 · 失手 ' +
+            best[1] +
+            ' 次 · ' +
+            (best[2] / 60).toFixed(2) +
+            ' 秒'
+          : '双人追影 · 同机轮流玩，追上一棒的红猫影。',
+    );
+    prev = m;
+    window.lastGame = g;
+  }
+  if (document.body.dataset.scene !== String(g.n)) document.body.dataset.scene = g.n;
+  say('name', labels[g.n]);
+  say('story', title[m] || (choice ? '这一夜，由你作主。' : story[g.n]));
+  say(
+    'guide',
+    choice
+      ? '先松开所有键，等守灯猫闭眼。左右各有一种结局。三铃齐鸣时，遮光还有另一种选择。'
+      : end
+        ? '可以从任一夜继续补铃。也可从头再来，和朋友用相同的三位码轮流挑战。'
+        : g.n === 1 && matchMedia('(pointer:coarse)').matches && !pad
+          ? '同时按住遮光和右倾，纸鹤展开时松开遮光。等灯往左走，再遮光向右。'
+          : g.n === 1 && pad
+            ? '遮住背面光感，向右倾。纸鹤展翅时移开手，等灯往左走，再遮光向右。'
+            : guide[g.n],
+  );
+  let secret = [
+    '',
+    '想多拿一铃？先去左边，再向右。',
+    '三次里有两次在金色区松手，水铃就会响。',
+    '最后一次，从铃印跃过守灯猫。',
+  ];
+  say(
+    'secret',
+    g.all
+      ? '三铃齐鸣 · 第三种选择已解锁'
+      : end || choice
+        ? '有些夜色，得换条路才能看见。'
+        : g.bells[g.n - 1]
+          ? '这夜的铃铛已经到手。'
+          : secret[g.n],
+  );
+  el('replay').classList.toggle('show', end && !auto);
+  Array.from(el('bells').children).forEach((e, i) => e.classList.toggle('lit', g.bells[i]));
+  say(
+    'cover',
+    choice && g.all ? '分月' : g.n === 2 ? '按住 · 松手提竿' : g.n === 3 ? '按住蓄力' : '按住遮光',
+  );
+  say('status', (auto && !end ? '演示 · ' : '') + message(g));
+  say('score', '失手 ' + g.fails + ' 次　' + (g.total / 60).toFixed(1) + ' s');
+  for (let id in map)
+    el(id).classList.toggle(
+      'on',
+      id === 'cover' ? input[0] : input[1] === (id === 'left' ? -1 : 1),
+    );
+  renderContest(g);
+  if (g.mode === 'bargain') {
+    say('story', '它也想要一枚铃。');
+    say(
+      'guide',
+      '留铃可以重试这一夜。送掉一枚旧铃就能越过这盏灯，但会错过三铃结局，也会影响排名。',
+    );
+    say('secret', '一局只能借路一次。');
+  }
+  if (!choice && !end && g.mode === 'play' && !pad && !auto) {
+    say(
+      'guide',
+      [
+        '',
+        '按住月亮向右滚，纸鹤展翅就松手。等绿箭头亮起，再按住送到猫嘴边。',
+        '按住金环划船，白线进入金色区时松手。第三轮月影会游动。',
+        '按住猫右边蓄力，等弧线变金、落点变绿再松手。跳两次后，按住铃印试试。',
+      ][g.n],
+    );
+  }
+  say('left', choice ? '← 还月' : m === 'bargain' ? '← 留铃重来' : '← 左倾');
+  say('right', choice ? '藏月 →' : m === 'bargain' ? '送铃借路 →' : '右倾 →');
+  if ((choice && !g.all) || m === 'bargain') say('cover', '松手后选方向');
+  if (
+    !device &&
+    !port &&
+    !opening &&
+    !el('hardware').classList.contains('warn') &&
+    el('hardware').textContent.startsWith('空格')
+  )
+    say('hardware', '空格遮光，方向键移动。也可以直接按住画面。');
+  say('relay', duel?.turn && duel.finished ? '一起接月' : '双猫接月');
+  el('cover').classList.toggle(
+    'call',
+    !!g.grace || (g.n === 2 && abs(g.sweet - g.charge) <= 13) || (g.n === 3 && g.charge >= 34),
+  );
+  if (g.grace && g.mode === 'play') say('cover', '松手 · 藏月');
+  if (g.n === 3 && g.charge >= 34) say('cover', '保持方向 · 松手');
+  scoreMusic(g);
+  paint(g, clock);
+  trail(g);
+  cues(g, clock, pad);
+  requestAnimationFrame(frame);
+}
+for (let b of el('replay').children)
+  b.onclick = () => {
+    clearKeys();
+    game.chapter(+b.dataset.ch);
+    game.retry = true;
+    prev = '';
+    neutral = false;
+  };
+start();
+requestAnimationFrame(frame);
+</script></html>
